@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { useTheme } from "next-themes"
 
 const BOOT_SEQUENCES = [
@@ -19,54 +19,53 @@ export function SystemBoot() {
     const { theme } = useTheme()
     const [isVisible, setIsVisible] = useState(false)
     const [currentLine, setCurrentLine] = useState(0)
-    const [hasBooted, setHasBooted] = useState(false)
+    const hasBootedRef = useRef(false)
 
     useEffect(() => {
-        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-
-        if (theme === "abyss" && !hasBooted) {
-            setHasBooted(true)
-            if (prefersReducedMotion) {
-                setIsVisible(false)
-                return
-            }
-
-            setIsVisible(true)
-
-            let timer: NodeJS.Timeout
-            let lineIndex = 0
-
-            const runSequence = () => {
-                if (lineIndex < BOOT_SEQUENCES.length) {
-                    setCurrentLine(lineIndex)
-                    lineIndex++
-                    timer = setTimeout(runSequence, 150 + Math.random() * 200)
-                } else {
-                    timer = setTimeout(() => setIsVisible(false), 800)
-                }
-            }
-
-            runSequence()
-
-            const onKeyDown = (e: KeyboardEvent) => {
-                if (e.key === "Escape") {
-                    clearTimeout(timer)
-                    setIsVisible(false)
-                }
-            }
-            window.addEventListener("keydown", onKeyDown)
-
-            return () => {
-                clearTimeout(timer)
-                window.removeEventListener("keydown", onKeyDown)
-            }
-        } else if (theme !== "abyss") {
-            setHasBooted(false)
-            setIsVisible(false)
+        if (theme !== "abyss") {
+            hasBootedRef.current = false
+            return
         }
-    }, [theme, hasBooted])
 
-    if (!isVisible) return null
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        if (hasBootedRef.current) return
+        hasBootedRef.current = true
+
+        if (prefersReducedMotion) return
+
+        let timer: ReturnType<typeof setTimeout>
+        let lineIndex = 0
+
+        const runSequence = () => {
+            if (lineIndex < BOOT_SEQUENCES.length) {
+                setCurrentLine(lineIndex)
+                lineIndex++
+                timer = setTimeout(runSequence, 150 + Math.random() * 200)
+            } else {
+                timer = setTimeout(() => setIsVisible(false), 800)
+            }
+        }
+
+        timer = setTimeout(() => {
+            setIsVisible(true)
+            runSequence()
+        }, 0)
+
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                clearTimeout(timer)
+                setIsVisible(false)
+            }
+        }
+        window.addEventListener("keydown", onKeyDown)
+
+        return () => {
+            clearTimeout(timer)
+            window.removeEventListener("keydown", onKeyDown)
+        }
+    }, [theme])
+
+    if (!isVisible || theme !== "abyss") return null
 
     return (
         <div

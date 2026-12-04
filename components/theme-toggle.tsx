@@ -16,13 +16,11 @@ const THEME_LABELS: Record<AppTheme, string> = {
     paper: "Paper",
 }
 
+const emptySubscribe = () => () => {}
+
 export function ThemeToggle() {
     const { theme, resolvedTheme, setTheme } = useTheme()
-    const [mounted, setMounted] = React.useState(false)
-
-    React.useEffect(() => {
-        setMounted(true)
-    }, [])
+    const mounted = React.useSyncExternalStore(emptySubscribe, () => true, () => false)
 
     if (!mounted) {
         // Show a placeholder Sun icon during SSR/hydration to prevent layout shift

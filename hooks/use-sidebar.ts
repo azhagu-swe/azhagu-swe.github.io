@@ -4,29 +4,25 @@ import * as React from "react"
 
 const MOBILE_BREAKPOINT = 1024
 
+const subscribeResize = (callback: () => void) => {
+    window.addEventListener("resize", callback)
+    return () => window.removeEventListener("resize", callback)
+}
+
+const getIsMobile = () => window.innerWidth < MOBILE_BREAKPOINT
+const getServerIsMobile = () => false
+
 export function useSidebar() {
-    const [isOpen, setIsOpen] = React.useState(true)
-    const [isMobile, setIsMobile] = React.useState(false)
+    const isMobile = React.useSyncExternalStore(subscribeResize, getIsMobile, getServerIsMobile)
+    const [desktopOpen, setDesktopOpen] = React.useState(true)
+    const [mobileOpen, setMobileOpen] = React.useState(false)
 
     React.useEffect(() => {
-        const checkMobile = () => {
-            setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
-        }
-
-        // Initial check
-        checkMobile()
-
-        // Load persisted state only if not mobile
-        if (window.innerWidth < MOBILE_BREAKPOINT) {
-            setIsOpen(false) // Always closed on mobile initially
-        }
-
         const handleResize = () => {
-            checkMobile()
             if (window.innerWidth < MOBILE_BREAKPOINT) {
-                setIsOpen(false)
+                setMobileOpen(false)
             } else {
-                setIsOpen(true)
+                setDesktopOpen(true)
             }
         }
 
@@ -34,12 +30,22 @@ export function useSidebar() {
         return () => window.removeEventListener("resize", handleResize)
     }, [])
 
+    const isOpen = isMobile ? mobileOpen : desktopOpen
+
     const toggle = () => {
-        setIsOpen((prev) => !prev)
+        if (isMobile) {
+            setMobileOpen((prev) => !prev)
+        } else {
+            setDesktopOpen((prev) => !prev)
+        }
     }
 
     const setOpen = (value: boolean) => {
-        setIsOpen(value)
+        if (isMobile) {
+            setMobileOpen(value)
+        } else {
+            setDesktopOpen(value)
+        }
     }
 
     return { isOpen, toggle, setOpen, isMobile }

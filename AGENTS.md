@@ -4,7 +4,7 @@ Personal portfolio, technical blog, and interactive resume of **Alagappan P** (`
 
 ## 1. Tech Stack
 - **Runtime:** Node.js `>=20.9.0` (CI & `.nvmrc` pinned to Node `20` LTS)
-- **Framework:** Next.js `16.1.6` (App Router, `output: 'export'`) + React `19.2.4`
+- **Framework:** Next.js `16.5.0` (App Router, `output: 'export'`) + React `19.2.4`
 - **Language:** TypeScript `^5` (`strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`)
 - **Styling:** Tailwind CSS v4 (`^4.3.5`, `@tailwindcss/postcss`, CSS-first `@theme` in `app/globals.css`)
 - **Content Engine:** Velite `^0.3.1` (`velite.config.ts`) compiling `content/{blog,projects,tutorials}/*.mdx`

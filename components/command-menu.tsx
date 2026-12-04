@@ -45,23 +45,19 @@ export function CommandMenu({
     tutorials: initialTutorials = [],
     defaultOpen = false,
 }: CommandMenuProps) {
+    const hasInitialData =
+        initialPosts.length > 0 || initialProjects.length > 0 || initialTutorials.length > 0
     const [open, setOpen] = React.useState(defaultOpen)
     const [posts, setPosts] = React.useState<SearchIndexItem[]>(initialPosts)
     const [projects, setProjects] = React.useState<SearchIndexItem[]>(initialProjects)
     const [tutorials, setTutorials] = React.useState<SearchIndexItem[]>(initialTutorials)
-    const [isLoading, setIsLoading] = React.useState(
-        initialPosts.length === 0 && initialProjects.length === 0 && initialTutorials.length === 0
-    )
+    const [isLoading, setIsLoading] = React.useState(!hasInitialData)
     const router = useRouter()
     const { setTheme } = useTheme()
 
     React.useEffect(() => {
-        if (posts.length > 0 || projects.length > 0 || tutorials.length > 0) {
-            setIsLoading(false)
-            return
-        }
+        if (hasInitialData) return
         let cancelled = false
-        setIsLoading(true)
         fetch("/search-index.json")
             .then((res) => (res.ok ? res.json() : null))
             .then((data: { posts?: SearchIndexItem[]; projects?: SearchIndexItem[]; tutorials?: SearchIndexItem[] } | null) => {
@@ -77,7 +73,7 @@ export function CommandMenu({
         return () => {
             cancelled = true
         }
-    }, [posts.length, projects.length, tutorials.length])
+    }, [hasInitialData])
 
     React.useEffect(() => {
         const down = (e: KeyboardEvent) => {
