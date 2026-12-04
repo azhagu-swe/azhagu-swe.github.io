@@ -6,7 +6,7 @@ import {
     SKILLS_DATA,
 } from "@/lib/data"
 import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Icon } from "@iconify/react"
 import { Metadata } from "next"
@@ -25,8 +25,25 @@ export const metadata: Metadata = {
 export default async function AboutPage() {
     const githubStats = await getGitHubStats("azhagu-swe")
 
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Alagappan P",
+        jobTitle: "High-Performance System Architect",
+        url: "https://azhagu-swe.github.io/about",
+        worksFor: {
+            "@type": "Organization",
+            name: "Infosys",
+        },
+        knowsAbout: SKILLS_DATA.flatMap((c) => c.skills.split(",").map((s) => s.trim())),
+    }
+
     return (
         <div className="container pt-10 pb-0 max-w-5xl mx-auto space-y-16">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             {/* Header Section */}
             <section className="space-y-4">
                 <EliteText

@@ -18,7 +18,6 @@ export function BentoCard({ post, className, delay = 0, basePath }: BentoCardPro
     // Determine card type based on tags or random fallback for demo
     // In a real app, this might be a specific frontmatter field
     const isCodeHeavy = post.frontmatter.tags?.some(t => ["React", "Typescript", "Node.js"].includes(t)) || false
-    const hasVideo = false // post.frontmatter.video // Placeholder
 
     return (
         <motion.div
@@ -49,7 +48,7 @@ export function BentoCard({ post, className, delay = 0, basePath }: BentoCardPro
                             </div>
                             <p><span className="text-secondary-foreground">export</span> <span className="text-primary/70">default</span> <span className="text-primary">function</span> <span className="text-foreground">{post.frontmatter.title.split(" ")[0]}</span>() {"{"}</p>
                             <p className="pl-4"><span className="text-secondary-foreground">return</span> (</p>
-                            <p className="pl-8 text-primary/80">"Hello World"</p>
+                            <p className="pl-8 text-primary/80">&quot;Hello World&quot;</p>
                             <p className="pl-4">)</p>
                             <p>{"}"}</p>
                         </div>

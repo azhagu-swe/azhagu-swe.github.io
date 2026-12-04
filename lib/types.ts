@@ -1,16 +1,31 @@
-import { Frontmatter as ZodFrontmatter } from "./schemas"
-
-// Content Types
 import { Post as VelitePost, Project as VeliteProject, Tutorial as VeliteTutorial } from '@/.velite'
+
 export type { VelitePost, VeliteProject, VeliteTutorial }
 
-export type Frontmatter = ZodFrontmatter
+export interface Frontmatter {
+    title: string
+    date: string
+    description: string
+    image?: string
+    tags?: string[]
+    published?: boolean
+    demoUrl?: string
+    repoUrl?: string
+    author?: string
+}
 
 export interface Post {
     slug: string
     frontmatter: Frontmatter
     content: string
     readingTime: string
+}
+
+export interface SearchIndexItem {
+    slug: string
+    frontmatter: {
+        title: string
+    }
 }
 
 // Data Types

@@ -19,7 +19,7 @@ export function ResumeSkillMatrix() {
                         {category.title}
                     </h3>
                     <div className="flex flex-wrap gap-2">
-                        {category.skills.split(", ").map((skill, i) => (
+                        {category.skills.split(", ").map((skill) => (
                             <Badge
                                 key={skill}
                                 variant="outline"

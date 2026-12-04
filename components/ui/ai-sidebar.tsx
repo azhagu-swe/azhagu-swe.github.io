@@ -58,7 +58,7 @@ export function AiSidebar() {
                                     &gt; Awaiting query...
                                 </div>
                                 <div className="p-3 rounded-none border border-dashed border-green-500/20 text-sm italic text-green-500/50 font-mono">
-                                    Example: "Summarize the Geohash Engine project"
+                                    Example: &ldquo;Summarize the Geohash Engine project&rdquo;
                                 </div>
                             </div>
 

@@ -1,7 +1,8 @@
-"use strict";
+"use client";
 import { motion } from "framer-motion";
 import { Icon } from "@iconify/react";
 import { EXPERIENCE_DATA } from "@/lib/data";
+import { SafeHighlight } from "@/lib/safe-highlight";
 
 export function ResumeTimeline() {
     return (
@@ -35,7 +36,7 @@ export function ResumeTimeline() {
 
                     <ul className="list-disc list-outside ml-4 mt-4 space-y-2 text-muted-foreground/90">
                         {role.responsibilities.map((resp, i) => (
-                            <li key={i} dangerouslySetInnerHTML={{ __html: resp }} />
+                            <li key={i}><SafeHighlight text={resp} /></li>
                         ))}
                     </ul>
 

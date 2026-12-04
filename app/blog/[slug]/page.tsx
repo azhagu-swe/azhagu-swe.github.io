@@ -47,17 +47,18 @@ export default async function PostPage({ params }: PostPageProps) {
 
     const jsonLd = {
         "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": frontmatter.title,
-        "description": frontmatter.description,
-        "datePublished": frontmatter.date,
-        "author": {
+        "@type": "TechArticle",
+        headline: frontmatter.title,
+        description: frontmatter.description,
+        datePublished: frontmatter.date,
+        keywords: frontmatter.tags?.join(", "),
+        author: {
             "@type": "Person",
-            "name": "Azhagu",
-            "url": "https://azhagu-swe.github.io"
+            name: "Alagappan P",
+            url: "https://azhagu-swe.github.io",
         },
-        "url": `https://azhagu-swe.github.io/blog/${slug}`,
-        "image": frontmatter.image ? `https://azhagu-swe.github.io${frontmatter.image}` : undefined,
+        url: `https://azhagu-swe.github.io/blog/${slug}`,
+        image: frontmatter.image ? `https://azhagu-swe.github.io${frontmatter.image}` : undefined,
     }
 
     return (
@@ -98,8 +99,6 @@ export default async function PostPage({ params }: PostPageProps) {
                         <div className="text-sm font-semibold tracking-wider text-muted-foreground uppercase mb-4">
                             On this page
                         </div>
-                        {/* Placeholder for Dynamic TOC - implemented via rehype-slug IDs handled by client component if needed, 
-                            for now just a visual placeholder or simple links could go here if we parsed headers */}
                         <div className="text-xs text-muted-foreground border-l border-border pl-4 space-y-2">
                             <p className="hover:text-primary cursor-pointer transition-colors">Introduction</p>
                             <p className="hover:text-primary cursor-pointer transition-colors">Key Concepts</p>

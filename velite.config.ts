@@ -40,6 +40,8 @@ const projects = defineCollection({
             image: s.string().optional(),
             demo: s.string().url().optional(),
             repo: s.string().url().optional(),
+            demoUrl: s.string().url().optional(),
+            repoUrl: s.string().url().optional(),
             tags: s.array(s.string()),
             body: s.mdx(),
             metadata: s.object({
@@ -49,6 +51,8 @@ const projects = defineCollection({
         })
         .transform((data) => ({
             ...computedFields(data),
+            demo: data.demo ?? data.demoUrl,
+            repo: data.repo ?? data.repoUrl,
             readingTime: '5 min read',
         })),
 })

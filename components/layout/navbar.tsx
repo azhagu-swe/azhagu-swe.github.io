@@ -3,7 +3,6 @@
 import Link from "next/link"
 import { Icon } from "@iconify/react"
 import { Button } from "@/components/ui/button"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
@@ -15,7 +14,7 @@ interface NavbarProps {
     isSidebarOpen: boolean
 }
 
-export function Navbar({ onToggleSidebar, isSidebarOpen }: NavbarProps) {
+export function Navbar({ onToggleSidebar: _onToggleSidebar, isSidebarOpen: _isSidebarOpen }: NavbarProps) {
     const [open, setOpen] = useState(false)
     const pathname = usePathname()
 

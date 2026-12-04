@@ -44,8 +44,27 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
     }
     const { content, frontmatter, readingTime } = post
 
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        headline: frontmatter.title,
+        description: frontmatter.description,
+        datePublished: frontmatter.date,
+        keywords: frontmatter.tags?.join(", "),
+        author: {
+            "@type": "Person",
+            name: "Alagappan P",
+            url: "https://azhagu-swe.github.io",
+        },
+        url: `https://azhagu-swe.github.io/tutorials/${slug}`,
+    }
+
     return (
         <div className="min-h-screen bg-background">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             <ReadingProgress />
 
             <div className="container py-10 mx-auto max-w-5xl px-4 md:px-6">

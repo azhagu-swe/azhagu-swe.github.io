@@ -1,11 +1,16 @@
 "use client"
 
-import { useEffect, useState, useMemo } from "react"
+import { useEffect, useMemo, useSyncExternalStore } from "react"
 import { motion } from "framer-motion"
 import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
 import { EliteText } from "@/components/ui/elite-text"
 import { Icon } from "@iconify/react"
 import { LUXURY_EASING } from "@/lib/motion"
+import {
+    type GitHubEventSummary,
+    readClientCache,
+    writeClientCache,
+} from "@/lib/github"
 
 interface WeekData {
     week: string
@@ -13,32 +18,31 @@ interface WeekData {
 }
 
 const GITHUB_USERNAME = "azhagu-swe"
+const CACHE_KEY = `gh:events:${GITHUB_USERNAME}`
+const DETERMINISTIC_COUNTS = [6, 9, 4, 12, 8, 14, 7, 11, 5, 13, 9, 10]
+const emptySubscribe = () => () => { }
 
 function getWeekLabel(date: Date): string {
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-    return `${months[date.getMonth()]} ${Math.ceil(date.getDate() / 7)}`
+    return `${months[date.getUTCMonth()]} ${Math.ceil(date.getUTCDate() / 7)}`
 }
 
-function processGitHubEvents(events: any[]): { data: WeekData[], total: number } {
+function processGitHubEvents(events: GitHubEventSummary[]): { data: WeekData[], total: number } {
     if (!events || !Array.isArray(events)) {
         return { data: [], total: 0 }
     }
 
-    // Group by week
     const weekMap = new Map<string, number>()
-    const today = new Date()
+    const referenceDate = events[0]?.created_at ? new Date(events[0].created_at) : new Date()
 
-    // Initialize last 12 weeks
     for (let i = 0; i < 12; i++) {
-        const weekStart = new Date(today)
-        weekStart.setDate(weekStart.getDate() - (i * 7))
-        const weekLabel = getWeekLabel(weekStart)
-        weekMap.set(weekLabel, 0)
+        const weekStart = new Date(referenceDate)
+        weekStart.setUTCDate(weekStart.getUTCDate() - i * 7)
+        weekMap.set(getWeekLabel(weekStart), 0)
     }
 
-    // Count events per week
     let total = 0
-    events.forEach((event: { created_at: string }) => {
+    events.forEach((event) => {
         const eventDate = new Date(event.created_at)
         const weekLabel = getWeekLabel(eventDate)
         if (weekMap.has(weekLabel)) {
@@ -54,41 +58,36 @@ function processGitHubEvents(events: any[]): { data: WeekData[], total: number }
     return { data, total }
 }
 
-function generateMockWeeklyData() {
-    const data: WeekData[] = []
-    const today = new Date()
-    for (let i = 11; i >= 0; i--) {
-        const weekStart = new Date(today)
-        weekStart.setDate(weekStart.getDate() - (i * 7))
-        data.push({
-            week: getWeekLabel(weekStart),
-            contributions: Math.floor(Math.random() * 15) + 1,
-        })
-    }
+function getFallbackWeeklyData(): { data: WeekData[], total: number } {
+    const data: WeekData[] = DETERMINISTIC_COUNTS.map((contributions, idx) => ({
+        week: `W${idx + 1}`,
+        contributions,
+    }))
     return { data, total: data.reduce((sum, d) => sum + d.contributions, 0) }
 }
 
-export function ActivityGraph({ initialData = null }: { initialData?: any[] | null }) {
-    const { data: processedData, total: processedTotal } = useMemo(() => {
-        if (initialData) {
-            return processGitHubEvents(initialData)
+export function ActivityGraph({ initialData = null }: { initialData?: GitHubEventSummary[] | null }) {
+    useEffect(() => {
+        if (initialData && initialData.length > 0) {
+            writeClientCache(CACHE_KEY, initialData)
         }
-        return generateMockWeeklyData()
     }, [initialData])
 
-    const [weeklyData, setWeeklyData] = useState<WeekData[]>(processedData)
-    const [totalContributions, setTotalContributions] = useState(processedTotal)
-    const [loading, setLoading] = useState(!initialData)
+    const clientCached = useSyncExternalStore(
+        emptySubscribe,
+        () => (initialData && initialData.length > 0 ? null : readClientCache<GitHubEventSummary[]>(CACHE_KEY)),
+        () => null
+    )
 
-    useEffect(() => {
-        if (initialData) {
-            setWeeklyData(processedData)
-            setTotalContributions(processedTotal)
+    const { data: weeklyData, total: totalContributions } = useMemo(() => {
+        const source = initialData && initialData.length > 0 ? initialData : clientCached
+        if (source && source.length > 0) {
+            return processGitHubEvents(source)
         }
-        setLoading(false)
-    }, [initialData, processedData, processedTotal])
+        return getFallbackWeeklyData()
+    }, [initialData, clientCached])
 
-    const maxContributions = Math.max(...weeklyData.map(d => d.contributions), 1)
+    const maxContributions = Math.max(...weeklyData.map((d) => d.contributions), 1)
 
     return (
         <MatrixWrapper className="relative h-fit w-full rounded-2xl border border-border/50 bg-card/30 p-5 backdrop-blur-md">
@@ -136,38 +135,32 @@ export function ActivityGraph({ initialData = null }: { initialData?: any[] | nu
             </div>
 
             {/* Bar Chart - Clean & Minimal */}
-            {loading ? (
-                <div className="flex items-center justify-center h-24">
-                    <Icon icon="lucide:loader-2" className="w-5 h-5 text-primary animate-spin" />
-                </div>
-            ) : (
-                <div className="flex items-end gap-2 h-20">
-                    {weeklyData.map((data, idx) => {
-                        const height = Math.max((data.contributions / maxContributions) * 100, 8)
-                        return (
-                            <motion.div
-                                key={idx}
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: `${height}%`, opacity: 1 }}
-                                transition={{
-                                    delay: idx * 0.05,
-                                    duration: 0.4,
-                                    ease: LUXURY_EASING.weighted,
-                                }}
-                                className="flex-1 bg-primary/30 hover:bg-primary/60 rounded-t transition-colors cursor-pointer group relative"
-                                title={`${data.week}: ${data.contributions} events`}
-                            >
-                                {/* Tooltip */}
-                                <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                                    <div className="bg-foreground text-background text-[10px] px-2 py-1 rounded whitespace-nowrap font-medium">
-                                        {data.contributions}
-                                    </div>
+            <div className="flex items-end gap-2 h-20">
+                {weeklyData.map((data, idx) => {
+                    const height = Math.max((data.contributions / maxContributions) * 100, 8)
+                    return (
+                        <motion.div
+                            key={idx}
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: `${height}%`, opacity: 1 }}
+                            transition={{
+                                delay: idx * 0.05,
+                                duration: 0.4,
+                                ease: LUXURY_EASING.weighted,
+                            }}
+                            className="flex-1 bg-primary/30 hover:bg-primary/60 rounded-t transition-colors cursor-pointer group relative"
+                            title={`${data.week}: ${data.contributions} events`}
+                        >
+                            {/* Tooltip */}
+                            <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                                <div className="bg-foreground text-background text-[10px] px-2 py-1 rounded whitespace-nowrap font-medium">
+                                    {data.contributions}
                                 </div>
-                            </motion.div>
-                        )
-                    })}
-                </div>
-            )}
+                            </div>
+                        </motion.div>
+                    )
+                })}
+            </div>
 
             {/* Week Labels */}
             <div className="flex gap-2 mt-2">

@@ -47,7 +47,7 @@ export function TestimonialsSection() {
 
                                 {/* Quote Text */}
                                 <p className="text-foreground/90 leading-relaxed mb-4 italic">
-                                    "{testimonial.quote}"
+                                    &ldquo;{testimonial.quote}&rdquo;
                                 </p>
 
                                 {/* Author Info */}

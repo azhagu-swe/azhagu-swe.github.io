@@ -1,83 +1,146 @@
-/* eslint-disable no-undef */
-importScripts(
-    'https://storage.googleapis.com/workbox-cdn/releases/6.4.1/workbox-sw.js'
-);
+const CACHE_VERSION = "2026.12.04";
+const OFFLINE_CACHE = `portfolio-offline-${CACHE_VERSION}`;
+const PAGES_CACHE = `portfolio-pages-${CACHE_VERSION}`;
+const STATIC_CACHE = `portfolio-static-${CACHE_VERSION}`;
+const ASSETS_CACHE = "portfolio-assets-v1";
+const OFFLINE_URL = "/offline.html";
 
-// This ensures Workbox is loaded
-if (workbox) {
-    console.log(`Workbox is loaded 🎉`);
+const ACTIVE_CACHES = new Set([
+    OFFLINE_CACHE,
+    PAGES_CACHE,
+    STATIC_CACHE,
+    ASSETS_CACHE,
+]);
 
-    // Skip waiting for lifecycle to activate immediately
-    workbox.core.skipWaiting();
-    workbox.core.clientsClaim();
-
-    // Cache compiled scripts and styles
-    workbox.routing.registerRoute(
-        /\.(?:js|css)$/,
-        new workbox.strategies.StaleWhileRevalidate({
-            cacheName: 'static-resources',
-        })
+self.addEventListener("install", (event) => {
+    event.waitUntil(
+        caches
+            .open(OFFLINE_CACHE)
+            .then((cache) => cache.add(new Request(OFFLINE_URL, { cache: "reload" })))
+            .then(() => self.skipWaiting())
     );
+});
 
-    // Cache images
-    workbox.routing.registerRoute(
-        /\.(?:png|jpg|jpeg|svg|gif|webp)$/,
-        new workbox.strategies.CacheFirst({
-            cacheName: 'images',
-            plugins: [
-                new workbox.expiration.ExpirationPlugin({
-                    maxEntries: 60,
-                    maxAgeSeconds: 30 * 24 * 60 * 60, // 30 Days
-                }),
-            ],
-        })
+self.addEventListener("activate", (event) => {
+    event.waitUntil(
+        caches
+            .keys()
+            .then((keys) =>
+                Promise.all(
+                    keys
+                        .filter((key) => !ACTIVE_CACHES.has(key))
+                        .map((key) => caches.delete(key))
+                )
+            )
+            .then(() => self.clients.claim())
     );
+});
 
-    // Cache Fonts (Google Fonts)
-    workbox.routing.registerRoute(
-        ({ url }) => url.origin === 'https://fonts.googleapis.com' ||
-            url.origin === 'https://fonts.gstatic.com',
-        new workbox.strategies.StaleWhileRevalidate({
-            cacheName: 'google-fonts',
-            plugins: [
-                new workbox.expiration.ExpirationPlugin({
-                    maxEntries: 20,
-                }),
-            ],
-        })
-    );
+self.addEventListener("message", (event) => {
+    if (event.data && event.data.type === "SKIP_WAITING") {
+        self.skipWaiting();
+    }
+});
 
-    // Fallback for navigation (Offline page)
-    const offlineFallbackPage = '/offline.html';
-    // Note: Since we are static export, we can potentially cache '/' as start_url
+async function networkFirst(request, cacheName, fallbackUrl) {
+    const cache = await caches.open(cacheName);
+    try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4500);
+        const response = await fetch(request, {
+            cache: "no-cache",
+            signal: controller.signal,
+        });
+        clearTimeout(timeoutId);
 
-    // Precache the offline page
-    self.addEventListener('install', (event) => {
-        event.waitUntil(
-            caches.open('offline-cache').then((cache) => cache.add(offlineFallbackPage))
-        );
-    });
-
-    workbox.routing.registerRoute(
-        ({ request }) => request.mode === 'navigate',
-        new workbox.strategies.NetworkFirst({
-            cacheName: 'pages',
-            plugins: [
-                new workbox.expiration.ExpirationPlugin({
-                    maxEntries: 50,
-                }),
-            ],
-        })
-    );
-
-    // Catch handler for navigation errors
-    workbox.routing.setCatchHandler(({ event }) => {
-        if (event.request.mode === 'navigate') {
-            return caches.match(offlineFallbackPage);
+        if (response && response.ok) {
+            cache.put(request, response.clone());
+        }
+        return response;
+    } catch {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        if (fallbackUrl) {
+            const offline = await caches.match(fallbackUrl);
+            if (offline) return offline;
         }
         return Response.error();
-    });
-
-} else {
-    console.log(`Workbox didn't load 😬`);
+    }
 }
+
+async function cacheFirst(request, cacheName) {
+    const cache = await caches.open(cacheName);
+    const cached = await cache.match(request);
+    if (cached) return cached;
+
+    const response = await fetch(request);
+    if (response && response.ok) {
+        cache.put(request, response.clone());
+    }
+    return response;
+}
+
+async function staleWhileRevalidate(request, cacheName) {
+    const cache = await caches.open(cacheName);
+    const cached = await cache.match(request);
+
+    const networkPromise = fetch(request)
+        .then((response) => {
+            if (response && response.ok) {
+                cache.put(request, response.clone());
+            }
+            return response;
+        })
+        .catch(() => undefined);
+
+    return cached || (await networkPromise) || Response.error();
+}
+
+self.addEventListener("fetch", (event) => {
+    const { request } = event;
+    if (request.method !== "GET") return;
+
+    const url = new URL(request.url);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+
+    // Navigation requests: Network-first so GitHub Pages deploys take effect immediately
+    if (request.mode === "navigate") {
+        event.respondWith(networkFirst(request, PAGES_CACHE, OFFLINE_URL));
+        return;
+    }
+
+    // Machine-readable feeds and SW itself: never serve stale
+    if (
+        url.origin === self.location.origin &&
+        (url.pathname === "/sw.js" ||
+            url.pathname === "/llms.txt" ||
+            url.pathname === "/rss.xml" ||
+            url.pathname === "/sitemap.xml")
+    ) {
+        event.respondWith(fetch(request, { cache: "no-cache" }).catch(() => caches.match(request)));
+        return;
+    }
+
+    // Content-hashed Next.js build assets: Cache-first, purged on new CACHE_VERSION activate
+    if (url.origin === self.location.origin && url.pathname.startsWith("/_next/static/")) {
+        event.respondWith(cacheFirst(request, STATIC_CACHE));
+        return;
+    }
+
+    // Images and icons: Stale-while-revalidate
+    if (
+        url.origin === self.location.origin &&
+        /\.(?:png|jpg|jpeg|svg|gif|webp|ico|woff2?)$/i.test(url.pathname)
+    ) {
+        event.respondWith(staleWhileRevalidate(request, ASSETS_CACHE));
+        return;
+    }
+
+    // Google Fonts: Stale-while-revalidate
+    if (
+        url.origin === "https://fonts.googleapis.com" ||
+        url.origin === "https://fonts.gstatic.com"
+    ) {
+        event.respondWith(staleWhileRevalidate(request, ASSETS_CACHE));
+    }
+});

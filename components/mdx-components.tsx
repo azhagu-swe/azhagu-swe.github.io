@@ -1,10 +1,10 @@
 
+import type { ComponentPropsWithoutRef } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { cn } from "@/lib/utils"
 
-function CustomLink(props: any) {
-    const href = props.href
+function CustomLink(props: ComponentPropsWithoutRef<"a">) {
+    const href = props.href || ""
 
     if (href.startsWith("/")) {
         return (
@@ -28,7 +28,7 @@ import { Pre } from "@/components/mdx/pre"
 import { MDXImage } from "@/components/mdx/mdx-image"
 
 export const components = {
-    h1: ({ className, ...props }: any) => (
+    h1: ({ className, ...props }: ComponentPropsWithoutRef<"h1">) => (
         <h1
             className={cn(
                 "mt-8 mb-4 scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/70",
@@ -37,7 +37,7 @@ export const components = {
             {...props}
         />
     ),
-    h2: ({ className, ...props }: any) => (
+    h2: ({ className, ...props }: ComponentPropsWithoutRef<"h2">) => (
         <h2
             className={cn(
                 "mt-12 mb-4 scroll-m-20 pb-2 text-3xl font-bold tracking-tight first:mt-0 text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/80",
@@ -46,7 +46,7 @@ export const components = {
             {...props}
         />
     ),
-    h3: ({ className, ...props }: any) => (
+    h3: ({ className, ...props }: ComponentPropsWithoutRef<"h3">) => (
         <h3
             className={cn(
                 "mt-8 mb-4 scroll-m-20 text-2xl font-semibold tracking-tight",
@@ -55,22 +55,22 @@ export const components = {
             {...props}
         />
     ),
-    p: ({ className, ...props }: any) => (
+    p: ({ className, ...props }: ComponentPropsWithoutRef<"p">) => (
         <p
             className={cn("leading-loose [&:not(:first-child)]:mt-6 text-lg text-muted-foreground/90", className)}
             {...props}
         />
     ),
-    ul: ({ className, ...props }: any) => (
+    ul: ({ className, ...props }: ComponentPropsWithoutRef<"ul">) => (
         <ul className={cn("my-6 ml-6 list-disc [&>li]:mt-2 text-muted-foreground", className)} {...props} />
     ),
-    ol: ({ className, ...props }: any) => (
+    ol: ({ className, ...props }: ComponentPropsWithoutRef<"ol">) => (
         <ol className={cn("my-6 ml-6 list-decimal [&>li]:mt-2 text-muted-foreground", className)} {...props} />
     ),
-    li: ({ className, ...props }: any) => (
+    li: ({ className, ...props }: ComponentPropsWithoutRef<"li">) => (
         <li className={cn("mt-2", className)} {...props} />
     ),
-    blockquote: ({ className, ...props }: any) => (
+    blockquote: ({ className, ...props }: ComponentPropsWithoutRef<"blockquote">) => (
         <blockquote
             className={cn(
                 "mt-6 border-l-4 border-primary pl-6 italic text-muted-foreground",
@@ -81,7 +81,7 @@ export const components = {
     ),
     img: MDXImage,
     pre: Pre,
-    hr: ({ ...props }) => <hr className="my-8 md:my-12 border-border" {...props} />,
+    hr: ({ ...props }: ComponentPropsWithoutRef<"hr">) => <hr className="my-8 md:my-12 border-border" {...props} />,
     a: CustomLink,
     TLDR,
     Note,

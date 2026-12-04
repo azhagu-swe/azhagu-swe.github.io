@@ -8,7 +8,7 @@ export default function NotFound() {
             <div className="space-y-2">
                 <h2 className="text-3xl font-bold tracking-tight">Page not found</h2>
                 <p className="text-muted-foreground text-lg max-w-[500px]">
-                    Sorry, we couldn't find the page you're looking for. It might have been moved or doesn't exist.
+                    Sorry, we couldn&apos;t find the page you&apos;re looking for. It might have been moved or doesn&apos;t exist.
                 </p>
             </div>
             <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-8 mt-4">

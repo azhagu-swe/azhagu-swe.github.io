@@ -1,46 +1,52 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { X, Download, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 
+interface BeforeInstallPromptEvent extends Event {
+    prompt: () => Promise<void>;
+    userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+const emptySubscribe = () => () => {};
+
+function detectIOS(): boolean {
+    return (
+        /iPad|iPhone|iPod/.test(navigator.userAgent) &&
+        !(window as Window & { MSStream?: unknown }).MSStream
+    );
+}
+
 export function InstallPrompt() {
-    const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+    const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
     const [showPrompt, setShowPrompt] = useState(false);
-    const [isIOS, setIsIOS] = useState(false);
+    const isIOS = useSyncExternalStore(emptySubscribe, detectIOS, () => false);
 
     useEffect(() => {
-        // Check if it's iOS
-        const isIosDevice =
-            /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream;
-        setIsIOS(isIosDevice);
-
-        // Check if already installed
         const isStandalone =
             window.matchMedia("(display-mode: standalone)").matches ||
-            (window.navigator as any).standalone === true;
+            (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
 
         if (isStandalone) {
             return;
         }
 
-        const handler = (e: any) => {
+        const handler = (e: Event) => {
             e.preventDefault();
-            setDeferredPrompt(e);
-            // Show prompt after a delay to not be intrusive
+            setDeferredPrompt(e as BeforeInstallPromptEvent);
             setTimeout(() => setShowPrompt(true), 3000);
         };
 
         window.addEventListener("beforeinstallprompt", handler);
 
-        // For iOS, show prompt if likely not installed (simple check)
-        if (isIosDevice && !isStandalone) {
+        if (isIOS) {
             setTimeout(() => setShowPrompt(true), 5000);
         }
 
         return () => window.removeEventListener("beforeinstallprompt", handler);
-    }, []);
+    }, [isIOS]);
 
     const handleInstallClick = async () => {
         if (!deferredPrompt) return;

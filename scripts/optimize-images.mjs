@@ -11,7 +11,7 @@ console.log(`Found ${files.length} images to optimize.`);
 try {
     console.log("Ensuring sharp-cli is ready...");
     execSync('npx --yes sharp-cli --version', { stdio: 'inherit' });
-} catch (e) {
+} catch {
     // ignore
 }
 

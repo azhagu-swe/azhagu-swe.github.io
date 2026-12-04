@@ -1,37 +1,49 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useSyncExternalStore } from "react"
 import { motion } from "framer-motion"
 import { Icon } from "@iconify/react"
-import { type GitHubStats as GitHubStatsType } from "@/lib/github"
+import {
+    type GitHubStats as GitHubStatsType,
+    readClientCache,
+    writeClientCache,
+} from "@/lib/github"
+
+const emptySubscribe = () => () => { }
+
+// Deterministic contribution pattern (avoids SSR/CSR Math.random hydration mismatch)
+function getCellIntensity(weekIdx: number, dayIdx: number): string {
+    const hash = ((weekIdx * 31 + dayIdx * 17) % 100) / 100
+    if (hash > 0.8) return "bg-primary"
+    if (hash > 0.6) return "bg-primary/70"
+    if (hash > 0.4) return "bg-primary/40"
+    if (hash > 0.2) return "bg-primary/20"
+    return "bg-border/30"
+}
 
 // GitHub Stats Component - Trust Signal for Authority Bias
 export function GitHubStats({
     username = "azhagu-swe",
-    initialData = null
+    initialData = null,
 }: {
-    username?: string,
+    username?: string
     initialData?: GitHubStatsType | null
 }) {
-    const [stats, setStats] = useState<GitHubStatsType | null>(initialData)
-    const [loading, setLoading] = useState(!initialData)
+    const cacheKey = `gh:stats:${username}`
 
     useEffect(() => {
-        if (initialData) return;
+        if (initialData) {
+            writeClientCache(cacheKey, initialData)
+        }
+    }, [cacheKey, initialData])
 
-        // In static export, we usually want this data at build time, 
-        // but we can keep a client-side fallback if needed (without token/cors issues allowing)
-        setLoading(false)
-    }, [initialData])
+    const clientCached = useSyncExternalStore(
+        emptySubscribe,
+        () => (initialData ? null : readClientCache<GitHubStatsType>(cacheKey)),
+        () => null
+    )
 
-    if (loading) {
-        return (
-            <div className="flex items-center gap-2 text-muted-foreground">
-                <Icon icon="lucide:loader-2" className="w-4 h-4 animate-spin" />
-                Loading GitHub stats...
-            </div>
-        )
-    }
+    const stats = initialData ?? clientCached
 
     if (!stats) return null
 
@@ -90,23 +102,14 @@ export function GitHubStats({
                     <span className="text-sm font-medium">Contribution Activity</span>
                 </div>
                 <div className="flex gap-1 flex-wrap">
-                    {/* Simulated contribution grid */}
                     {Array.from({ length: 52 }).map((_, weekIdx) => (
                         <div key={weekIdx} className="flex flex-col gap-0.5">
-                            {Array.from({ length: 7 }).map((_, dayIdx) => {
-                                const intensity = Math.random()
-                                let bgClass = "bg-border/30"
-                                if (intensity > 0.8) bgClass = "bg-primary"
-                                else if (intensity > 0.6) bgClass = "bg-primary/70"
-                                else if (intensity > 0.4) bgClass = "bg-primary/40"
-                                else if (intensity > 0.2) bgClass = "bg-primary/20"
-                                return (
-                                    <div
-                                        key={dayIdx}
-                                        className={`w-2 h-2 rounded-sm ${bgClass}`}
-                                    />
-                                )
-                            })}
+                            {Array.from({ length: 7 }).map((_, dayIdx) => (
+                                <div
+                                    key={dayIdx}
+                                    className={`w-2 h-2 rounded-sm ${getCellIntensity(weekIdx, dayIdx)}`}
+                                />
+                            ))}
                         </div>
                     ))}
                 </div>

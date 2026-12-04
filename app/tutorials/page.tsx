@@ -2,7 +2,6 @@
 import { getAllPosts } from "@/lib/mdx"
 import { Metadata } from "next"
 import { PostList } from "@/components/content/post-list"
-import { Badge } from "@/components/ui/badge"
 import { EliteText } from "@/components/ui/elite-text"
 
 export const metadata: Metadata = {

@@ -1,4 +1,4 @@
-import { SocialLink, ExperienceRole, SkillCategory, Certification, Achievement, ProjectData } from "./types";
+import { SocialLink, SkillCategory, Certification, Achievement } from "./types";
 
 export const BASE_URLS = {
     PORTFOLIO: "https://azhagu-swe.github.io",

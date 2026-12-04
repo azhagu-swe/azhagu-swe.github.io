@@ -10,7 +10,7 @@ export function useMatrixSound() {
     useEffect(() => {
         // strict check for browser environment
         if (typeof window !== 'undefined' && !audioContextRef.current) {
-            const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext
+            const AudioContextClass = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
             if (AudioContextClass) {
                 audioContextRef.current = new AudioContextClass()
             }

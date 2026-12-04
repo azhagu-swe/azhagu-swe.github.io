@@ -86,7 +86,7 @@ export function AchievementHighlights() {
                     </div>
                     <div>
                         <h3 className="text-lg font-bold">Proven Results</h3>
-                        <p className="text-sm text-muted-foreground">Measurable impact I've delivered</p>
+                        <p className="text-sm text-muted-foreground">Measurable impact I&apos;ve delivered</p>
                     </div>
                 </div>
 

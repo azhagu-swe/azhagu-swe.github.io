@@ -1,20 +1,26 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import Giscus from "@giscus/react"
+import { useSyncExternalStore } from "react"
+import dynamic from "next/dynamic"
 import { useTheme } from "next-themes"
 import { motion } from "framer-motion"
 import { Icon } from "@iconify/react"
 
+const Giscus = dynamic(() => import("@giscus/react"), {
+    ssr: false,
+    loading: () => (
+        <div className="py-12 text-center text-sm text-muted-foreground font-mono animate-pulse">
+            Loading discussion thread...
+        </div>
+    ),
+})
+
+const emptySubscribe = () => () => {}
+
 export function Guestbook() {
     const { theme, systemTheme } = useTheme()
-    const [mounted, setMounted] = useState(false)
+    const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
 
-    useEffect(() => {
-        setMounted(true)
-    }, [])
-
-    // Effective theme for Giscus
     const giscusTheme = mounted
         ? (theme === "system" ? systemTheme : theme) === "dark"
             ? "transparent_dark"
@@ -39,15 +45,6 @@ export function Guestbook() {
                     <p className="text-muted-foreground mb-6">
                         To enable the Guestbook, you need to get your <strong>Repo ID</strong> and <strong>Category ID</strong> from Giscus.
                     </p>
-                    <div className="space-y-4 text-left max-w-md mx-auto bg-card p-6 rounded-xl border border-border">
-                        <ol className="list-decimal list-inside space-y-2 text-sm">
-                            <li>Go to <a href="https://giscus.app" target="_blank" className="text-primary hover:underline">giscus.app</a></li>
-                            <li>Enter your repo: <code className="bg-muted px-1 py-0.5 rounded">{REPO}</code></li>
-                            <li>Enable <strong>Discussions</strong> in your GitHub repo settings if needed.</li>
-                            <li>Scroll to "Enable giscus" to see your IDs.</li>
-                            <li>Update <code className="bg-muted px-1 py-0.5 rounded">components/guestbook.tsx</code> with the IDs.</li>
-                        </ol>
-                    </div>
                 </motion.div>
             </section>
         )

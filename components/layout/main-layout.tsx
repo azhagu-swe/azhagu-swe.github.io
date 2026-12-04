@@ -1,6 +1,5 @@
 "use client"
 
-import { usePathname } from "next/navigation"
 import { BottomNav } from "@/components/layout/bottom-nav"
 import { Sidebar } from "@/components/layout/sidebar"
 import { Navbar } from "@/components/layout/navbar"
@@ -11,7 +10,6 @@ import { MouseGlow } from "@/components/ui/mouse-glow"
 
 export function MainLayout({ children, footer }: { children: React.ReactNode, footer: React.ReactNode }) {
     const { isOpen, toggle, setOpen, isMobile } = useSidebar()
-    const pathname = usePathname()
     const mainRef = useRef<HTMLElement>(null)
 
     return (

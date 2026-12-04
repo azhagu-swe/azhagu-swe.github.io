@@ -17,12 +17,7 @@ export function useSidebar() {
         checkMobile()
 
         // Load persisted state only if not mobile
-        if (window.innerWidth >= MOBILE_BREAKPOINT) {
-            const collapsed = localStorage.getItem("sidebar-collapsed")
-            // Note: The new Sidebar uses internal state for collapse
-            // This hook mainly controls visibility on mobile or general layout state
-            // For now, let's keep it simple.
-        } else {
+        if (window.innerWidth < MOBILE_BREAKPOINT) {
             setIsOpen(false) // Always closed on mobile initially
         }
 

@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
 import { Icon } from "@iconify/react"
 import { siteConfig } from "@/config/site"
 import { SOCIAL_LINKS } from "@/lib/data"
@@ -58,7 +57,7 @@ export function Footer() {
                         </div>
                         <div className="flex flex-col gap-2 pt-2">
                             <a href="/contact" className="inline-flex h-9 items-center justify-center rounded-md bg-secondary/50 px-4 text-sm font-medium transition-colors hover:bg-primary hover:text-primary-foreground">
-                                Let's Connect
+                                Let&apos;s Connect
                             </a>
                         </div>
                     </div>

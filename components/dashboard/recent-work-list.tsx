@@ -5,7 +5,6 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
 import { EliteText } from "@/components/ui/elite-text"
-import { ProjectData } from "@/lib/types"
 
 const RECENT_WORKS = [
     { title: "Portfolio PWA", status: "Live", date: "Dec 2025", type: "Web App" },

@@ -1,0 +1,61 @@
+# Alagappan P — High-Performance System Architect @ Infosys
+
+> I architect high-throughput backend ecosystems that companies rely on to scale without friction. From slashing API latency by 40% via strategic caching to engineering geohash engines powering 1M+ active devices—I don't just write code, I eliminate systemic bottlenecks.
+
+- Canonical URL: https://azhagu-swe.github.io
+- Availability: Available (Exclusive slots for Q2 2026)
+- Location: Chennai, Tamil Nadu, India
+- RSS Feed: https://azhagu-swe.github.io/rss.xml
+- Sitemap: https://azhagu-swe.github.io/sitemap.xml
+
+## Core Pages
+- [Home](https://azhagu-swe.github.io/): Overview, performance metrics, recent work, and GitHub activity.
+- [About](https://azhagu-swe.github.io/about): Experience timeline, technical skills, open-source stats, certifications.
+- [Projects](https://azhagu-swe.github.io/projects): Engineering case studies and architecture deep-dives.
+- [Blog](https://azhagu-swe.github.io/blog): Technical articles and engineering notes.
+- [Tutorials](https://azhagu-swe.github.io/tutorials): Developer guides and walkthroughs.
+- [Resume](https://azhagu-swe.github.io/resume): Interactive, print-ready and Markdown-copyable technical resume.
+- [Contact](https://azhagu-swe.github.io/contact): Consulting and collaboration inquiries.
+
+## Engineering Case Studies (Projects)
+- [Personal Portfolio & Blog](https://azhagu-swe.github.io/projects/personal-portfolio): A high-performance Next.js portfolio with 95+ Lighthouse score, MDX-powered blog, and custom 'Cyber Professional' design system. [Next.js, React.js, Tailwind CSS, TypeScript, Framer Motion, MDX]
+- [FarmConnect: E-Commerce Platform](https://azhagu-swe.github.io/projects/farm-connect): Architected a role-based e-commerce platform from scratch, enabling farmers to bypass intermediaries and increase profit margins by 25%. [Java, Spring Boot, Spring Security, PostgreSQL, React, TypeScript, Docker]
+- [Geohash Proximity Engine](https://azhagu-swe.github.io/projects/geohash-engine): Engineered a high-performance Java utility that powers 1M+ device lookups, achieving 20% faster geohash generation than the original Python implementation. [Java, Spring Boot, Maven, Geohash Algorithm, Performance Engineering]
+
+## Blog Posts
+- [Hello World](https://azhagu-swe.github.io/blog/hello-world) (2025-12-19T00:00:00.000Z): My first blog post using Next.js and MDX. [nextjs, mdx, blog]
+
+## Tutorials
+- [Getting Started with Next.js](https://azhagu-swe.github.io/tutorials/nextjs-setup) (2025-08-15T00:00:00.000Z): How to setup a new Next.js project.
+
+## Experience
+### High-Performance System Architect @ Infosys (Nov 2025 – Present | Chennai, Tamil Nadu, India)
+- Spearheading core Banking microservices development using Java 17 and Spring Boot, focusing on transaction atomicity, multi-threading, and secure financial processing.
+- Architecting high-throughput RESTful APIs designed for financial data integrity and sub-second response times (99.9% uptime).
+- Collaborating in an Agile squad to modernize legacy payment systems, utilizing JFrog Artifactory and Splunk for real-time monitoring.
+- Utilizing AI-augmented coding tools (GitHub Copilot) to streamline unit testing and achieve 80%+ code coverage.
+- Stack: Java 17, Spring Boot 3, Microservices, Kubernetes, React, JFrog, Splunk
+
+### Software Developer @ MEmob Plus Pvt Ltd (Aug 2022 – Oct 2025 | Chennai, Tamil Nadu)
+- Optimized distributed microservices, achieving a 40% reduction in API latency (200ms → 60ms) via strategic Redis caching architecture.
+- Architected a unified audience management service integrating Meta, Snapchat, and TikTok APIs, processing millions of daily data points.
+- Improved PostgreSQL query performance by 35% through indexing and query optimization.
+- Developed a specialized proximity hash algorithm in Java, increasing location-targeting accuracy for 1M+ devices.
+- Modernized legacy UI to Next.js, reducing page load time by 60%.
+- Established automated code quality gates using SonarQube, resolve 100+ critical vulnerabilities.
+- Stack: Java, Spring Boot, Redis, RabbitMQ, PostgreSQL, Next.js, OAuth 2.0, Mapbox, SonarQube
+
+## Technical Skills
+- **Languages:** Java (Core 8+), SQL, JavaScript, HTML, CSS, TypeScript
+- **Frameworks & Backend:** Spring Boot, Spring MVC, Spring Data JPA, Hibernate, RESTful APIs, Microservices, RabbitMQ, Redis, Next.js
+- **Databases:** PostgreSQL, MySQL
+- **Tools & DevOps:** Git, IntelliJ IDEA, Maven, Docker, JFrog Artifactory, Splunk, SonarQube, Windows, Ubuntu
+- **AI & Development:** GitHub Copilot, Qwen CLI, Google Gemini CLI, Prompt Engineering
+
+## Profiles & Contact
+- Email: mailto:azhagu.swe@gmail.com
+- LinkedIn: https://www.linkedin.com/in/azhagu-swe/
+- GitHub: https://github.com/azhagu-swe
+- X (Twitter): https://twitter.com/azhagu_swe
+- Instagram: https://instagram.com/azhagu.swe
+- YouTube: https://www.youtube.com/channel/UCuA9qjEfLAk6hmiNPYvZEvQ

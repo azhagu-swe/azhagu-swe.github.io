@@ -1,4 +1,4 @@
-import { CONTACT_DATA, SOCIAL_LINKS, HERO_DATA } from "@/lib/data"
+import { CONTACT_DATA, HERO_DATA } from "@/lib/data"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Icon } from "@iconify/react"
 import { Metadata } from "next"
@@ -25,7 +25,7 @@ export default function ContactPage() {
                     <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
                 </span>
                 <span className="text-sm font-medium">
-                    🚀 <span className="text-primary font-semibold">{availability?.message}</span> {availability?.period} projects • I'm selective to ensure every client gets my full attention
+                    🚀 <span className="text-primary font-semibold">{availability?.message}</span> {availability?.period} projects • I&apos;m selective to ensure every client gets my full attention
                 </span>
             </div>
 
@@ -39,7 +39,7 @@ export default function ContactPage() {
                             delay={0.1}
                         />
                         <p className="text-lg text-muted-foreground leading-relaxed">
-                            I'm currently available for freelance consulting, high-impact projects, or full-time roles at companies that value performance engineering.
+                            I&apos;m currently available for freelance consulting, high-impact projects, or full-time roles at companies that value performance engineering.
                         </p>
 
                         {/* Response Time Badge - Psychology: Reduces anxiety, builds trust */}
@@ -60,14 +60,14 @@ export default function ContactPage() {
                     <div className="p-5 rounded-xl bg-card/50 border border-border/50 space-y-4">
                         <h3 className="font-semibold flex items-center gap-2">
                             <Icon icon="lucide:handshake" className="w-5 h-5 text-primary" />
-                            How We'll Work Together
+                            How We&apos;ll Work Together
                         </h3>
                         <div className="space-y-3 text-sm">
                             <div className="flex items-start gap-3">
                                 <span className="p-1 rounded bg-primary/10 text-primary shrink-0">✅</span>
                                 <div>
                                     <span className="font-medium">Discovery Call</span>
-                                    <span className="text-muted-foreground"> (30 min): Understand your system's bottlenecks</span>
+                                    <span className="text-muted-foreground"> (30 min): Understand your system&apos;s bottlenecks</span>
                                 </div>
                             </div>
                             <div className="flex items-start gap-3">
@@ -117,7 +117,7 @@ export default function ContactPage() {
                                 Start a Conversation
                             </CardTitle>
                             <CardDescription>
-                                Tell me about your project and let's explore how I can help you achieve 40%+ performance gains.
+                                Tell me about your project and let&apos;s explore how I can help you achieve 40%+ performance gains.
                             </CardDescription>
                         </CardHeader>
                         <CardContent>

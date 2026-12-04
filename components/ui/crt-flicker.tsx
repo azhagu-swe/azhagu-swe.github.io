@@ -1,17 +1,17 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { useReducedMotion } from "framer-motion"
+import { useSyncExternalStore } from "react"
+
+const emptySubscribe = () => () => {}
+
+function getShouldRender(): boolean {
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+}
 
 export function CRTFlicker() {
-    const [mounted, setMounted] = useState(false)
-    const shouldReduceMotion = useReducedMotion()
+    const enabled = useSyncExternalStore(emptySubscribe, getShouldRender, () => false)
 
-    useEffect(() => {
-        setMounted(true)
-    }, [])
-
-    if (!mounted || shouldReduceMotion) return null
+    if (!enabled) return null
 
     return (
         <>

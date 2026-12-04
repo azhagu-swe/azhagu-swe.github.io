@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Icon } from "@iconify/react"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { useState, useEffect } from "react"
+import { useState, useSyncExternalStore } from "react"
 import { Button } from "@/components/ui/button"
 import { useTheme } from "next-themes"
 import { siteConfig } from "@/config/site"
@@ -18,19 +18,15 @@ interface SidebarProps {
     onClose?: () => void
 }
 
-export function Sidebar({ className, isOpen, isMobile, onClose }: SidebarProps) {
+const emptySubscribe = () => () => {}
+
+export function Sidebar({ className }: SidebarProps) {
     const pathname = usePathname()
-    const [isCollapsed, setIsCollapsed] = useState(false)
-    const [mounted, setMounted] = useState(false)
-
-
-    useEffect(() => {
-        setMounted(true)
-        const saved = localStorage.getItem("sidebar-collapsed")
-        if (saved) {
-            setIsCollapsed(saved === "true")
-        }
-    }, [])
+    const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
+    const [isCollapsed, setIsCollapsed] = useState(() => {
+        if (typeof window === "undefined") return false
+        return localStorage.getItem("sidebar-collapsed") === "true"
+    })
 
     const toggleCollapse = () => {
         const newState = !isCollapsed
@@ -104,6 +100,7 @@ export function Sidebar({ className, isOpen, isMobile, onClose }: SidebarProps) 
                 <div className="flex flex-col gap-2">
                     {siteConfig.sidebarNav.portfolio.map((item) => {
                         const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(`${item.href}/`))
+                        const badge = (item as { badge?: string }).badge
                         return (
                             <Link key={item.href} href={item.href}>
                                 <div
@@ -127,15 +124,13 @@ export function Sidebar({ className, isOpen, isMobile, onClose }: SidebarProps) 
                                             >
                                                 {item.title}
                                             </motion.span>
-                                            {/* @ts-ignore */}
-                                            {item.badge && (
+                                            {badge && (
                                                 <motion.span
                                                     initial={{ opacity: 0, scale: 0.8 }}
                                                     animate={{ opacity: 1, scale: 1 }}
                                                     className="px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 text-[10px] font-bold uppercase tracking-wider border border-emerald-500/20"
                                                 >
-                                                    {/* @ts-ignore */}
-                                                    {item.badge}
+                                                    {badge}
                                                 </motion.span>
                                             )}
                                         </div>

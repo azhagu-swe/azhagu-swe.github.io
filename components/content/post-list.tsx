@@ -7,9 +7,14 @@ import { Post } from "@/lib/types"
 import { Input } from "@/components/ui/input"
 import { Icon } from "@iconify/react"
 import { Badge } from "@/components/ui/badge"
+import dynamic from "next/dynamic"
 import { BentoCard } from "@/components/ui/bento-card"
-import { AiSidebar } from "@/components/ui/ai-sidebar"
 import { cn } from "@/lib/utils"
+
+const AiSidebar = dynamic(
+    () => import("@/components/ui/ai-sidebar").then((mod) => mod.AiSidebar),
+    { ssr: false }
+)
 
 interface PostListProps {
     initialPosts: Post[]

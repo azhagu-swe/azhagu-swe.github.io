@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { Icon } from "@iconify/react"
-import { getPostBySlug, getPostSlugs } from "@/lib/mdx"
+import { getPostBySlug, getPostSlugs, getRawMdxMarkdown } from "@/lib/mdx"
 import { CustomMDX } from "@/components/custom-mdx"
 import { BentoHeader } from "@/components/mdx/bento-header"
 import { Button } from "@/components/ui/button"
+import { CopyMarkdownButton } from "@/components/ui/copy-markdown-button"
 
 interface ProjectPageProps {
     params: Promise<{
@@ -21,7 +22,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: ProjectPageProps) {
     const { slug } = await params
-    const post = await getPostBySlug(slug, "projects" as any) // "projects" is not in the union type in my definition? Let's check logic.
+    const post = await getPostBySlug(slug, "projects")
 
     if (!post) {
         return {}
@@ -36,15 +37,42 @@ export async function generateMetadata({ params }: ProjectPageProps) {
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
     const { slug } = await params
-    const post = await getPostBySlug(slug, "projects" as any)
+    const post = await getPostBySlug(slug, "projects")
 
     if (!post) {
         notFound()
     }
     const { content, frontmatter } = post
+    const rawMarkdown = getRawMdxMarkdown("projects", slug)
+
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        name: frontmatter.title,
+        description: frontmatter.description,
+        datePublished: frontmatter.date,
+        url: `https://azhagu-swe.github.io/projects/${slug}`,
+        codeRepository: frontmatter.repoUrl || "https://github.com/azhagu-swe",
+        programmingLanguage: frontmatter.tags || [],
+        keywords: frontmatter.tags?.join(", "),
+        image: frontmatter.image
+            ? frontmatter.image.startsWith("http")
+                ? frontmatter.image
+                : `https://azhagu-swe.github.io${frontmatter.image}`
+            : undefined,
+        author: {
+            "@type": "Person",
+            name: "Alagappan P",
+            url: "https://azhagu-swe.github.io",
+        },
+    }
 
     return (
         <div className="min-h-screen bg-background text-foreground">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
                 {/* Left: Sticky Mockup (Cinematic) */}
                 <div className="relative hidden lg:flex flex-col justify-center items-center h-screen sticky top-0 bg-muted/20 border-r border-border p-10 overflow-hidden group">
@@ -54,7 +82,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     {/* Mockup Container */}
                     <div className="relative z-10 w-full max-w-lg aspect-video rounded-xl shadow-2xl border border-white/10 overflow-hidden transform group-hover:scale-[1.02] transition-transform duration-700">
                         {frontmatter.image ? (
-                            <img src={frontmatter.image || "/placeholder.png"} alt={frontmatter.title} className="w-full h-full object-cover" />
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={frontmatter.image} alt={frontmatter.title} className="w-full h-full object-cover" />
                         ) : (
                             <div className="w-full h-full bg-gradient-to-br from-neutral-800 to-neutral-900 flex items-center justify-center">
                                 <Icon icon="lucide:image" className="w-12 h-12 text-muted-foreground" />
@@ -62,20 +91,35 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         )}
                     </div>
 
-                    <div className="absolute bottom-10 left-10 z-10">
-                        <Button variant="outline" className="gap-2 backdrop-blur-md bg-white/5 border-white/10 hover:bg-white/10 text-foreground">
-                            <Icon icon="lucide:external-link" />
-                            Live Demo
-                        </Button>
+                    <div className="absolute bottom-10 left-10 z-10 flex items-center gap-3">
+                        {frontmatter.demoUrl && (
+                            <Button asChild variant="outline" className="gap-2 backdrop-blur-md bg-white/5 border-white/10 hover:bg-white/10 text-foreground">
+                                <a href={frontmatter.demoUrl} target="_blank" rel="noopener noreferrer">
+                                    <Icon icon="lucide:external-link" />
+                                    Live Demo
+                                </a>
+                            </Button>
+                        )}
+                        {frontmatter.repoUrl && (
+                            <Button asChild variant="outline" className="gap-2 backdrop-blur-md bg-white/5 border-white/10 hover:bg-white/10 text-foreground">
+                                <a href={frontmatter.repoUrl} target="_blank" rel="noopener noreferrer">
+                                    <Icon icon="mdi:github" />
+                                    Source
+                                </a>
+                            </Button>
+                        )}
                     </div>
                 </div>
 
                 {/* Right: Scrollable Content */}
                 <div className="relative flex flex-col p-6 lg:p-12 xl:p-16 overflow-y-auto">
-                    <Link href="/projects" className="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-8 transition-colors">
-                        <Icon icon="lucide:arrow-left" className="mr-2 h-4 w-4" />
-                        Back to Projects
-                    </Link>
+                    <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+                        <Link href="/projects" className="inline-flex items-center text-sm text-muted-foreground hover:text-primary transition-colors">
+                            <Icon icon="lucide:arrow-left" className="mr-2 h-4 w-4" />
+                            Back to Projects
+                        </Link>
+                        {rawMarkdown && <CopyMarkdownButton markdown={rawMarkdown} />}
+                    </div>
 
                     <BentoHeader
                         title={frontmatter.title}

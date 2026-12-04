@@ -7,8 +7,8 @@ export function MDXImage({
     src,
     alt,
     className,
-    width,
-    height,
+    width: _width,
+    height: _height,
     ...props
 }: React.ImgHTMLAttributes<HTMLImageElement>) {
     return (

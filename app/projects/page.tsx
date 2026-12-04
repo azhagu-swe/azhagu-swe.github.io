@@ -3,7 +3,7 @@ import { Metadata } from "next"
 import { ProjectList } from "@/components/projects/project-list"
 import { PAGES_DATA } from "@/lib/data"
 import { EliteText } from "@/components/ui/elite-text"
-import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
+import type { Post } from "@/lib/types"
 
 export const metadata: Metadata = {
     title: PAGES_DATA.projects.metadata.title,
@@ -21,20 +21,20 @@ export default async function ProjectsPage() {
 
     // Mapping to match existing component expectation if needed (removed manual mapping for now as Velite handles tags)
     // Mapping to match existing component expectation
-    const postsWithRequiredData = posts.map(post => ({
+    const postsWithRequiredData: Post[] = posts.map(post => ({
         slug: post.slugAsParams,
         content: post.body,
-        readingTime: "5 min read", // Placeholder
+        readingTime: post.readingTime,
         frontmatter: {
             title: post.title,
             description: post.description,
             date: post.date,
             tags: post.tags,
-            author: "Alagappan P", // Explicit for compatibility
+            author: "Alagappan P",
             image: post.image,
             published: true
         }
-    })) as unknown as any[] // Temporarily cast to any to bypass strict type mismatch until we unify types completely
+    }))
 
     return (
         <div className="container pt-10 pb-0 max-w-5xl mx-auto">

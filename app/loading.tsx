@@ -1,5 +1,4 @@
 import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
-import { Icon } from "@iconify/react"
 
 export default function Loading() {
     return (

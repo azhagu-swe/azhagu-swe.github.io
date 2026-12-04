@@ -1,13 +1,13 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { HERO_DATA, SOCIAL_PROOF_DATA, TRUSTED_BY_DATA } from "@/lib/data"
+import { HERO_DATA, SOCIAL_PROOF_DATA } from "@/lib/data"
 import Image from "next/image"
 import { Icon } from "@iconify/react"
 import Link from "next/link"
 import { EliteText } from "@/components/ui/elite-text"
 
-const MotionLink = motion(Link)
+const MotionLink = motion.create(Link)
 
 export function HeroSection() {
     const { name, title, tagline, description, images, availability, roles } = HERO_DATA

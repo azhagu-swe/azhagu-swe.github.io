@@ -1,6 +1,6 @@
-
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import dynamic from "next/dynamic";
 import { CRTFlicker } from "@/components/ui/crt-flicker";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -8,10 +8,16 @@ import { MainLayout } from "@/components/layout/main-layout";
 import { FaviconManager } from "@/components/favicon-manager";
 import { Footer } from "@/components/layout/footer";
 import { PwaRegister } from "@/components/pwa-register";
-import { InstallPrompt } from "@/components/pwa/install-prompt";
-import { CommandMenu } from "@/components/command-menu";
+import { CommandMenuLoader } from "@/components/command-menu-loader";
 import { getAllPosts, getAllProjects } from "@/lib/mdx";
-import { SystemBoot } from "@/components/ui/system-boot";
+
+const SystemBoot = dynamic(() =>
+  import("@/components/ui/system-boot").then((mod) => mod.SystemBoot)
+);
+
+const InstallPrompt = dynamic(() =>
+  import("@/components/pwa/install-prompt").then((mod) => mod.InstallPrompt)
+);
 
 const inter = Inter({ subsets: ["latin"], display: 'swap' });
 
@@ -20,13 +26,28 @@ const jsonLd = {
   "@type": "Person",
   name: "Alagappan P",
   url: "https://azhagu-swe.github.io",
+  image: "https://azhagu-swe.github.io/image/profile.webp",
   jobTitle: "High-Performance System Architect",
+  worksFor: {
+    "@type": "Organization",
+    name: "Infosys",
+  },
+  knowsAbout: [
+    "Java",
+    "Spring Boot",
+    "Microservices",
+    "Redis",
+    "PostgreSQL",
+    "Next.js",
+    "TypeScript",
+    "Distributed Systems",
+  ],
   sameAs: [
     "https://github.com/azhagu-swe",
     "https://www.linkedin.com/in/azhagu-swe/",
     "https://twitter.com/azhagu_swe"
   ],
-  description: "A high-performance, Gen-Z styled Portfolio PWA."
+  description: "High-Performance System Architect specializing in scalable microservices, Redis caching, and distributed systems."
 };
 
 export const metadata: Metadata = {
@@ -64,14 +85,25 @@ export const metadata: Metadata = {
   },
 };
 
-
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const posts = await getAllPosts("blog")
-  const projects = await getAllProjects()
+  const [posts, projects] = await Promise.all([
+    getAllPosts("blog"),
+    getAllProjects(),
+  ]);
+
+  const searchPosts = posts.map((p) => ({
+    slug: p.slug,
+    frontmatter: { title: p.frontmatter.title },
+  }));
+
+  const searchProjects = projects.map((p) => ({
+    slug: p.slugAsParams,
+    frontmatter: { title: p.title },
+  }));
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -98,7 +130,7 @@ export default async function RootLayout({
         >
           <SystemBoot />
           <FaviconManager />
-          <CommandMenu posts={posts} />
+          <CommandMenuLoader posts={searchPosts} projects={searchProjects} />
           <MainLayout footer={<Footer />}>{children}</MainLayout>
           <PwaRegister />
           <InstallPrompt />

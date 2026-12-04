@@ -36,7 +36,7 @@ export function NewsletterForm() {
                         <Icon icon="lucide:check-circle-2" className="w-5 h-5 shrink-0" />
                         <div>
                             <p className="font-semibold text-sm">Welcome aboard! 🚀</p>
-                            <p className="text-xs opacity-90">You've successfully joined the network.</p>
+                            <p className="text-xs opacity-90">You&apos;ve successfully joined the network.</p>
                         </div>
                     </motion.div>
                 ) : (
