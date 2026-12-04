@@ -7,21 +7,23 @@ export function MDXImage({
     src,
     alt,
     className,
-    width: _width,
-    height: _height,
+    width,
+    height,
     ...props
 }: React.ImgHTMLAttributes<HTMLImageElement>) {
+    const parsedWidth = typeof width === "number" ? width : Number(width) || 1200
+    const parsedHeight = typeof height === "number" ? height : Number(height) || 675
+
     return (
         <div className="relative my-8 rounded-lg overflow-hidden border border-border shadow-lg bg-muted/20">
             <Image
                 src={(src as string) || ""}
                 alt={alt || "Blog Image"}
-                width={0}
-                height={0}
-                sizes="100vw"
+                width={parsedWidth}
+                height={parsedHeight}
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, 800px"
                 className={cn("w-full h-auto object-cover", className)}
-                unoptimized // Since you're using 'export', this should likely be true or handled by next.config
-                quality={90}
                 {...props}
             />
             {alt && (

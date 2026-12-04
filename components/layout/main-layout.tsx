@@ -5,12 +5,40 @@ import { Sidebar } from "@/components/layout/sidebar"
 import { Navbar } from "@/components/layout/navbar"
 import { useSidebar } from "@/hooks/use-sidebar"
 import { ScrollToTopFab } from "@/components/ui/scroll-to-top-fab"
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 import { MouseGlow } from "@/components/ui/mouse-glow"
+import { useMatrixSound } from "@/hooks/use-matrix-sound"
 
 export function MainLayout({ children, footer }: { children: React.ReactNode, footer: React.ReactNode }) {
     const { isOpen, toggle, setOpen, isMobile } = useSidebar()
     const mainRef = useRef<HTMLElement>(null)
+    const { playSound } = useMatrixSound()
+
+    useEffect(() => {
+        const container = mainRef.current
+        if (!container) return
+
+        const onPointerOver = (e: MouseEvent) => {
+            const card = (e.target as HTMLElement | null)?.closest("[data-matrix-card]")
+            if (!card) return
+            if (e.relatedTarget instanceof Node && card.contains(e.relatedTarget)) return
+            if (card.getAttribute("data-matrix-card") === "hover") {
+                playSound("hover")
+            }
+        }
+
+        const onClick = (e: MouseEvent) => {
+            const card = (e.target as HTMLElement | null)?.closest("[data-matrix-card]")
+            if (card) playSound("click")
+        }
+
+        container.addEventListener("mouseover", onPointerOver)
+        container.addEventListener("click", onClick)
+        return () => {
+            container.removeEventListener("mouseover", onPointerOver)
+            container.removeEventListener("click", onClick)
+        }
+    }, [playSound])
 
     return (
         <div className="flex h-screen overflow-hidden bg-background text-foreground transition-colors duration-300 p-2.5 gap-2.5 print:p-0 print:h-auto print:overflow-visible print:block">

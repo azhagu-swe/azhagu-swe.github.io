@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import { Icon } from "@iconify/react"
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react"
 import { getAllPosts, getPostBySlug, getPostSlugs } from "@/lib/mdx"
 import { CustomMDX } from "@/components/custom-mdx"
 import { BentoHeader } from "@/components/mdx/bento-header"
@@ -74,7 +74,7 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
 
             <div className="container py-10 mx-auto max-w-5xl px-4 md:px-6">
                 <Link href="/tutorials" className="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-8 transition-colors">
-                    <Icon icon="lucide:arrow-left" className="mr-2 h-4 w-4" />
+                    <ArrowLeft className="mr-2 h-4 w-4" />
                     Back to Labs
                 </Link>
 
@@ -100,26 +100,26 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
                     {prevTutorial ? (
                         <Button asChild variant="ghost" className="text-muted-foreground gap-2">
                             <Link href={`/tutorials/${prevTutorial.slug}`}>
-                                <Icon icon="lucide:chevron-left" /> {prevTutorial.frontmatter.title}
+                                <ChevronLeft className="w-4 h-4" /> {prevTutorial.frontmatter.title}
                             </Link>
                         </Button>
                     ) : (
                         <Button asChild variant="ghost" className="text-muted-foreground gap-2">
                             <Link href="/tutorials">
-                                <Icon icon="lucide:chevron-left" /> All Labs
+                                <ChevronLeft className="w-4 h-4" /> All Labs
                             </Link>
                         </Button>
                     )}
                     {nextTutorial ? (
                         <Button asChild className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-500/20">
                             <Link href={`/tutorials/${nextTutorial.slug}`}>
-                                {nextTutorial.frontmatter.title} <Icon icon="lucide:chevron-right" />
+                                {nextTutorial.frontmatter.title} <ChevronRight className="w-4 h-4" />
                             </Link>
                         </Button>
                     ) : (
                         <Button asChild className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-500/20">
                             <Link href="/projects">
-                                Explore Projects <Icon icon="lucide:chevron-right" />
+                                Explore Projects <ChevronRight className="w-4 h-4" />
                             </Link>
                         </Button>
                     )}

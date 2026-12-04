@@ -1,9 +1,6 @@
-"use client"
-
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { Sparkles } from "lucide-react"
 import { Post } from "@/lib/types"
-import { Icon } from "@iconify/react"
 import { formatDate } from "@/lib/utils"
 
 interface RelatedPostsProps {
@@ -16,17 +13,12 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
     return (
         <section className="mt-20 pt-10 border-t border-border">
             <h3 className="text-2xl font-bold mb-8 flex items-center gap-2">
-                <Icon icon="lucide:sparkles" className="w-6 h-6 text-primary" />
+                <Sparkles className="w-6 h-6 text-primary" />
                 Read Next
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {posts.map((post, index) => (
-                    <motion.div
-                        key={post.slug}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: index * 0.1, duration: 0.5 }}
-                    >
+                {posts.map((post) => (
+                    <div key={post.slug}>
                         <Link href={`/blog/${post.slug}`} className="group block h-full">
                             <article className="flex flex-col h-full rounded-xl border border-border/50 bg-card p-5 transition-all hover:bg-accent/5 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5">
                                 <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
@@ -59,7 +51,7 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
                                 </div>
                             </article>
                         </Link>
-                    </motion.div>
+                    </div>
                 ))}
             </div>
         </section>

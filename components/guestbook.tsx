@@ -3,8 +3,7 @@
 import { useSyncExternalStore } from "react"
 import dynamic from "next/dynamic"
 import { useTheme } from "next-themes"
-import { motion } from "framer-motion"
-import { Icon } from "@iconify/react"
+import { AlertTriangle } from "lucide-react"
 
 const Giscus = dynamic(() => import("@giscus/react"), {
     ssr: false,
@@ -35,41 +34,28 @@ export function Guestbook() {
     if (!REPO_ID || !CATEGORY_ID) {
         return (
             <section className="w-full max-w-4xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="rounded-2xl border border-yellow-500/20 bg-yellow-500/5 p-8 text-center"
-                >
-                    <Icon icon="lucide:alert-triangle" className="w-10 h-10 text-yellow-500 mx-auto mb-4" />
+                <div className="rounded-2xl border border-yellow-500/20 bg-yellow-500/5 p-8 text-center">
+                    <AlertTriangle className="w-10 h-10 text-yellow-500 mx-auto mb-4" />
                     <h2 className="text-xl font-bold mb-2">Guestbook Configuration Required</h2>
                     <p className="text-muted-foreground mb-6">
                         To enable the Guestbook, you need to get your <strong>Repo ID</strong> and <strong>Category ID</strong> from Giscus.
                     </p>
-                </motion.div>
+                </div>
             </section>
         )
     }
 
     return (
         <section className="w-full max-w-4xl mx-auto space-y-8">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-center space-y-4"
-            >
+            <div className="text-center space-y-4">
                 <h1 className="text-3xl font-bold tracking-tight">Community Guestbook</h1>
                 <p className="text-muted-foreground max-w-lg mx-auto">
                     Ask questions, share feedback, or just say hello!
                     Powered by GitHub Discussions.
                 </p>
-            </motion.div>
+            </div>
 
-            <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2 }}
-                className="bg-card/50 backdrop-blur-sm border border-border rounded-xl p-4 md:p-8"
-            >
+            <div className="bg-card/50 backdrop-blur-sm border border-border rounded-xl p-4 md:p-8">
                 <Giscus
                     id="comments"
                     repo={REPO}
@@ -84,7 +70,7 @@ export function Guestbook() {
                     lang="en"
                     loading="lazy"
                 />
-            </motion.div>
+            </div>
         </section>
     )
 }

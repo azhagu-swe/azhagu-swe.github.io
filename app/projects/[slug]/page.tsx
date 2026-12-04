@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import { Icon } from "@iconify/react"
+import Image from "next/image"
+import { ArrowLeft, ExternalLink, Image as ImageIcon } from "lucide-react"
+import { BrandIcon } from "@/components/icons"
 import { getPostBySlug, getPostSlugs, getRawMdxMarkdown } from "@/lib/mdx"
 import { CustomMDX } from "@/components/custom-mdx"
 import { BentoHeader } from "@/components/mdx/bento-header"
@@ -80,11 +82,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     {/* Mockup Container */}
                     <div className="relative z-10 w-full max-w-lg aspect-video rounded-xl shadow-2xl border border-white/10 overflow-hidden transform group-hover:scale-[1.02] transition-transform duration-700">
                         {frontmatter.image ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={frontmatter.image} alt={frontmatter.title} className="w-full h-full object-cover" />
+                            <Image
+                                src={frontmatter.image}
+                                alt={frontmatter.title}
+                                fill
+                                priority
+                                sizes="(max-width: 1024px) 100vw, 50vw"
+                                className="object-cover"
+                            />
                         ) : (
                             <div className="w-full h-full bg-gradient-to-br from-neutral-800 to-neutral-900 flex items-center justify-center">
-                                <Icon icon="lucide:image" className="w-12 h-12 text-muted-foreground" />
+                                <ImageIcon className="w-12 h-12 text-muted-foreground" />
                             </div>
                         )}
                     </div>
@@ -93,7 +101,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         {frontmatter.demoUrl && (
                             <Button asChild variant="outline" className="gap-2 backdrop-blur-md bg-white/5 border-white/10 hover:bg-white/10 text-foreground">
                                 <a href={frontmatter.demoUrl} target="_blank" rel="noopener noreferrer">
-                                    <Icon icon="lucide:external-link" />
+                                    <ExternalLink className="w-4 h-4" />
                                     Live Demo
                                 </a>
                             </Button>
@@ -101,7 +109,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         {frontmatter.repoUrl && (
                             <Button asChild variant="outline" className="gap-2 backdrop-blur-md bg-white/5 border-white/10 hover:bg-white/10 text-foreground">
                                 <a href={frontmatter.repoUrl} target="_blank" rel="noopener noreferrer">
-                                    <Icon icon="mdi:github" />
+                                    <BrandIcon icon="mdi:github" className="w-4 h-4" />
                                     Source
                                 </a>
                             </Button>
@@ -113,7 +121,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <div className="relative flex flex-col p-6 lg:p-12 xl:p-16 overflow-y-auto">
                     <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
                         <Link href="/projects" className="inline-flex items-center text-sm text-muted-foreground hover:text-primary transition-colors">
-                            <Icon icon="lucide:arrow-left" className="mr-2 h-4 w-4" />
+                            <ArrowLeft className="mr-2 h-4 w-4" />
                             Back to Projects
                         </Link>
                         {rawMarkdown && <CopyMarkdownButton markdown={rawMarkdown} />}
@@ -129,9 +137,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     {(frontmatter.image || frontmatter.demoUrl || frontmatter.repoUrl) && (
                         <div className="lg:hidden mb-8 space-y-4">
                             {frontmatter.image && (
-                                <div className="w-full aspect-video rounded-xl border border-border overflow-hidden shadow-lg">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img src={frontmatter.image} alt={frontmatter.title} className="w-full h-full object-cover" />
+                                <div className="relative w-full aspect-video rounded-xl border border-border overflow-hidden shadow-lg">
+                                    <Image
+                                        src={frontmatter.image}
+                                        alt={frontmatter.title}
+                                        fill
+                                        priority
+                                        sizes="100vw"
+                                        className="object-cover"
+                                    />
                                 </div>
                             )}
                             {(frontmatter.demoUrl || frontmatter.repoUrl) && (
@@ -139,7 +153,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                                     {frontmatter.demoUrl && (
                                         <Button asChild variant="outline" size="sm" className="gap-2">
                                             <a href={frontmatter.demoUrl} target="_blank" rel="noopener noreferrer">
-                                                <Icon icon="lucide:external-link" className="w-4 h-4" />
+                                                <ExternalLink className="w-4 h-4" />
                                                 Live Demo
                                             </a>
                                         </Button>
@@ -147,7 +161,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                                     {frontmatter.repoUrl && (
                                         <Button asChild variant="outline" size="sm" className="gap-2">
                                             <a href={frontmatter.repoUrl} target="_blank" rel="noopener noreferrer">
-                                                <Icon icon="mdi:github" className="w-4 h-4" />
+                                                <BrandIcon icon="mdi:github" className="w-4 h-4" />
                                                 Source
                                             </a>
                                         </Button>

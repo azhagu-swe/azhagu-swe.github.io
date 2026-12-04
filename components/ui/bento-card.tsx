@@ -1,7 +1,4 @@
-"use client"
-
-import { motion } from "framer-motion"
-import { Icon } from "@iconify/react"
+import { ArrowRight, Terminal } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
@@ -14,16 +11,11 @@ interface BentoCardProps {
     basePath: string
 }
 
-export function BentoCard({ post, className, delay = 0, basePath }: BentoCardProps) {
-    // Determine card type based on tags or random fallback for demo
-    // In a real app, this might be a specific frontmatter field
+export function BentoCard({ post, className, basePath }: BentoCardProps) {
     const isCodeHeavy = post.frontmatter.tags?.some(t => ["React", "Typescript", "Node.js"].includes(t)) || false
 
     return (
-        <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, delay: delay * 0.1 }}
+        <div
             className={cn(
                 "group relative overflow-hidden rounded-2xl bg-card border border-border/50 hover:border-primary/50 hover:shadow-[0_0_20px_hsla(var(--primary),0.2)] transition-all duration-500 flex flex-col",
                 className
@@ -90,15 +82,15 @@ export function BentoCard({ post, className, delay = 0, basePath }: BentoCardPro
 
                     <div className="mt-auto flex items-center justify-between">
                         <div className="flex items-center gap-2 text-xs text-muted-foreground/60 font-mono uppercase">
-                            <Icon icon="lucide:terminal" className="w-3 h-3" />
+                            <Terminal className="w-3 h-3" />
                             {post.readingTime}
                         </div>
                         <div className="p-2 rounded-full hover:bg-primary/10 transition-colors text-muted-foreground/50 group-hover:text-primary">
-                            <Icon icon="lucide:arrow-right" className="w-4 h-4" />
+                            <ArrowRight className="w-4 h-4" />
                         </div>
                     </div>
                 </div>
             </Link>
-        </motion.div>
+        </div>
     )
 }

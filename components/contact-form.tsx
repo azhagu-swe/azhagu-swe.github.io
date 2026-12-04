@@ -3,7 +3,7 @@
 import { FormEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Icon } from "@iconify/react"
+import { Mail } from "lucide-react"
 import { CONTACT_DATA } from "@/lib/data"
 
 export function ContactForm() {
@@ -56,7 +56,7 @@ export function ContactForm() {
                 type="submit"
                 className="w-full h-12 text-base font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/30"
             >
-                <Icon icon="lucide:mail" className="w-4 h-4 mr-2" />
+                <Mail className="w-4 h-4 mr-2" />
                 Compose Email
             </Button>
         </form>

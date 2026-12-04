@@ -1,40 +1,51 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { motion, useScroll, useSpring } from "framer-motion"
+import { useEffect, useRef } from "react"
 
 export function ReadingProgress() {
-    const { scrollYProgress } = useScroll()
-    const scaleX = useSpring(scrollYProgress, {
-        stiffness: 100,
-        damping: 30,
-        restDelta: 0.001
-    })
-
-    const [isVisible, setIsVisible] = useState(false)
+    const barRef = useRef<HTMLDivElement>(null)
+    const glowRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        const handleScroll = () => {
-            if (window.scrollY > 100) {
-                setIsVisible(true)
-            } else {
-                setIsVisible(false)
-            }
+        let rafId = 0
+        const updateProgress = () => {
+            cancelAnimationFrame(rafId)
+            rafId = requestAnimationFrame(() => {
+                const scrollTop = window.scrollY
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight
+                const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0
+                const visible = scrollTop > 100 ? "1" : "0"
+
+                if (barRef.current) {
+                    barRef.current.style.transform = `scaleX(${progress})`
+                    barRef.current.style.opacity = visible
+                }
+                if (glowRef.current) {
+                    glowRef.current.style.transform = `scaleX(${progress})`
+                    glowRef.current.style.opacity = visible
+                }
+            })
         }
 
-        window.addEventListener("scroll", handleScroll)
-        return () => window.removeEventListener("scroll", handleScroll)
+        window.addEventListener("scroll", updateProgress, { passive: true })
+        updateProgress()
+        return () => {
+            cancelAnimationFrame(rafId)
+            window.removeEventListener("scroll", updateProgress)
+        }
     }, [])
 
     return (
         <>
-            <motion.div
-                className="fixed top-0 left-0 right-0 h-1 z-50 origin-left bg-gradient-to-r from-primary via-accent to-primary background-animate"
-                style={{ scaleX, opacity: isVisible ? 1 : 0, transition: "opacity 0.3s" }}
+            <div
+                ref={barRef}
+                className="fixed top-0 left-0 right-0 h-1 z-50 origin-left bg-gradient-to-r from-primary via-accent to-primary transition-opacity duration-300 opacity-0"
+                style={{ transform: "scaleX(0)" }}
             />
-            <motion.div
-                className="fixed top-0 left-0 right-0 h-1 z-40 origin-left bg-primary/20 blur-sm"
-                style={{ scaleX, opacity: isVisible ? 1 : 0, transition: "opacity 0.3s" }}
+            <div
+                ref={glowRef}
+                className="fixed top-0 left-0 right-0 h-1 z-40 origin-left bg-primary/20 blur-sm transition-opacity duration-300 opacity-0"
+                style={{ transform: "scaleX(0)" }}
             />
         </>
     )

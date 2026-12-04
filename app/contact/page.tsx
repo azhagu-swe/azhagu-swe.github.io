@@ -1,6 +1,7 @@
 import { CONTACT_DATA, HERO_DATA } from "@/lib/data"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Icon } from "@iconify/react"
+import { Handshake, Mail } from "lucide-react"
+import { BrandIcon } from "@/components/icons"
 import { Metadata } from "next"
 import Link from "next/link"
 import { EliteText } from "@/components/ui/elite-text"
@@ -59,7 +60,7 @@ export default function ContactPage() {
                     {/* How We'll Work Together - Psychology: Consultant framing */}
                     <div className="p-5 rounded-xl bg-card/50 border border-border/50 space-y-4">
                         <h3 className="font-semibold flex items-center gap-2">
-                            <Icon icon="lucide:handshake" className="w-5 h-5 text-primary" />
+                            <Handshake className="w-5 h-5 text-primary" />
                             How We&apos;ll Work Together
                         </h3>
                         <div className="space-y-3 text-sm">
@@ -94,7 +95,7 @@ export default function ContactPage() {
                                     <Card className="bg-card/50 border-border/50 hover:border-primary/50 transition-colors h-full">
                                         <CardContent className="p-4 flex items-center gap-4">
                                             <div className="p-2 rounded-md bg-secondary text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                                                <Icon icon={link.icon} className="w-6 h-6" />
+                                                <BrandIcon icon={link.icon} className="w-6 h-6" />
                                             </div>
                                             <div>
                                                 <p className="font-semibold text-sm">{link.platform}</p>
@@ -113,7 +114,7 @@ export default function ContactPage() {
                     <Card className="bg-card/50 backdrop-blur-sm border-border/50">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
-                                <Icon icon="lucide:mail" className="w-5 h-5 text-primary" />
+                                <Mail className="w-5 h-5 text-primary" />
                                 Start a Conversation
                             </CardTitle>
                             <CardDescription>

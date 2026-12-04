@@ -1,9 +1,6 @@
-"use client"
-
-import { Icon } from "@iconify/react"
-import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
+import { BrandIcon } from "@/components/icons"
 
 interface StatsCardProps {
     title: string
@@ -15,26 +12,23 @@ interface StatsCardProps {
     delay?: number
 }
 
-export function StatsCard({ title, value, icon, trend, trendUp, description, delay = 0 }: StatsCardProps) {
+export function StatsCard({ title, value, icon, trend, trendUp, description }: StatsCardProps) {
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay }}>
+        <div>
             <MatrixWrapper className="h-full rounded-2xl border border-border/50 bg-card/30 p-6 backdrop-blur-md transition-all hover:bg-card/50 hover:shadow-lg hover:shadow-primary/10">
                 <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-primary/10 blur-3xl transition-all group-hover:bg-primary/20" />
 
                 <div className="relative z-10 flex flex-col gap-4">
                     <div className="flex items-center justify-between">
                         <div className="rounded-full bg-primary/10 p-3 text-primary">
-                            <Icon icon={icon} className="h-6 w-6" />
+                            <BrandIcon icon={icon} className="h-6 w-6" />
                         </div>
                         {trend && (
                             <div className={cn(
                                 "flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full bg-background/50",
                                 trendUp ? "text-emerald-500" : "text-rose-500"
                             )}>
-                                <Icon icon={trendUp ? "lucide:trending-up" : "lucide:trending-down"} className="h-3 w-3" />
+                                <BrandIcon icon={trendUp ? "lucide:trending-up" : "lucide:trending-down"} className="h-3 w-3" />
                                 <span>{trend}</span>
                             </div>
                         )}
@@ -50,6 +44,6 @@ export function StatsCard({ title, value, icon, trend, trendUp, description, del
                     )}
                 </div>
             </MatrixWrapper>
-        </motion.div >
+        </div>
     )
 }

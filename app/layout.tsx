@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import dynamic from "next/dynamic";
 import { CRTFlicker } from "@/components/ui/crt-flicker";
 import "./globals.css";
@@ -10,7 +10,6 @@ import { Footer } from "@/components/layout/footer";
 import { PwaRegister } from "@/components/pwa-register";
 import { CommandMenuLoader } from "@/components/command-menu-loader";
 import { JsonLd } from "@/components/json-ld";
-import { getAllPosts, getAllProjects } from "@/lib/mdx";
 
 const SystemBoot = dynamic(() =>
   import("@/components/ui/system-boot").then((mod) => mod.SystemBoot)
@@ -20,7 +19,12 @@ const InstallPrompt = dynamic(() =>
   import("@/components/pwa/install-prompt").then((mod) => mod.InstallPrompt)
 );
 
-const inter = Inter({ subsets: ["latin"], display: 'swap' });
+const inter = Inter({ subsets: ["latin"], display: "swap" });
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains-mono",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -86,26 +90,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [posts, projects] = await Promise.all([
-    getAllPosts("blog"),
-    getAllProjects(),
-  ]);
-
-  const searchPosts = posts.map((p) => ({
-    slug: p.slug,
-    frontmatter: { title: p.frontmatter.title },
-  }));
-
-  const searchProjects = projects.map((p) => ({
-    slug: p.slugAsParams,
-    frontmatter: { title: p.title },
-  }));
-
   const isDev = process.env.NODE_ENV !== "production";
   const cspContent = [
     "default-src 'self'",
@@ -113,10 +102,10 @@ export default async function RootLayout({
     "object-src 'none'",
     "form-action 'self' mailto:",
     `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://giscus.app`,
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://giscus.app",
-    "font-src 'self' https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline' https://giscus.app",
+    "font-src 'self'",
     "img-src 'self' data: https://github.com https://avatars.githubusercontent.com https://placehold.co",
-    "connect-src 'self' https://api.github.com https://api.iconify.design https://giscus.app",
+    "connect-src 'self' https://api.github.com https://giscus.app",
     "frame-src 'self' https://giscus.app",
   ].join("; ");
 
@@ -126,7 +115,7 @@ export default async function RootLayout({
         <meta httpEquiv="Content-Security-Policy" content={cspContent} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.className} ${jetbrainsMono.variable}`}>
         <CRTFlicker />
         <JsonLd data={jsonLd} />
         <ThemeProvider
@@ -138,7 +127,7 @@ export default async function RootLayout({
         >
           <SystemBoot />
           <FaviconManager />
-          <CommandMenuLoader posts={searchPosts} projects={searchProjects} />
+          <CommandMenuLoader />
           <MainLayout footer={<Footer />}>{children}</MainLayout>
           <PwaRegister />
           <InstallPrompt />

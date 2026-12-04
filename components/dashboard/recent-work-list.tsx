@@ -1,8 +1,5 @@
-"use client"
-
-import { Icon } from "@iconify/react"
 import Link from "next/link"
-import { motion } from "framer-motion"
+import { FolderCode } from "lucide-react"
 import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
 import { EliteText } from "@/components/ui/elite-text"
 
@@ -34,25 +31,20 @@ export function RecentWorkList() {
     return (
         <MatrixWrapper className="flex flex-col gap-4 rounded-2xl border border-border/50 bg-card/30 p-6 backdrop-blur-md">
             <div className="flex items-center justify-between">
-                <EliteText text="Recent Projects" className="text-lg font-semibold" delay={0.1} />
+                <EliteText text="Recent Projects" className="text-lg font-semibold" />
                 <Link href="/projects" className="text-xs text-primary hover:underline">View All</Link>
             </div>
 
             <div className="space-y-4">
-                {RECENT_WORKS.map((work, i) => (
-                    <motion.div
-                        key={work.href}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.1 * i }}
-                    >
+                {RECENT_WORKS.map((work) => (
+                    <div key={work.href}>
                         <Link
                             href={work.href}
                             className="flex items-center justify-between p-3 rounded-xl bg-background/40 border border-transparent hover:border-primary/20 hover:bg-background/60 transition-all group"
                         >
                             <div className="flex items-center gap-3">
                                 <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                                    <Icon icon="lucide:folder-code" className="h-5 w-5" />
+                                    <FolderCode className="h-5 w-5" />
                                 </div>
                                 <div>
                                     <h4 className="text-sm font-medium group-hover:text-primary transition-colors">{work.title}</h4>
@@ -70,7 +62,7 @@ export function RecentWorkList() {
                                 </span>
                             </div>
                         </Link>
-                    </motion.div>
+                    </div>
                 ))}
             </div>
         </MatrixWrapper>

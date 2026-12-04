@@ -2,10 +2,10 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { motion, AnimatePresence, LayoutGroup } from "framer-motion"
+import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion"
 import { Post } from "@/lib/types"
 import { Input } from "@/components/ui/input"
-import { Icon } from "@iconify/react"
+import { Search, Terminal } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { BentoCard } from "@/components/ui/bento-card"
 import { cn } from "@/lib/utils"
@@ -44,7 +44,7 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
                 <div className="relative max-w-md mx-auto group z-20 sticky top-4">
                     <div className="absolute inset-0 bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full" />
                     <div className="relative flex items-center bg-background/80 backdrop-blur-md border border-primary/30 rounded-full shadow-2xl transition-all focus-within:border-primary focus-within:shadow-[0_0_20px_hsla(var(--primary),0.2)]">
-                        <Icon icon="lucide:search" className="absolute left-4 text-primary/50 w-4 h-4 group-focus-within:text-primary transition-colors" />
+                        <Search className="absolute left-4 text-primary/50 w-4 h-4 group-focus-within:text-primary transition-colors" />
                         <Input
                             placeholder="Search archive..."
                             className="pl-10 h-10 bg-transparent border-none focus-visible:ring-0 placeholder:text-primary/30 text-sm font-mono text-primary"
@@ -57,12 +57,11 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
                     </div>
                 </div>
 
-                <LayoutGroup>
+                <LazyMotion features={domAnimation} strict>
                     {/* Hero Section - Semantic */}
                     <AnimatePresence>
                         {heroPost && (
-                            <motion.div
-                                layout
+                            <m.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, height: 0 }}
@@ -104,7 +103,7 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
                                         </div>
                                     </div>
                                 </Link>
-                            </motion.div>
+                            </m.div>
                         )}
                     </AnimatePresence>
 
@@ -121,39 +120,37 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
                     </div>
 
                     {/* Bento Grid Section */}
-                    <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 auto-rows-[minmax(300px,auto)]">
-                        <AnimatePresence mode="popLayout">
-                            {gridPosts.map((post, i) => {
-                                const isLarge = (i + 1) % 7 === 0
-                                const isWide = (i + 1) % 3 === 0 && !isLarge
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 auto-rows-[minmax(300px,auto)]">
+                        {gridPosts.map((post, i) => {
+                            const isLarge = (i + 1) % 7 === 0
+                            const isWide = (i + 1) % 3 === 0 && !isLarge
 
-                                return (
-                                    <BentoCard
-                                        key={post.slug}
-                                        post={post}
-                                        basePath={basePath}
-                                        className={cn(
-                                            isLarge ? "md:col-span-2 md:row-span-2" : isWide ? "md:col-span-2" : "col-span-1"
-                                        )}
-                                        delay={i}
-                                    />
-                                )
-                            })}
-                        </AnimatePresence>
-                    </motion.div>
+                            return (
+                                <BentoCard
+                                    key={post.slug}
+                                    post={post}
+                                    basePath={basePath}
+                                    className={cn(
+                                        isLarge ? "md:col-span-2 md:row-span-2" : isWide ? "md:col-span-2" : "col-span-1"
+                                    )}
+                                    delay={i}
+                                />
+                            )
+                        })}
+                    </div>
 
                     {/* Empty State */}
                     {filteredPosts.length === 0 && (
-                        <motion.div
+                        <m.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             className="text-center py-20 border border-dashed border-white/10 rounded-xl"
                         >
-                            <Icon icon="lucide:terminal" className="w-12 h-12 text-muted-foreground/20 mx-auto mb-4" />
+                            <Terminal className="w-12 h-12 text-muted-foreground/20 mx-auto mb-4" />
                             <p className="font-mono text-muted-foreground">ERROR 404: NO_DATA_FOUND</p>
-                        </motion.div>
+                        </m.div>
                     )}
-                </LayoutGroup>
+                </LazyMotion>
             </div>
         </div>
     )

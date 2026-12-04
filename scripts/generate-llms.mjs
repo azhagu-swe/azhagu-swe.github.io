@@ -174,6 +174,20 @@ function generateLlmsTxt() {
     const outPath = path.join(ROOT, 'public/llms.txt');
     fs.writeFileSync(outPath, lines.join('\n'), 'utf8');
     console.log(`llms.txt generated at public/llms.txt (${projects.length} projects, ${posts.length} posts, ${tutorials.length} tutorials)`);
+
+    const searchIndex = {
+        posts: posts.map((p) => ({
+            slug: p.slug,
+            frontmatter: { title: p.title },
+        })),
+        projects: projects.map((p) => ({
+            slug: p.slug,
+            frontmatter: { title: p.title },
+        })),
+    };
+    const searchIndexPath = path.join(ROOT, 'public/search-index.json');
+    fs.writeFileSync(searchIndexPath, JSON.stringify(searchIndex), 'utf8');
+    console.log(`search-index.json generated at public/search-index.json`);
 }
 
 generateLlmsTxt();

@@ -2,35 +2,60 @@ import { execSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 
-const dir = 'public/image';
-const files = fs.readdirSync(dir).filter(f => /\.(png|jpe?g)$/i.test(f));
+function collectImages(dir) {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    const results = [];
+    for (const entry of entries) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+            results.push(...collectImages(full));
+        } else if (/\.(png|jpe?g|webp)$/i.test(entry.name)) {
+            results.push(full);
+        }
+    }
+    return results;
+}
 
-console.log(`Found ${files.length} images to optimize.`);
+const files = collectImages('public/image');
+console.log(`Found ${files.length} images to check/optimize.`);
 
-// Install sharp-cli once to ensure cache
 try {
-    console.log("Ensuring sharp-cli is ready...");
     execSync('npx --yes sharp-cli --version', { stdio: 'inherit' });
 } catch {
     // ignore
 }
 
 for (const file of files) {
-    const input = path.join(dir, file).replace(/\\/g, '/');
-    // Using .webp extension
-    const output = path.join(dir, file.replace(/\.(png|jpe?g)$/i, '.webp')).replace(/\\/g, '/');
+    const normalized = file.replace(/\\/g, '/');
+    const isLogo = normalized.includes('/logo/');
+    const maxWidth = isLogo ? 256 : 960;
+    const isWebp = /\.webp$/i.test(normalized);
+    const output = isWebp ? normalized : normalized.replace(/\.(png|jpe?g)$/i, '.webp');
 
-    if (fs.existsSync(output)) {
-        console.log(`Skipping ${file} (webp exists)`);
+    if (!isWebp && fs.existsSync(output)) {
+        console.log(`Skipping ${normalized} (webp exists)`);
         continue;
     }
 
-    console.log(`Optimizing ${file}...`);
+    const stat = fs.statSync(normalized);
+    if (isWebp && stat.size < 100 * 1024) {
+        continue;
+    }
+
+    const tempOut = `${output}.tmp.webp`;
+    console.log(`Optimizing ${normalized} (maxWidth=${maxWidth})...`);
     try {
-        // reduce quality to 80 for webp
-        execSync(`npx --yes sharp-cli -i "${input}" -o "${output}" --quality 80`, { stdio: 'inherit' });
+        execSync(`npx --yes sharp-cli -i "${normalized}" -o "${tempOut}" --quality 78 resize ${maxWidth}`, { stdio: 'inherit' });
+        if (fs.existsSync(tempOut)) {
+            if (!isWebp || fs.statSync(tempOut).size < stat.size) {
+                fs.renameSync(tempOut, output);
+            } else {
+                fs.unlinkSync(tempOut);
+            }
+        }
     } catch (err) {
-        console.error(`Failed to optimize ${file}:`, err.message);
+        if (fs.existsSync(tempOut)) fs.unlinkSync(tempOut);
+        console.error(`Failed to optimize ${normalized}:`, err.message);
     }
 }
 

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Icon } from "@iconify/react"
+import { Check, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -40,10 +40,11 @@ export function CopyMarkdownButton({
             )}
             aria-label={copied ? "Copied markdown to clipboard" : label}
         >
-            <Icon
-                icon={copied ? "lucide:check" : "lucide:file-text"}
-                className={cn("w-4 h-4", copied && "text-primary")}
-            />
+            {copied ? (
+                <Check className="w-4 h-4 text-primary" />
+            ) : (
+                <FileText className="w-4 h-4" />
+            )}
             <span>{copied ? "Copied Markdown" : label}</span>
         </Button>
     )

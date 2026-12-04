@@ -7,11 +7,11 @@ import { TestimonialsSection } from "@/components/testimonials-section"
 import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
 import { AchievementHighlights } from "@/components/social-proof"
 import { STATS_DATA } from "@/lib/data"
-import { getGitHubEvents } from "@/lib/github"
+import { getGitHubWeeklySummary } from "@/lib/github"
 
 export default async function Home() {
-  // Fetch GitHub data at build time
-  const githubEvents = await getGitHubEvents("azhagu-swe")
+  // Pre-aggregate GitHub activity at build time (12 buckets instead of 100 raw events)
+  const githubActivity = await getGitHubWeeklySummary("azhagu-swe")
 
   // Enhanced Stats with Power Metrics - Psychology: Specific numbers = credibility
   const powerStats = {
@@ -78,7 +78,7 @@ export default async function Home() {
 
         {/* Sidebar Area (1 col) */}
         <div className="flex flex-col gap-6">
-          <ActivityGraph initialData={githubEvents} />
+          <ActivityGraph summary={githubActivity} />
 
           {/* Quick Actions with Enhanced Styling */}
           <MatrixWrapper className="rounded-2xl border border-border/50 bg-card/30 p-6 backdrop-blur-md h-fit">

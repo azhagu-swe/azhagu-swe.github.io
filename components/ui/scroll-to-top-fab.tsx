@@ -1,9 +1,9 @@
 "use client"
 
-import { Icon } from "@iconify/react"
+import { ArrowUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { RefObject, useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { cn } from "@/lib/utils"
 
 interface ScrollToTopFabProps {
     scrollContainerRef: RefObject<HTMLElement | null>
@@ -17,14 +17,10 @@ export function ScrollToTopFab({ scrollContainerRef }: ScrollToTopFabProps) {
         if (!container) return
 
         const toggleVisibility = () => {
-            if (container.scrollTop > 300) {
-                setIsVisible(true)
-            } else {
-                setIsVisible(false)
-            }
+            setIsVisible(container.scrollTop > 300)
         }
 
-        container.addEventListener("scroll", toggleVisibility)
+        container.addEventListener("scroll", toggleVisibility, { passive: true })
         return () => container.removeEventListener("scroll", toggleVisibility)
     }, [scrollContainerRef])
 
@@ -35,25 +31,22 @@ export function ScrollToTopFab({ scrollContainerRef }: ScrollToTopFabProps) {
     }
 
     return (
-        <AnimatePresence>
-            {isVisible && (
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    transition={{ duration: 0.2 }}
-                    className="fixed bottom-24 lg:bottom-6 right-6 z-50"
-                >
-                    <Button
-                        variant="default"
-                        size="icon"
-                        onClick={scrollToTop}
-                        className="h-14 w-14 rounded-full shadow-xl bg-primary hover:bg-primary/90 text-primary-foreground border-none transition-colors duration-300"
-                    >
-                        <Icon icon="lucide:arrow-up" className="w-6 h-6" />
-                    </Button>
-                </motion.div>
+        <div
+            className={cn(
+                "fixed bottom-24 lg:bottom-6 right-6 z-50 transition-all duration-200",
+                isVisible ? "opacity-100 scale-100" : "opacity-0 scale-75 pointer-events-none"
             )}
-        </AnimatePresence>
+        >
+            <Button
+                variant="default"
+                size="icon"
+                onClick={scrollToTop}
+                aria-label="Scroll to top"
+                tabIndex={isVisible ? 0 : -1}
+                className="h-14 w-14 rounded-full shadow-xl bg-primary hover:bg-primary/90 text-primary-foreground border-none transition-colors duration-300"
+            >
+                <ArrowUp className="w-6 h-6" />
+            </Button>
+        </div>
     )
 }

@@ -2,14 +2,14 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { motion, AnimatePresence } from "framer-motion"
-import { Icon } from "@iconify/react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { useState, useSyncExternalStore } from "react"
 import { Button } from "@/components/ui/button"
 import { useTheme } from "next-themes"
 import { siteConfig } from "@/config/site"
+import { BrandIcon } from "@/components/icons"
 
 interface SidebarProps {
     className?: string
@@ -37,23 +37,24 @@ export function Sidebar({ className }: SidebarProps) {
     const { theme } = useTheme()
 
     const getThemeLabel = () => {
+        if (!mounted) return "Appearance"
         switch (theme) {
-            case 'light': return 'Light Mode'
-            case 'dark': return 'Dark Mode'
-            default: return 'Appearance'
+            case "light":
+                return "Light Mode"
+            case "dark":
+                return "Dark Mode"
+            default:
+                return "Appearance"
         }
     }
 
-    if (!mounted) {
-        return <div className={cn("hidden lg:flex w-[280px] h-screen bg-card/50", className)} />
-    }
-
     return (
-        <motion.div
-            className={cn("hidden lg:flex h-full flex-col border-r border-border bg-card/50 backdrop-blur-sm relative", className)}
-            initial={{ width: 280 }}
-            animate={{ width: isCollapsed ? 80 : 280 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+        <aside
+            className={cn(
+                "hidden lg:flex h-full flex-col border-r border-border bg-card/50 backdrop-blur-sm relative transition-[width] duration-300 ease-in-out",
+                isCollapsed ? "w-[80px]" : "w-[280px]",
+                className
+            )}
         >
             {/* Collapse Toggle Button */}
             <Button
@@ -63,35 +64,30 @@ export function Sidebar({ className }: SidebarProps) {
                 onClick={toggleCollapse}
                 aria-label={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
             >
-                <Icon
-                    icon={isCollapsed ? "lucide:chevron-right" : "lucide:chevron-left"}
-                    className="h-3 w-3"
-                />
+                {isCollapsed ? (
+                    <ChevronRight className="h-3 w-3" />
+                ) : (
+                    <ChevronLeft className="h-3 w-3" />
+                )}
             </Button>
 
             <div className={cn("p-6 flex items-center", isCollapsed ? "justify-center" : "justify-start")}>
                 <div className="flex items-center gap-2 font-bold text-2xl">
                     <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 overflow-hidden relative">
-                        {mounted && (
-                            <img
-                                src={'/favicon/dark/android-chrome-192x192.png'}
-                                alt="Logo"
-                                className="w-full h-full object-cover"
-                            />
-                        )}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src="/favicon/dark/favicon-32x32.png"
+                            alt="Logo"
+                            width={32}
+                            height={32}
+                            className="w-8 h-8 object-cover"
+                        />
                     </div>
-                    <AnimatePresence>
-                        {!isCollapsed && (
-                            <motion.span
-                                initial={{ opacity: 0, width: 0 }}
-                                animate={{ opacity: 1, width: "auto" }}
-                                exit={{ opacity: 0, width: 0 }}
-                                className="overflow-hidden whitespace-nowrap"
-                            >
-                                Azhagu.swe
-                            </motion.span>
-                        )}
-                    </AnimatePresence>
+                    {!isCollapsed && (
+                        <span className="overflow-hidden whitespace-nowrap">
+                            Azhagu.swe
+                        </span>
+                    )}
                 </div>
             </div>
 
@@ -99,7 +95,7 @@ export function Sidebar({ className }: SidebarProps) {
                 {/* Top Section: Portfolio */}
                 <div className="flex flex-col gap-2">
                     {siteConfig.sidebarNav.portfolio.map((item) => {
-                        const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(`${item.href}/`))
+                        const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`))
                         const badge = (item as { badge?: string }).badge
                         return (
                             <Link key={item.href} href={item.href}>
@@ -113,36 +109,23 @@ export function Sidebar({ className }: SidebarProps) {
                                     )}
                                     title={isCollapsed ? item.title : undefined}
                                 >
-                                    <Icon icon={item.icon} className={cn("w-5 h-5 shrink-0 z-10", isActive ? "animate-pulse" : "")} />
+                                    <BrandIcon icon={item.icon} className="w-5 h-5 shrink-0 z-10" />
                                     {!isCollapsed && (
                                         <div className="flex items-center gap-2 z-10">
-                                            <motion.span
-                                                initial={{ opacity: 0 }}
-                                                animate={{ opacity: 1 }}
-                                                exit={{ opacity: 0 }}
-                                                className="font-medium whitespace-nowrap overflow-hidden"
-                                            >
+                                            <span className="font-medium whitespace-nowrap overflow-hidden">
                                                 {item.title}
-                                            </motion.span>
+                                            </span>
                                             {badge && (
-                                                <motion.span
-                                                    initial={{ opacity: 0, scale: 0.8 }}
-                                                    animate={{ opacity: 1, scale: 1 }}
-                                                    className="px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 text-[10px] font-bold uppercase tracking-wider border border-emerald-500/20"
-                                                >
+                                                <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 text-[10px] font-bold uppercase tracking-wider border border-emerald-500/20">
                                                     {badge}
-                                                </motion.span>
+                                                </span>
                                             )}
                                         </div>
                                     )}
                                     {isActive && (
-                                        <motion.div
-                                            layoutId="sidebar-active"
-                                            className="absolute inset-0 bg-primary z-0"
-                                            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                                        >
+                                        <div className="absolute inset-0 bg-primary z-0">
                                             <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-t from-white/20 to-transparent" />
-                                        </motion.div>
+                                        </div>
                                     )}
                                 </div>
                             </Link>
@@ -158,7 +141,7 @@ export function Sidebar({ className }: SidebarProps) {
                         </h4>
                     )}
                     {siteConfig.sidebarNav.content.map((item) => {
-                        const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(`${item.href}/`))
+                        const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`))
                         return (
                             <Link key={item.href} href={item.href}>
                                 <div
@@ -171,25 +154,16 @@ export function Sidebar({ className }: SidebarProps) {
                                     )}
                                     title={isCollapsed ? item.title : undefined}
                                 >
-                                    <Icon icon={item.icon} className={cn("w-5 h-5 shrink-0 z-10", isActive ? "animate-pulse" : "")} />
+                                    <BrandIcon icon={item.icon} className="w-5 h-5 shrink-0 z-10" />
                                     {!isCollapsed && (
-                                        <motion.span
-                                            initial={{ opacity: 0 }}
-                                            animate={{ opacity: 1 }}
-                                            exit={{ opacity: 0 }}
-                                            className="font-medium whitespace-nowrap overflow-hidden z-10"
-                                        >
+                                        <span className="font-medium whitespace-nowrap overflow-hidden z-10">
                                             {item.title}
-                                        </motion.span>
+                                        </span>
                                     )}
                                     {isActive && (
-                                        <motion.div
-                                            layoutId="sidebar-active-content" // Unique layoutId for this section
-                                            className="absolute inset-0 bg-primary z-0"
-                                            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                                        >
+                                        <div className="absolute inset-0 bg-primary z-0">
                                             <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-t from-white/20 to-transparent" />
-                                        </motion.div>
+                                        </div>
                                     )}
                                 </div>
                             </Link>
@@ -208,6 +182,6 @@ export function Sidebar({ className }: SidebarProps) {
                     <ThemeToggle />
                 </div>
             </div>
-        </motion.div>
+        </aside>
     )
 }

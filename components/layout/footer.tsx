@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Icon } from "@iconify/react"
+import { BrandIcon } from "@/components/icons"
 import { siteConfig } from "@/config/site"
 import { SOCIAL_LINKS } from "@/lib/data"
 
@@ -51,14 +51,14 @@ export function Footer() {
                                     className="p-2 rounded-full bg-secondary/50 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
                                     aria-label={link.platform}
                                 >
-                                    <Icon icon={link.icon} className="w-5 h-5" />
+                                    <BrandIcon icon={link.icon} className="w-5 h-5" />
                                 </Link>
                             ))}
                         </div>
                         <div className="flex flex-col gap-2 pt-2">
-                            <a href="/contact" className="inline-flex h-9 items-center justify-center rounded-md bg-secondary/50 px-4 text-sm font-medium transition-colors hover:bg-primary hover:text-primary-foreground">
+                            <Link href="/contact" className="inline-flex h-9 items-center justify-center rounded-md bg-secondary/50 px-4 text-sm font-medium transition-colors hover:bg-primary hover:text-primary-foreground">
                                 Let&apos;s Connect
-                            </a>
+                            </Link>
                         </div>
                     </div>
 

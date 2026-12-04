@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Icon } from "@iconify/react";
+import { Briefcase, Cpu, MapPin, Printer } from "lucide-react";
+import { BrandIcon } from "@/components/icons";
 import { ResumeTimeline } from "@/components/resume/timeline";
 import { ResumeSkillMatrix } from "@/components/resume/skill-matrix";
 import { Separator } from "@/components/ui/separator";
@@ -22,7 +23,7 @@ export function ResumeView({ markdown }: { markdown: string }) {
             <div className="flex flex-wrap justify-end items-center gap-3 mb-8 print:hidden">
                 <CopyMarkdownButton markdown={markdown} />
                 <Button onClick={handlePrint} className="gap-2">
-                    <Icon icon="lucide:printer" className="w-4 h-4" />
+                    <Printer className="w-4 h-4" />
                     Print / Save PDF
                 </Button>
             </div>
@@ -53,12 +54,12 @@ export function ResumeView({ markdown }: { markdown: string }) {
                                     className="hover:text-primary transition-colors flex items-center justify-end gap-2 print:text-black print:underline"
                                 >
                                     {link.username}
-                                    <Icon icon={link.icon} className="w-4 h-4 print:text-gray-700" />
+                                    <BrandIcon icon={link.icon} className="w-4 h-4 print:text-gray-700" />
                                 </a>
                             ))}
                             <div className="flex items-center justify-end gap-2">
                                 India
-                                <Icon icon="lucide:map-pin" className="w-4 h-4 print:text-gray-700" />
+                                <MapPin className="w-4 h-4 print:text-gray-700" />
                             </div>
                         </div>
                     </div>
@@ -69,7 +70,7 @@ export function ResumeView({ markdown }: { markdown: string }) {
                 {/* Experience */}
                 <section>
                     <div className="flex items-center gap-2 mb-6">
-                        <Icon icon="lucide:briefcase" className="w-6 h-6 text-primary print:text-black" />
+                        <Briefcase className="w-6 h-6 text-primary print:text-black" />
                         <h2 className="text-2xl font-bold tracking-tight print:text-xl uppercase print:border-b print:w-full print:pb-1">
                             Experience
                         </h2>
@@ -80,7 +81,7 @@ export function ResumeView({ markdown }: { markdown: string }) {
                 {/* Skills */}
                 <section className="break-inside-avoid">
                     <div className="flex items-center gap-2 mb-6">
-                        <Icon icon="lucide:cpu" className="w-6 h-6 text-primary print:text-black" />
+                        <Cpu className="w-6 h-6 text-primary print:text-black" />
                         <h2 className="text-2xl font-bold tracking-tight print:text-xl uppercase print:border-b print:w-full print:pb-1">
                             Technical Skills
                         </h2>

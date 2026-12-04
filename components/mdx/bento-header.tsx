@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge"
-import { Icon } from "@iconify/react"
+import { Clock } from "lucide-react"
+import { BrandIcon } from "@/components/icons"
 import { cn } from "@/lib/utils"
 
 interface BentoHeaderProps {
@@ -32,7 +33,7 @@ export function BentoHeader({ title, date, readingTime, tags, description, icon,
                 <div className="flex items-start gap-4">
                     {icon && (
                         <div className="hidden md:flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary/20 border border-border shadow-inner">
-                            <Icon icon={icon} className="h-8 w-8 text-foreground/80 my-auto" />
+                            <BrandIcon icon={icon} className="h-8 w-8 text-foreground/80 my-auto" />
                         </div>
                     )}
                     <div className="flex-1 space-y-2">
@@ -49,7 +50,7 @@ export function BentoHeader({ title, date, readingTime, tags, description, icon,
                         {date && readingTime && <span>•</span>}
                         {readingTime && (
                             <span className="flex items-center gap-1.5">
-                                <Icon icon="lucide:clock" className="w-3.5 h-3.5" />
+                                <Clock className="w-3.5 h-3.5" />
                                 {readingTime}
                             </span>
                         )}

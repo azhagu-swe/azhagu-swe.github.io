@@ -8,7 +8,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
-import { Icon } from "@iconify/react"
+import { BrandIcon } from "@/components/icons"
 import { Metadata } from "next"
 import Image from "next/image"
 import { EliteText } from "@/components/ui/elite-text"
@@ -59,7 +59,7 @@ export default async function AboutPage() {
             {/* Experience Section */}
             <section className="space-y-8">
                 <div className="flex items-center gap-2">
-                    <Icon icon="lucide:briefcase" className="w-6 h-6 text-primary" />
+                    <BrandIcon icon="lucide:briefcase" className="w-6 h-6 text-primary" />
                     <h2 className="text-2xl font-bold tracking-tight">Professional Experience</h2>
                 </div>
 
@@ -103,7 +103,7 @@ export default async function AboutPage() {
             {/* Skills Section */}
             <section className="space-y-8">
                 <div className="flex items-center gap-2">
-                    <Icon icon="lucide:cpu" className="w-6 h-6 text-primary" />
+                    <BrandIcon icon="lucide:cpu" className="w-6 h-6 text-primary" />
                     <h2 className="text-2xl font-bold tracking-tight">Technical Skills</h2>
                 </div>
 
@@ -134,7 +134,7 @@ export default async function AboutPage() {
             {/* GitHub Activity - Trust Signal */}
             <section className="space-y-8">
                 <div className="flex items-center gap-2">
-                    <Icon icon="lucide:git-branch" className="w-6 h-6 text-primary" />
+                    <BrandIcon icon="lucide:git-branch" className="w-6 h-6 text-primary" />
                     <h2 className="text-2xl font-bold tracking-tight">Open Source Activity</h2>
                 </div>
                 <GitHubStats username="azhagu-swe" initialData={githubStats} />
@@ -145,7 +145,7 @@ export default async function AboutPage() {
             {/* Achievements Section */}
             <section className="space-y-8">
                 <div className="flex items-center gap-2">
-                    <Icon icon="lucide:trophy" className="w-6 h-6 text-primary" />
+                    <BrandIcon icon="lucide:trophy" className="w-6 h-6 text-primary" />
                     <h2 className="text-2xl font-bold tracking-tight">Achievements</h2>
                 </div>
 
@@ -155,12 +155,14 @@ export default async function AboutPage() {
                             <Card className="overflow-hidden group bg-card/50 border-border/50 h-full">
                                 <div className="relative h-48 w-full overflow-hidden bg-muted">
                                     <div className="absolute inset-0 flex items-center justify-center text-muted-foreground bg-secondary">
-                                        <Icon icon="lucide:image" className="w-8 h-8 opacity-20" />
+                                        <BrandIcon icon="lucide:image" className="w-8 h-8 opacity-20" />
                                     </div>
                                     <Image
                                         src={item.img}
                                         alt="Achievement"
                                         fill
+                                        loading="lazy"
+                                        sizes="(max-width: 768px) 100vw, 50vw"
                                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
                                 </div>
@@ -177,12 +179,14 @@ export default async function AboutPage() {
                             <Card className="overflow-hidden group bg-card/50 border-border/50 h-full">
                                 <div className="relative h-48 w-full overflow-hidden bg-muted">
                                     <div className="absolute inset-0 flex items-center justify-center text-muted-foreground bg-secondary">
-                                        <Icon icon="lucide:image" className="w-8 h-8 opacity-20" />
+                                        <BrandIcon icon="lucide:image" className="w-8 h-8 opacity-20" />
                                     </div>
                                     <Image
                                         src={item.img}
                                         alt="Participation"
                                         fill
+                                        loading="lazy"
+                                        sizes="(max-width: 768px) 100vw, 50vw"
                                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
                                 </div>
@@ -202,7 +206,7 @@ export default async function AboutPage() {
             {/* Certifications Section */}
             <section className="space-y-8 pb-10">
                 <div className="flex items-center gap-2">
-                    <Icon icon="lucide:award" className="w-6 h-6 text-primary" />
+                    <BrandIcon icon="lucide:award" className="w-6 h-6 text-primary" />
                     <h2 className="text-2xl font-bold tracking-tight">Certifications</h2>
                 </div>
 
@@ -215,6 +219,8 @@ export default async function AboutPage() {
                                         src={cert.img}
                                         alt={cert.description}
                                         fill
+                                        loading="lazy"
+                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                                         className="object-cover"
                                     />
                                 </div>

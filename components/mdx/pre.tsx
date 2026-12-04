@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useRef } from "react"
-import { Icon } from "@iconify/react"
+import { Check, Copy } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export function Pre({ children, className, ...props }: React.HTMLAttributes<HTMLPreElement>) {
@@ -43,9 +43,9 @@ export function Pre({ children, className, ...props }: React.HTMLAttributes<HTML
                     aria-label="Copy code"
                 >
                     {isCopied ? (
-                        <Icon icon="lucide:check" className="w-4 h-4 text-green-500" />
+                        <Check className="w-4 h-4 text-green-500" />
                     ) : (
-                        <Icon icon="lucide:copy" className="w-4 h-4" />
+                        <Copy className="w-4 h-4" />
                     )}
                 </button>
             </div>

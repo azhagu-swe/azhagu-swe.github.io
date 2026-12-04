@@ -2,7 +2,7 @@ const CACHE_VERSION = "2026.12.04";
 const OFFLINE_CACHE = `portfolio-offline-${CACHE_VERSION}`;
 const PAGES_CACHE = `portfolio-pages-${CACHE_VERSION}`;
 const STATIC_CACHE = `portfolio-static-${CACHE_VERSION}`;
-const ASSETS_CACHE = "portfolio-assets-v1";
+const ASSETS_CACHE = `portfolio-assets-${CACHE_VERSION}`;
 const OFFLINE_URL = "/offline.html";
 
 const ACTIVE_CACHES = new Set([
@@ -17,7 +17,6 @@ self.addEventListener("install", (event) => {
         caches
             .open(OFFLINE_CACHE)
             .then((cache) => cache.add(new Request(OFFLINE_URL, { cache: "reload" })))
-            .then(() => self.skipWaiting())
     );
 });
 
@@ -44,9 +43,10 @@ self.addEventListener("message", (event) => {
 
 async function networkFirst(request, cacheName, fallbackUrl) {
     const cache = await caches.open(cacheName);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+
     try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 4500);
         const response = await fetch(request, {
             cache: "no-cache",
             signal: controller.signal,
@@ -55,10 +55,15 @@ async function networkFirst(request, cacheName, fallbackUrl) {
 
         if (response && response.ok && response.type === "basic") {
             cache.put(request, response.clone());
+            return response;
         }
+
+        const cached = await cache.match(request, { ignoreSearch: true });
+        if (cached) return cached;
         return response;
     } catch {
-        const cached = await cache.match(request);
+        clearTimeout(timeoutId);
+        const cached = await cache.match(request, { ignoreSearch: true });
         if (cached) return cached;
         if (fallbackUrl) {
             const offline = await caches.match(fallbackUrl);
@@ -73,11 +78,15 @@ async function cacheFirst(request, cacheName) {
     const cached = await cache.match(request);
     if (cached) return cached;
 
-    const response = await fetch(request);
-    if (response && response.ok && response.type === "basic") {
-        cache.put(request, response.clone());
+    try {
+        const response = await fetch(request);
+        if (response && response.ok && response.type === "basic") {
+            cache.put(request, response.clone());
+        }
+        return response;
+    } catch {
+        return Response.error();
     }
-    return response;
 }
 
 async function staleWhileRevalidate(request, cacheName) {
@@ -114,15 +123,20 @@ self.addEventListener("fetch", (event) => {
         return;
     }
 
-    // Machine-readable feeds and SW itself: never serve stale
+    // Machine-readable feeds, search index, and SW itself: never serve stale
     if (
         url.origin === self.location.origin &&
         (url.pathname === "/sw.js" ||
             url.pathname === "/llms.txt" ||
             url.pathname === "/rss.xml" ||
-            url.pathname === "/sitemap.xml")
+            url.pathname === "/sitemap.xml" ||
+            url.pathname === "/search-index.json")
     ) {
-        event.respondWith(fetch(request, { cache: "no-cache" }).catch(() => caches.match(request)));
+        event.respondWith(
+            fetch(request, { cache: "no-cache" }).catch(
+                async () => (await caches.match(request)) || Response.error()
+            )
+        );
         return;
     }
 
@@ -132,20 +146,12 @@ self.addEventListener("fetch", (event) => {
         return;
     }
 
-    // Images and icons: Stale-while-revalidate
+    // Images, icons, and PDFs: Stale-while-revalidate under versioned ASSETS_CACHE
     if (
         url.origin === self.location.origin &&
-        /\.(?:png|jpg|jpeg|svg|gif|webp|ico|woff2?)$/i.test(url.pathname)
+        /\.(?:png|jpg|jpeg|svg|gif|webp|ico|woff2?|pdf)$/i.test(url.pathname)
     ) {
         event.respondWith(staleWhileRevalidate(request, ASSETS_CACHE));
         return;
-    }
-
-    // Google Fonts: Stale-while-revalidate
-    if (
-        url.origin === "https://fonts.googleapis.com" ||
-        url.origin === "https://fonts.gstatic.com"
-    ) {
-        event.respondWith(staleWhileRevalidate(request, ASSETS_CACHE));
     }
 });

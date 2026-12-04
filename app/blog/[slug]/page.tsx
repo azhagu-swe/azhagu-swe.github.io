@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import { Icon } from "@iconify/react"
+import { ArrowLeft } from "lucide-react"
 import { getPostBySlug, getPostSlugs, getRelatedPosts } from "@/lib/mdx"
 import { CustomMDX } from "@/components/custom-mdx"
 import { BentoHeader } from "@/components/mdx/bento-header"
@@ -71,7 +71,7 @@ export default async function PostPage({ params }: PostPageProps) {
                 {/* Main Content (Centered) */}
                 <article className="lg:col-span-8 lg:col-start-3">
                     <Link href="/blog" className="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-8 transition-colors">
-                        <Icon icon="lucide:arrow-left" className="mr-2 h-4 w-4" />
+                        <ArrowLeft className="mr-2 h-4 w-4" />
                         Back to Blog
                     </Link>
 

@@ -1,34 +1,31 @@
 "use client"
 
-import { useCallback, useRef, useEffect } from "react"
+import { useCallback } from "react"
 import { useTheme } from "next-themes"
+
+let sharedAudioCtx: AudioContext | null = null
+
+function getSharedAudioContext(): AudioContext | null {
+    if (typeof window === "undefined") return null
+    if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
+        const AudioContextClass =
+            window.AudioContext ||
+            (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+        if (!AudioContextClass) return null
+        sharedAudioCtx = new AudioContextClass()
+    }
+    return sharedAudioCtx
+}
 
 export function useMatrixSound() {
     const { theme } = useTheme()
-    const audioContextRef = useRef<AudioContext | null>(null)
-
-    useEffect(() => {
-        // strict check for browser environment
-        if (typeof window !== 'undefined' && !audioContextRef.current) {
-            const AudioContextClass = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-            if (AudioContextClass) {
-                audioContextRef.current = new AudioContextClass()
-            }
-        }
-
-        return () => {
-            if (audioContextRef.current && audioContextRef.current.state !== 'closed') {
-                audioContextRef.current.close()
-                audioContextRef.current = null
-            }
-        }
-    }, [])
 
     const playSound = useCallback((type: "hover" | "click" | "ambient" = "hover") => {
-        if (theme !== "dark" || !audioContextRef.current) return
+        if (theme !== "dark") return
 
-        const ctx = audioContextRef.current
-        if (ctx.state === 'suspended') {
+        const ctx = getSharedAudioContext()
+        if (!ctx) return
+        if (ctx.state === "suspended") {
             ctx.resume().catch(() => { })
             return
         }

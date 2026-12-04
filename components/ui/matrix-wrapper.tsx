@@ -1,8 +1,5 @@
-"use client"
-
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { useMatrixSound } from "@/hooks/use-matrix-sound"
 
 interface MatrixWrapperProps extends React.HTMLAttributes<HTMLDivElement> {
     children: React.ReactNode
@@ -10,25 +7,19 @@ interface MatrixWrapperProps extends React.HTMLAttributes<HTMLDivElement> {
     disableHover?: boolean
 }
 
+/**
+ * Pure Server-compatible visual wrapper (zero client JS hydration cost).
+ * Sound feedback in dark mode is handled by a single delegated listener in MainLayout.
+ */
 export function MatrixWrapper({ children, className, disableHover = false, ...props }: MatrixWrapperProps) {
-    const { playSound } = useMatrixSound()
-    const { onMouseEnter, onClick, ...rest } = props
-
     return (
         <div
+            data-matrix-card={disableHover ? "click" : "hover"}
             className={cn(
                 "relative overflow-hidden group transition-all duration-300",
                 className
             )}
-            onMouseEnter={(e) => {
-                if (!disableHover) playSound("hover")
-                onMouseEnter?.(e)
-            }}
-            onClick={(e) => {
-                playSound("click")
-                onClick?.(e)
-            }}
-            {...rest}
+            {...props}
         >
             {/* Content */}
             <div className="relative z-10 transition-transform duration-300 group-hover:translate-x-[1px] group-hover:-translate-y-[1px]">

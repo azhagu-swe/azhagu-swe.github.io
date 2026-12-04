@@ -1,6 +1,4 @@
-"use client";
-import { motion } from "framer-motion";
-import { Icon } from "@iconify/react";
+import { Calendar } from "lucide-react";
 import { EXPERIENCE_DATA } from "@/lib/data";
 import { SafeHighlight } from "@/lib/safe-highlight";
 
@@ -8,12 +6,8 @@ export function ResumeTimeline() {
     return (
         <div className="relative border-l-2 border-primary/20 ml-3 space-y-12">
             {EXPERIENCE_DATA.roles.map((role, index) => (
-                <motion.div
+                <div
                     key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    viewport={{ once: true }}
                     className="pl-8 relative group print:!opacity-100 print:!translate-x-0 print:!block print:break-inside-avoid"
                 >
                     {/* Timeline Dot */}
@@ -29,7 +23,7 @@ export function ResumeTimeline() {
                             </div>
                         </div>
                         <div className="flex items-center gap-2 text-sm font-mono text-muted-foreground bg-secondary/50 px-3 py-1 rounded-full border border-border/50">
-                            <Icon icon="lucide:calendar" className="w-3.5 h-3.5" />
+                            <Calendar className="w-3.5 h-3.5" />
                             {role.duration}
                         </div>
                     </div>
@@ -50,7 +44,7 @@ export function ResumeTimeline() {
                             </span>
                         ))}
                     </div>
-                </motion.div>
+                </div>
             ))}
         </div>
     );

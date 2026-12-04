@@ -33,10 +33,28 @@ interface CommandMenuProps {
     defaultOpen?: boolean
 }
 
-export function CommandMenu({ posts = [], projects = [], defaultOpen = false }: CommandMenuProps) {
+export function CommandMenu({ posts: initialPosts = [], projects: initialProjects = [], defaultOpen = false }: CommandMenuProps) {
     const [open, setOpen] = React.useState(defaultOpen)
+    const [posts, setPosts] = React.useState<SearchIndexItem[]>(initialPosts)
+    const [projects, setProjects] = React.useState<SearchIndexItem[]>(initialProjects)
     const router = useRouter()
     const { setTheme } = useTheme()
+
+    React.useEffect(() => {
+        if (posts.length > 0 || projects.length > 0) return
+        let cancelled = false
+        fetch("/search-index.json")
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data: { posts?: SearchIndexItem[]; projects?: SearchIndexItem[] } | null) => {
+                if (cancelled || !data) return
+                if (Array.isArray(data.posts)) setPosts(data.posts)
+                if (Array.isArray(data.projects)) setProjects(data.projects)
+            })
+            .catch(() => {})
+        return () => {
+            cancelled = true
+        }
+    }, [posts.length, projects.length])
 
     React.useEffect(() => {
         const down = (e: KeyboardEvent) => {

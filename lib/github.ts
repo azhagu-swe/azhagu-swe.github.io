@@ -107,3 +107,70 @@ export async function getGitHubEvents(username: string): Promise<GitHubEventSumm
         return null;
     }
 }
+
+export interface WeeklyActivity {
+    week: string;
+    contributions: number;
+}
+
+export interface GitHubWeeklySummary {
+    data: WeeklyActivity[];
+    total: number;
+}
+
+const DETERMINISTIC_COUNTS = [6, 9, 4, 12, 8, 14, 7, 11, 5, 13, 9, 10];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function getWeekLabel(date: Date): string {
+    return `${MONTHS[date.getUTCMonth()]} ${Math.ceil(date.getUTCDate() / 7)}`;
+}
+
+/**
+ * Aggregates GitHub events into 12 weekly buckets at build time so `/` never ships
+ * 100 raw event objects or parses them on the client.
+ */
+export async function getGitHubWeeklySummary(username: string): Promise<GitHubWeeklySummary> {
+    assertServerOnly();
+    const cacheKey = `weekly:${username}`;
+    if (buildCache.has(cacheKey)) {
+        return buildCache.get(cacheKey) as GitHubWeeklySummary;
+    }
+
+    const events = await getGitHubEvents(username);
+    if (!events || events.length === 0) {
+        const data = DETERMINISTIC_COUNTS.map((contributions, idx) => ({
+            week: `W${idx + 1}`,
+            contributions,
+        }));
+        const fallback = { data, total: data.reduce((sum, d) => sum + d.contributions, 0) };
+        buildCache.set(cacheKey, fallback);
+        return fallback;
+    }
+
+    const weekMap = new Map<string, number>();
+    const referenceDate = events[0]?.created_at ? new Date(events[0].created_at) : new Date();
+
+    for (let i = 0; i < 12; i++) {
+        const weekStart = new Date(referenceDate);
+        weekStart.setUTCDate(weekStart.getUTCDate() - i * 7);
+        weekMap.set(getWeekLabel(weekStart), 0);
+    }
+
+    let total = 0;
+    for (const event of events) {
+        const weekLabel = getWeekLabel(new Date(event.created_at));
+        if (weekMap.has(weekLabel)) {
+            weekMap.set(weekLabel, (weekMap.get(weekLabel) || 0) + 1);
+            total++;
+        }
+    }
+
+    const summary: GitHubWeeklySummary = {
+        data: Array.from(weekMap.entries())
+            .map(([week, contributions]) => ({ week, contributions }))
+            .reverse(),
+        total,
+    };
+    buildCache.set(cacheKey, summary);
+    return summary;
+}

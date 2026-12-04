@@ -2,12 +2,13 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { motion, AnimatePresence } from "framer-motion"
+import Image from "next/image"
+import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion"
 import { Post } from "@/lib/types"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Icon } from "@iconify/react"
+import { Image as ImageIcon } from "lucide-react"
 import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
 
 interface ProjectListProps {
@@ -41,37 +42,37 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
             </div>
 
             {/* Grid */}
-            <motion.div
-                layout
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-                <AnimatePresence>
-                    {filteredProjects.map((project) => (
-                        <motion.div
-                            layout
-                            key={project.slug}
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.9 }}
-                            transition={{ duration: 0.2 }}
-                        >
-                            <Link href={`/projects/${project.slug}`}>
-                                <MatrixWrapper className="h-full rounded-xl">
-                                    <Card className="h-full overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm group">
-                                        <div className="aspect-video w-full bg-muted relative overflow-hidden">
-                                            {project.frontmatter.image ? (
-                                                // eslint-disable-next-line @next/next/no-img-element
-                                                <img
-                                                    src={project.frontmatter.image}
-                                                    alt={project.frontmatter.title}
-                                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                                />
-                                            ) : (
-                                                <div className="w-full h-full flex items-center justify-center bg-secondary/30">
-                                                    <Icon icon="lucide:image" className="w-12 h-12 text-muted-foreground/20" />
-                                                </div>
-                                            )}
-                                        </div>
+            <LazyMotion features={domAnimation} strict>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <AnimatePresence>
+                        {filteredProjects.map((project, idx) => (
+                            <m.div
+                                key={project.slug}
+                                initial={{ opacity: 0, scale: 0.96 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.96 }}
+                                transition={{ duration: 0.2 }}
+                            >
+                                <Link href={`/projects/${project.slug}`}>
+                                    <MatrixWrapper className="h-full rounded-xl">
+                                        <Card className="h-full overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm group">
+                                            <div className="aspect-video w-full bg-muted relative overflow-hidden">
+                                                {project.frontmatter.image ? (
+                                                    <Image
+                                                        src={project.frontmatter.image}
+                                                        alt={project.frontmatter.title}
+                                                        fill
+                                                        priority={idx === 0}
+                                                        loading={idx === 0 ? undefined : "lazy"}
+                                                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                                    />
+                                                ) : (
+                                                    <div className="w-full h-full flex items-center justify-center bg-secondary/30">
+                                                        <ImageIcon className="w-12 h-12 text-muted-foreground/20" />
+                                                    </div>
+                                                )}
+                                            </div>
                                         <CardHeader className="p-4">
                                             <div className="space-y-1">
                                                 <div className="flex justify-between items-start">
@@ -96,10 +97,11 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                                     </Card>
                                 </MatrixWrapper>
                             </Link>
-                        </motion.div>
+                        </m.div>
                     ))}
                 </AnimatePresence>
-            </motion.div>
+            </div>
+        </LazyMotion>
         </div>
     )
 }

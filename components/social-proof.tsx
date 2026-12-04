@@ -1,9 +1,6 @@
-"use client"
+import { BrandIcon } from "@/components/icons"
 
-import { motion } from "framer-motion"
-import { Icon } from "@iconify/react"
-
-// Achievement Highlights - Psychology: Golden/amber colors signal prestige and value
+// Achievement Highlights - Server Component (0 client JS)
 export function AchievementHighlights() {
     const highlights = [
         {
@@ -34,16 +31,10 @@ export function AchievementHighlights() {
 
     return (
         <section className="py-8">
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5 }}
-                className="space-y-6"
-            >
-                {/* Section Header */}
+            <div className="space-y-6">
                 <div className="flex items-center gap-3">
                     <div className="p-2 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
-                        <Icon icon="lucide:star" className="w-5 h-5 text-yellow-500" />
+                        <BrandIcon icon="lucide:star" className="w-5 h-5 text-yellow-500" />
                     </div>
                     <div>
                         <h3 className="text-lg font-bold">Proven Results</h3>
@@ -51,34 +42,26 @@ export function AchievementHighlights() {
                     </div>
                 </div>
 
-                {/* Achievement Grid */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     {highlights.map((item, idx) => (
-                        <motion.div
+                        <div
                             key={idx}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 * idx, duration: 0.4 }}
                             className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-yellow-500/5 to-amber-500/5 border border-yellow-500/20 p-5 hover:border-yellow-500/40 transition-all duration-300"
                         >
-                            {/* Icon */}
                             <div className="mb-3 p-2 inline-flex rounded-lg bg-yellow-500/10">
-                                <Icon icon={item.icon} className="w-5 h-5 text-yellow-500" />
+                                <BrandIcon icon={item.icon} className="w-5 h-5 text-yellow-500" />
                             </div>
 
-                            {/* Stat */}
                             <div className="power-stat mb-1">{item.stat}</div>
 
-                            {/* Label */}
                             <p className="font-semibold text-sm text-foreground">{item.label}</p>
                             <p className="text-xs text-muted-foreground mt-1">{item.description}</p>
 
-                            {/* Decorative Gradient */}
                             <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-gradient-to-tl from-yellow-500/10 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                        </motion.div>
+                        </div>
                     ))}
                 </div>
-            </motion.div>
+            </div>
         </section>
     )
 }

@@ -24,6 +24,8 @@ export function PwaRegister() {
 
         const handleControllerChange = () => {
             if (!hadController || refreshing) return;
+            const activeTag = document.activeElement?.tagName;
+            if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
             refreshing = true;
             window.location.reload();
         };
