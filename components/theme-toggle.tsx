@@ -46,7 +46,8 @@ export function ThemeToggle() {
             ? "dark"
             : "light"
 
-    const nextTheme = THEME_ORDER[(THEME_ORDER.indexOf(activeTheme) + 1) % THEME_ORDER.length]
+    const nextTheme: AppTheme =
+        THEME_ORDER[(THEME_ORDER.indexOf(activeTheme) + 1) % THEME_ORDER.length] ?? "light"
 
     const cycleTheme = () => {
         setTheme(nextTheme)

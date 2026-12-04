@@ -1,132 +1,97 @@
 # Azhagu.swe Portfolio PWA
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue.svg) ![License](https://img.shields.io/badge/license-MIT-green.svg) ![Status](https://img.shields.io/badge/status-production-success.svg)
+![Version](https://img.shields.io/badge/version-0.1.0-blue.svg) ![License](https://img.shields.io/badge/license-MIT-green.svg) ![Status](https://img.shields.io/badge/status-production-success.svg)
 
-> **High-Performance Personal Portfolio & Blog**  
-> Architected with Next.js 16 (App Router), Tailwind CSS, and Framer Motion for a premium, app-like experience.
+> **High-Performance Personal Portfolio, Case Studies & Technical Blog**  
+> Statically exported with Next.js 16 (App Router), React 19, Tailwind CSS v4, Velite MDX, and Playwright + Lighthouse CI quality gates.
 
 ---
 
-## 🚀 Project Overview
+## Project Overview
 
-This project is a **Progressive Web Application (PWA)** designed to showcase technical expertise through a high-performance, accessible, and visually engaging interface. It leverages modern web technologies to deliver a seamless user experience, functioning as both a portfolio and a technical blog.
+This repository powers the portfolio, engineering case studies, technical blog, and interactive/LaTeX resume of **Alagappan P** (`azhagu-swe`), statically exported (`output: 'export'`) for zero-runtime hosting on GitHub Pages.
 
-**Live Demo:** [https://azhagu-swe.github.io](https://azhagu-swe.github.io)
+**Live Site:** [https://azhagu-swe.github.io](https://azhagu-swe.github.io)
 
 ### Key Features
--   **Static Export Strategy:** Zero-runtime overhead, deployed globally via GitHub Pages CDN.
--   **Interactive Elements:** Giscus comments, Command Palette (`Cmd+K`), and Resume Timeline.
--   **Content Engine:** Powered by [Velite](https://velite.js.org/) for type-safe content processing and schema validation.
--   **Performance First:** 
-    -   Lighthouse Score: 100/100 (Performance, Accessibility, SEO).
-    -   Optimized assets with next/image and font optimization.
--   **Theming:** Dynamic Dark/Light/Abyss/Paper modes with system preference detection.
+- **Static Export & PWA:** Zero-runtime HTML export with a self-contained Service Worker (`public/sw.js`) and build-stamped cache versioning (`scripts/stamp-sw.mjs`).
+- **SEO & AI Search (GEO):** Canonical OpenGraph/Twitter metadata, linked Schema.org JSON-LD (`Person`, `WebSite`, `BlogPosting`, `TechArticle`, `SoftwareSourceCode`), `sitemap.xml`, `robots.txt`, `rss.xml`, `llms.txt`, and `llms-full.txt`.
+- **Interactive UX:** Lazy-loaded Command Palette (`Cmd+K` / `Ctrl+K`), Giscus comments, Copy-as-Markdown, and interactive + printable LaTeX (`lex/resume.tex`) resume.
+- **4-Theme System:** Dynamic `light`, `dark` (Emerald Cyber), `abyss`, and `paper` modes via `next-themes` with reduced-motion support.
+- **Quality & CI Gates:** Enforced Lighthouse CI budgets (90+ scores, LCP <= 2.5s, CLS <= 0.1, TBT <= 300ms), ESLint, strict TypeScript (`noUncheckedIndexedAccess`), Playwright E2E tests against `out/`, Dependabot, and `npm audit` security checks.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Component | Technology | Description |
 | :--- | :--- | :--- |
-| **Framework** | Next.js 16 | App Router, Server Components, Static Exports. |
-| **Content Engine** | Velite | Schema-driven content processing & validation. |
-| **Styling** | Tailwind CSS v4 | Modern utility-first CSS, Custom Design Tokens. |
-| **Animations** | Framer Motion | Gestures, layout transitions, scroll animations. |
-| **Content** | MDX + Rehype | Markdown with React components (Safe HTML). |
-| **Comments** | Giscus | GitHub Discussions API integration. |
-| **Search** | CMDK | Fast, composable command menu. |
+| **Framework** | Next.js 16 + React 19 | App Router with static export (`output: 'export'`). |
+| **Content Engine** | Velite | Type-safe MDX processing (`rehype-slug`, `rehype-pretty-code`, `rehype-autolink-headings`). |
+| **Styling** | Tailwind CSS v4 | CSS-first `@theme` tokens in `app/globals.css`. |
+| **Animations** | Framer Motion | GPU-accelerated animations respecting `prefers-reduced-motion`. |
+| **Comments** | Giscus | GitHub Discussions integration. |
+| **Search** | `cmdk` + Radix UI | Lazy-loaded Command Palette backed by `public/search-index.json`. |
+| **Testing & CI** | Playwright + Lighthouse CI | E2E flow verification and automated Core Web Vitals assertions. |
 
 ---
 
-## 📂 Folder Structure
+## Folder Structure
 
-```puml
+```text
 .
-├── app/                  # Next.js App Router (Pages & Layouts)
-│   ├── blog/             # Blog Listing & Slug Pages
-│   ├── guestbook/        # Guestbook Page
-│   ├── resume/           # Interactive Resume
-│   ├── globals.css       # Global Styles & Tailwind Directives
-│   └── layout.tsx        # Root Layout (Metadata, Providers)
-├── components/           # Reusable React Components
-│   ├── layout/           # Navbar, Sidebar, Footer
-│   ├── ui/               # Design System (Buttons, Inputs, Cards)
-│   └── resume/           # Resume-specific Components
-├── content/              # MDX Content Source
-│   ├── blog/             # Blog Posts
-│   └── projects/         # Project Case Studies
-├── lib/                  # Utilities & Business Logic
-│   ├── data.ts           # Static Data (Resume, Links)
-│   └── github.ts         # GitHub API Integration
-├── public/               # Static Assets (Images, Icons)
-└── scripts/              # Build & RSS Scripts
+├── .github/              # GitHub Actions (Pages deploy, Lighthouse CI, security) & Dependabot
+├── app/                  # Next.js App Router pages, sitemap.ts, robots.ts, manifest.ts
+├── components/           # UI primitives, layout, MDX components, JSON-LD, CommandMenu
+├── config/               # Site navigation & links (site.ts)
+├── content/              # Velite MDX collections (blog/, projects/, tutorials/) & resume.json
+├── docs/                 # Architecture specs, design system, and ADRs
+├── hooks/                # Custom React hooks (use-sidebar, use-matrix-sound)
+├── lex/                  # LaTeX source for printable PDF resume (resume.tex)
+├── lib/                  # Portfolio data, SEO helpers, MDX queries, GitHub build/client cache
+├── public/               # Static assets, sw.js, rss.xml, llms.txt, llms-full.txt
+├── scripts/              # Build generators (generate-rss.js, generate-llms.mjs, stamp-sw.mjs, serve-out.mjs)
+└── tests/                # Playwright E2E test suite (e2e.spec.ts)
 ```
 
 ---
 
-## ⚡ Installation & Usage
+## Getting Started
 
 ### Prerequisites
--   Node.js 18+ (LTS Recommended)
--   npm / yarn
+- **Node.js:** `>=20.9.0` (matches CI Node 20 LTS)
+- **npm**
 
 ### Local Development
 
-1.  **Clone the repository**
-    ```bash
-    git clone https://github.com/azhagu-swe/azhagu-swe.github.io.git
-    cd azhagu-swe.github.io
-    ```
-
-2.  **Install dependencies**
-    ```bash
-    npm install
-    ```
-
-3.  **Start development server**
-    ```bash
-    npm run dev
-    ```
-    Access the app at `http://localhost:3000`.
-
-### Building for Production
-
-To generate the static HTML export:
-
 ```bash
-npm run build
+git clone https://github.com/azhagu-swe/azhagu-swe.github.io.git
+cd azhagu-swe.github.io
+npm install
+npm run dev
 ```
 
-The output will be in the `out/` directory, ready for deployment.
+Open `http://localhost:3000`.
+
+> **Optional:** Set `GITHUB_TOKEN` in your environment during builds to avoid GitHub API rate limits when fetching build-time profile/activity stats (falls back gracefully to deterministic defaults when unset or offline).
+
+### Verification & Production Build
+
+```bash
+npm run lint          # ESLint
+npm run typecheck     # Velite codegen + tsc --noEmit
+npm run build         # Velite + RSS + llms.txt/llms-full.txt + Next.js export + SW stamp -> out/
+npm run test:e2e      # Playwright E2E suite (set PLAYWRIGHT_USE_OUT=1 to test built out/)
+npx @lhci/cli autorun # Lighthouse CI against out/
+```
 
 ---
 
-## 📐 Architecture & Design
+## Security & License
 
-For a detailed technical breakdown, including High-Level Design (HLD) and Low-Level Design (LLD) diagrams, please refer to the [Architecture Documentation](./architecture.md).
-
-### Core Concepts
--   **SSG (Static Site Generation):** All pages are pre-rendered at build time.
--   **Client-Side Hydration:** React takes over in the browser for interactivity (Search, Theme).
--   **PWA (Progressive Web App):** Offline support and installable on mobile/desktop.
+- **Security:** See [SECURITY.md](./SECURITY.md) for vulnerability reporting guidelines.
+- **License:** Distributed under the MIT License. See [LICENSE](./LICENSE) for details.
 
 ---
 
-## 🤝 Contributing
-
-1.  Fork the Project
-2.  Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3.  Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4.  Push to the Branch (`git push origin feature/AmazingFeature`)
-5.  Open a Pull Request
-
----
-
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
-
-**Designed & Architected by Alagappan P**  
-*Full-Stack Developer*
+**Designed & Architected by Alagappan P**

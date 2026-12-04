@@ -1,10 +1,12 @@
 import { Metadata } from "next"
 import { Guestbook } from "@/components/guestbook"
+import { createPageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-    title: "Guestbook | Azhagu.swe",
-    description: "Leave a message, ask a question, or just say hi!",
-}
+export const metadata: Metadata = createPageMetadata({
+    title: "Guestbook",
+    description: "Leave a message, ask a question, or say hi to Alagappan P.",
+    path: "/guestbook",
+})
 
 export default function GuestbookPage() {
     return (

@@ -180,8 +180,10 @@ export function getMdxHeadings(
 
         const match = /^(#{2,3})\s+(.+)$/.exec(line.trim())
         if (!match) continue
-        const level = match[1].length as 2 | 3
-        const text = match[2].replace(/[`*_~]/g, '').trim()
+        const [, hashes, rawTitle] = match
+        if (!hashes || !rawTitle) continue
+        const level = hashes.length as 2 | 3
+        const text = rawTitle.replace(/[`*_~]/g, '').trim()
         headings.push({ text, slug: slugifyHeading(text), level })
     }
 

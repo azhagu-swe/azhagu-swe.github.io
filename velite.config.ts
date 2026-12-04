@@ -22,11 +22,12 @@ const posts = defineCollection({
             published: s.boolean().default(true),
             tags: s.array(s.string()).optional(),
             image: s.string().optional(),
+            meta: s.metadata(),
             body: s.mdx(),
         })
         .transform((data) => ({
             ...computedFields(data),
-            readingTime: '5 min read',
+            readingTime: `${Math.max(1, data.meta.readingTime)} min read`,
         })),
 })
 
@@ -45,6 +46,7 @@ const projects = defineCollection({
             demoUrl: s.string().url().optional(),
             repoUrl: s.string().url().optional(),
             tags: s.array(s.string()),
+            meta: s.metadata(),
             body: s.mdx(),
             metadata: s.object({
                 title: s.string(),
@@ -55,7 +57,7 @@ const projects = defineCollection({
             ...computedFields(data),
             demo: data.demo ?? data.demoUrl,
             repo: data.repo ?? data.repoUrl,
-            readingTime: '5 min read',
+            readingTime: `${Math.max(1, data.meta.readingTime)} min read`,
         })),
 })
 
@@ -71,11 +73,12 @@ const tutorials = defineCollection({
             published: s.boolean().default(true),
             tags: s.array(s.string()).optional(),
             image: s.string().optional(),
+            meta: s.metadata(),
             body: s.mdx(),
         })
         .transform((data) => ({
             ...computedFields(data),
-            readingTime: '5 min read',
+            readingTime: `${Math.max(1, data.meta.readingTime)} min read`,
         })),
 })
 
@@ -100,7 +103,6 @@ export default defineConfig({
                     behavior: 'wrap',
                     properties: {
                         className: ['subheading-anchor'],
-                        ariaLabel: 'Link to section',
                     },
                 },
             ],

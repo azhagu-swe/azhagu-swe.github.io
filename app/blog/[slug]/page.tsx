@@ -1,12 +1,19 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
-import { getPostBySlug, getPostSlugs, getRelatedPosts } from "@/lib/mdx"
+import { getMdxHeadings, getPostBySlug, getPostSlugs, getRelatedPosts } from "@/lib/mdx"
 import { CustomMDX } from "@/components/custom-mdx"
 import { BentoHeader } from "@/components/mdx/bento-header"
 import { ReadingProgress } from "@/components/blog/reading-progress"
 import { RelatedPosts } from "@/components/blog/related-posts"
 import { JsonLd } from "@/components/json-ld"
+import {
+    AUTHOR_NAME,
+    createPageMetadata,
+    PERSON_ID,
+    resolveAbsoluteImageUrl,
+    SITE_URL,
+} from "@/lib/seo"
 
 interface PostPageProps {
     params: Promise<{
@@ -30,10 +37,15 @@ export async function generateMetadata({ params }: PostPageProps) {
     }
     const { frontmatter } = post
 
-    return {
+    return createPageMetadata({
         title: frontmatter.title,
         description: frontmatter.description,
-    }
+        path: `/blog/${slug}`,
+        image: frontmatter.image,
+        type: "article",
+        publishedTime: frontmatter.date,
+        tags: frontmatter.tags,
+    })
 }
 
 export default async function PostPage({ params }: PostPageProps) {
@@ -45,21 +57,36 @@ export default async function PostPage({ params }: PostPageProps) {
     }
 
     const { frontmatter, readingTime } = post
+    const headings = getMdxHeadings("blog", slug)
+    const postUrl = `${SITE_URL}/blog/${slug}`
 
     const jsonLd = {
         "@context": "https://schema.org",
-        "@type": "TechArticle",
+        "@type": "BlogPosting",
+        "@id": `${postUrl}#article`,
+        mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": postUrl,
+        },
         headline: frontmatter.title,
         description: frontmatter.description,
         datePublished: frontmatter.date,
+        dateModified: frontmatter.date,
         keywords: frontmatter.tags?.join(", "),
         author: {
             "@type": "Person",
-            name: "Alagappan P",
-            url: "https://azhagu-swe.github.io",
+            "@id": PERSON_ID,
+            name: AUTHOR_NAME,
+            url: SITE_URL,
         },
-        url: `https://azhagu-swe.github.io/blog/${slug}`,
-        image: frontmatter.image ? `https://azhagu-swe.github.io${frontmatter.image}` : undefined,
+        publisher: {
+            "@type": "Person",
+            "@id": PERSON_ID,
+            name: AUTHOR_NAME,
+            url: SITE_URL,
+        },
+        url: postUrl,
+        image: resolveAbsoluteImageUrl(frontmatter.image),
     }
 
     return (
@@ -92,19 +119,26 @@ export default async function PostPage({ params }: PostPageProps) {
                 </article>
 
                 {/* Floating TOC HUD (Right - Desktop Only) */}
-                <aside className="hidden lg:block lg:col-span-2 relative">
-                    <div className="sticky top-24 space-y-4">
-                        <div className="text-sm font-semibold tracking-wider text-muted-foreground uppercase mb-4">
-                            On this page
+                {headings.length > 0 && (
+                    <aside className="hidden lg:block lg:col-span-2 relative" aria-label="Table of contents">
+                        <div className="sticky top-24 space-y-4">
+                            <div className="text-sm font-semibold tracking-wider text-muted-foreground uppercase mb-4">
+                                On this page
+                            </div>
+                            <nav className="text-xs text-muted-foreground border-l border-border pl-4 flex flex-col space-y-2">
+                                {headings.map((heading) => (
+                                    <a
+                                        key={heading.slug}
+                                        href={`#${heading.slug}`}
+                                        className={`hover:text-primary transition-colors ${heading.level === 3 ? "pl-3 opacity-80" : ""}`}
+                                    >
+                                        {heading.text}
+                                    </a>
+                                ))}
+                            </nav>
                         </div>
-                        <div className="text-xs text-muted-foreground border-l border-border pl-4 space-y-2">
-                            <p className="hover:text-primary cursor-pointer transition-colors">Introduction</p>
-                            <p className="hover:text-primary cursor-pointer transition-colors">Key Concepts</p>
-                            <p className="hover:text-primary cursor-pointer transition-colors">Implementation</p>
-                            <p className="hover:text-primary cursor-pointer transition-colors">Conclusion</p>
-                        </div>
-                    </div>
-                </aside>
+                    </aside>
+                )}
             </div>
         </div>
     )

@@ -7,11 +7,13 @@ import Link from "next/link"
 import { EliteText } from "@/components/ui/elite-text"
 import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
 import { ContactForm } from "@/components/contact-form"
+import { createPageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-    title: "Contact | Alagappan P",
-    description: "Get in touch for opportunities or collaborations.",
-}
+export const metadata: Metadata = createPageMetadata({
+    title: "Contact",
+    description: "Get in touch with Alagappan P for Java Full Stack engineering roles, architecture audits, or collaborations.",
+    path: "/contact",
+})
 
 export default function ContactPage() {
     const availability = HERO_DATA.availability

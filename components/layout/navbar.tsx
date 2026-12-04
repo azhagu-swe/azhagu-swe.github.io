@@ -12,12 +12,7 @@ const LazyMobileNavSheet = dynamic(
     { ssr: false }
 )
 
-interface NavbarProps {
-    onToggleSidebar: () => void
-    isSidebarOpen: boolean
-}
-
-export function Navbar({ onToggleSidebar: _onToggleSidebar, isSidebarOpen: _isSidebarOpen }: NavbarProps) {
+export function Navbar() {
     const [open, setOpen] = useState(false)
     const [hasOpenedMenu, setHasOpenedMenu] = useState(false)
 

@@ -10,6 +10,15 @@ import { Footer } from "@/components/layout/footer";
 import { PwaRegister } from "@/components/pwa-register";
 import { CommandMenuLoader } from "@/components/command-menu-loader";
 import { JsonLd } from "@/components/json-ld";
+import {
+  AUTHOR_NAME,
+  createPersonJsonLd,
+  DEFAULT_OG_IMAGE,
+  PERSON_ID,
+  SITE_URL,
+  TWITTER_HANDLE,
+  WEBSITE_ID,
+} from "@/lib/seo";
 
 const SystemBoot = dynamic(() =>
   import("@/components/ui/system-boot").then((mod) => mod.SystemBoot)
@@ -28,37 +37,42 @@ const jetbrainsMono = JetBrains_Mono({
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Alagappan P",
-  url: "https://azhagu-swe.github.io",
-  image: "https://azhagu-swe.github.io/image/profile.webp",
-  jobTitle: "Associate Consultant (Java Full Stack Developer)",
-  worksFor: {
-    "@type": "Organization",
-    name: "Infosys",
-  },
-  knowsAbout: [
-    "Java",
-    "Spring Boot",
-    "Microservices",
-    "Redis",
-    "PostgreSQL",
-    "Next.js",
-    "TypeScript",
-    "Distributed Systems",
+  "@graph": [
+    {
+      ...createPersonJsonLd(SITE_URL),
+      "@context": undefined,
+    },
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      url: SITE_URL,
+      name: "Alagappan P Portfolio",
+      description:
+        "Java Full Stack Developer specializing in scalable microservices, Redis caching, and distributed systems.",
+      publisher: {
+        "@id": PERSON_ID,
+        "@type": "Person",
+        name: AUTHOR_NAME,
+      },
+      inLanguage: "en-US",
+    },
   ],
-  sameAs: [
-    "https://github.com/azhagu-swe",
-    "https://www.linkedin.com/in/azhagu-swe/",
-    "https://twitter.com/azhagu_swe"
-  ],
-  description: "Java Full Stack Developer specializing in scalable microservices, Redis caching, and distributed systems."
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://azhagu-swe.github.io"),
-  title: "Alagappan P | Java Full Stack Developer",
-  description: "Java Full Stack Developer specializing in scalable microservices. Reduced API latency by 40% • Built systems serving 1M+ devices.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Alagappan P | Java Full Stack Developer",
+    template: "%s | Alagappan P",
+  },
+  description:
+    "Java Full Stack Developer specializing in scalable microservices. Reduced API latency by 40% • Built systems serving 1M+ devices.",
+  alternates: {
+    canonical: SITE_URL,
+    types: {
+      "application/rss+xml": `${SITE_URL}/rss.xml`,
+    },
+  },
   icons: {
     icon: [
       { media: '(prefers-color-scheme: light)', url: '/favicon/light/favicon.ico', href: '/favicon/light/favicon.ico' },
@@ -68,11 +82,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Alagappan P | Java Full Stack Developer",
     description: "Java Full Stack Developer — 40% API Latency Reduction • 1M+ Devices Powered • 3+ Years Experience",
-    url: "https://azhagu-swe.github.io",
+    url: SITE_URL,
     siteName: "Alagappan P Portfolio",
     images: [
       {
-        url: "/image/portfolio.webp",
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "Alagappan P — Java Full Stack Developer",
@@ -85,8 +99,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Alagappan P | Java Full Stack Developer",
     description: "Full-Stack Java Developer — 40% API Latency Reduction • 1M+ Devices Powered",
-    images: ["/image/portfolio.webp"],
-    creator: "@azhagu_swe",
+    images: [DEFAULT_OG_IMAGE],
+    creator: TWITTER_HANDLE,
   },
 };
 

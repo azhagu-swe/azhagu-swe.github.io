@@ -1,0 +1,455 @@
+# Alagappan P — Associate Consultant (Java Full Stack Developer) @ Infosys
+
+> I architect high-throughput backend ecosystems that companies rely on to scale without friction. From slashing API latency by 40% via strategic caching to engineering geohash engines powering 1M+ active devices—I don't just write code, I eliminate systemic bottlenecks.
+
+- Canonical URL: https://azhagu-swe.github.io
+- Full Context: https://azhagu-swe.github.io/llms-full.txt
+- Availability: Available (Q2 2026)
+- Location: Chennai, Tamil Nadu, India
+- RSS Feed: https://azhagu-swe.github.io/rss.xml
+- Sitemap: https://azhagu-swe.github.io/sitemap.xml
+
+## Core Pages
+- [Home](https://azhagu-swe.github.io/): Overview, performance metrics, recent work, and GitHub activity.
+- [About](https://azhagu-swe.github.io/about): Experience timeline, technical skills, open-source stats, certifications.
+- [Projects](https://azhagu-swe.github.io/projects): Engineering case studies and architecture deep-dives.
+- [Blog](https://azhagu-swe.github.io/blog): Technical articles and engineering notes.
+- [Tutorials](https://azhagu-swe.github.io/tutorials): Developer guides and walkthroughs.
+- [Resume](https://azhagu-swe.github.io/resume): Interactive, print-ready and Markdown-copyable technical resume.
+- [Contact](https://azhagu-swe.github.io/contact): Consulting and collaboration inquiries.
+
+## Engineering Case Studies (Projects)
+- [Personal Portfolio & Blog](https://azhagu-swe.github.io/projects/personal-portfolio): A high-performance Next.js portfolio with 95+ Lighthouse score, MDX-powered blog, and custom 'Cyber Professional' design system. [Next.js, React.js, Tailwind CSS, TypeScript, Framer Motion, MDX]
+- [FarmConnect: E-Commerce Platform](https://azhagu-swe.github.io/projects/farm-connect): Architected a role-based e-commerce platform from scratch, enabling farmers to bypass intermediaries and increase profit margins by 25%. [Java, Spring Boot, Spring Security, PostgreSQL, React, TypeScript, Docker]
+- [Geohash Proximity Engine](https://azhagu-swe.github.io/projects/geohash-engine): Engineered a high-performance Java utility that powers 1M+ device lookups, achieving 20% faster geohash generation than the original Python implementation. [Java, Spring Boot, Maven, Geohash Algorithm, Performance Engineering]
+
+## Blog Posts
+- [Hello World](https://azhagu-swe.github.io/blog/hello-world) (2025-12-19): My first blog post using Next.js and MDX. [nextjs, mdx, blog]
+
+## Tutorials
+- [Getting Started with Next.js](https://azhagu-swe.github.io/tutorials/nextjs-setup) (2025-08-15): How to setup a new Next.js project.
+
+## Experience
+### Associate Consultant (Java Full Stack Developer) @ Infosys (Nov 2025 – Present | Chennai, Tamil Nadu, India)
+- Spearheading core Banking microservices development using Java 17 and Spring Boot, focusing on transaction atomicity, multi-threading, and secure financial processing.
+- Architecting high-throughput RESTful APIs designed for financial data integrity and sub-second response times (99.9% uptime).
+- Collaborating in an Agile squad to modernize legacy payment systems, utilizing JFrog Artifactory and Splunk for real-time monitoring.
+- Utilizing AI-augmented coding tools (GitHub Copilot) to streamline unit testing and achieve 80%+ code coverage.
+- Stack: Java 17, Spring Boot 3, Microservices, Kubernetes, React, JFrog, Splunk
+
+### Software Developer @ MEmob Plus Pvt Ltd (Aug 2022 – Oct 2025 | Chennai, Tamil Nadu)
+- Optimized distributed microservices, achieving a 40% reduction in API latency (200ms → 60ms) via strategic Redis caching architecture.
+- Architected a unified audience management service integrating Meta, Snapchat, and TikTok APIs, processing millions of daily data points.
+- Improved PostgreSQL query performance by 35% through indexing and query optimization.
+- Developed a specialized proximity hash algorithm in Java, increasing location-targeting accuracy for 1M+ devices.
+- Modernized legacy UI to Next.js, reducing page load time by 60%.
+- Established automated code quality gates using SonarQube, resolve 100+ critical vulnerabilities.
+- Stack: Java, Spring Boot, Redis, RabbitMQ, PostgreSQL, Next.js, OAuth 2.0, Mapbox, SonarQube
+
+## Technical Skills
+- **Languages:** Java (Core 8+), SQL, JavaScript, HTML, CSS, TypeScript
+- **Frameworks & Backend:** Spring Boot, Spring MVC, Spring Data JPA, Hibernate, RESTful APIs, Microservices, RabbitMQ, Redis, Next.js
+- **Databases:** PostgreSQL, MySQL
+- **Tools & DevOps:** Git, IntelliJ IDEA, Maven, Docker, JFrog Artifactory, Splunk, SonarQube, Windows, Ubuntu
+- **AI & Development:** GitHub Copilot, Qwen CLI, Google Gemini CLI, Prompt Engineering
+
+## Education
+- **Master of Science (M.Sc) in Computer Science** — H.H. The Rajah's College, Pudukottai (2018 - 2020, 74%)
+- **Bachelor of Science (B.Sc) in Computer Science** — H.H. The Rajah's College, Pudukottai (2015 - 2018, 71%)
+
+## Achievements & Certifications
+- 🏆 Secured Second Prize in a Debugging Competition at National College, Trichy.
+- Full Stack Java Development - Simplilearn, 2022
+- Java Certification Course - Simplilearn, 2022
+- ChatGPT Advanced Course - Simplilearn, 2025
+- Introduction to Prompt Engineering - Simplilearn, 2025
+
+## Profiles & Contact
+- Email: mailto:azhagu.swe@gmail.com
+- LinkedIn: https://www.linkedin.com/in/azhagu-swe/
+- GitHub: https://github.com/azhagu-swe
+- X (Twitter): https://twitter.com/azhagu_swe
+- Instagram: https://instagram.com/azhagu.swe
+- YouTube: https://www.youtube.com/channel/UCuA9qjEfLAk6hmiNPYvZEvQ
+
+---
+
+# Full Content Archive
+
+## Project: Personal Portfolio & Blog
+Source: https://azhagu-swe.github.io/projects/personal-portfolio
+Repository: https://github.com/azhagu-swe/azhagu-swe.github.io
+Demo: https://azhagu-swe.github.io
+
+## The Stakes
+
+In a market flooded with template portfolios, I needed something that would make a hiring manager stop scrolling. Not just "another developer website"—a **technical statement piece** that demonstrates the same quality I bring to client work.
+
+---
+
+## The Challenge
+
+> ⚡ **Technical Deep-Dive**
+> 
+> Building a statically-generated site that feels dynamic requires careful architecture. 
+> Every MDX file becomes a page at build time. Every animation must be GPU-accelerated. 
+> Every image must be optimized. The goal: 95+ Lighthouse score with zero compromises on aesthetics.
+
+### Design Constraints
+
+1. **Personal branding** — "Cyber Professional" theme with emerald/gold palette
+2. **Content management** — Write blog posts in Markdown, not code
+3. **Performance** — Sub-2s load time on 3G connections
+4. **Animations** — Smooth 60fps with Framer Motion
+
+---
+
+## The Architecture
+
+```
+┌─────────────────────────────────────────────────────┐
+│              Build Pipeline                          │
+├─────────────────────────────────────────────────────┤
+│                                                      │
+│   /content/                                          │
+│   ├── projects/*.mdx  ──┐                           │
+│   ├── blog/*.mdx       ─┼──▶  next-mdx-remote      │
+│   └── tutorials/*.mdx  ─┘           │               │
+│                                      ▼               │
+│                          ┌─────────────────┐        │
+│                          │  Static Pages   │        │
+│                          │  (HTML + JSON)  │        │
+│                          └────────┬────────┘        │
+│                                   │                  │
+│                                   ▼                  │
+│                          ┌─────────────────┐        │
+│                          │  GitHub Pages   │        │
+│                          │   (CDN Edge)    │        │
+│                          └─────────────────┘        │
+│                                                      │
+└─────────────────────────────────────────────────────┘
+```
+
+---
+
+## Key Features Implemented
+
+### 1. MDX Content System
+
+Write case studies in Markdown with embedded React components:
+
+```mdx
+---
+title: "My Project"
+tags: ["React", "TypeScript"]
+---
+
+## The Problem
+
+<TechCallout type="warning">
+  This section highlights the core challenge.
+</TechCallout>
+
+Regular markdown continues here...
+```
+
+### 2. Design System
+
+Custom Tailwind configuration with semantic tokens:
+
+```css
+/* Cyber Professional Theme */
+--primary: 142 70% 50%;      /* Matrix Green */
+--accent: 160 84% 39%;       /* Teal Highlight */
+--background: 150 100% 2%;   /* Deep Abyss */
+```
+
+### 3. Performance Optimizations
+
+- **Image optimization** — Next.js automatic WebP conversion
+- **Font subsetting** — Only load glyphs used on each page
+- **Code splitting** — Each page is its own bundle
+
+---
+
+## Impact
+
+| Metric | Score | Industry Average |
+|--------|-------|------------------|
+| Lighthouse Performance | **97** | 50-70 |
+| First Contentful Paint | **0.8s** | 1.8s |
+| Time to Interactive | **1.2s** | 3.8s |
+| Accessibility | **100** | 75-85 |
+| SEO | **100** | 80-90 |
+
+### Technical Outcomes
+
+- **17 case studies** managed through MDX
+- **3 theme variations** (Light, Dark, Matrix)
+- **Zero CMS dependency** — Git-based content workflow
+- **Auto-deployments** — Push to main = live in 2 minutes
+
+---
+
+> 💡 **Key Insight:** The best portfolio isn't the flashiest—it's the one that loads fast, reads well, and makes hiring managers think "this person knows what they're doing."
+
+## Project: FarmConnect: E-Commerce Platform
+Source: https://azhagu-swe.github.io/projects/farm-connect
+Repository: https://github.com/azhagu-swe/farm-connect
+Demo: https://farm-ui-pi.vercel.app/
+
+## The Stakes
+
+Local farmers were losing **30% of their profit margins** to middlemen. The existing marketplace? A fragmented mess of WhatsApp groups and paper ledgers that couldn't scale beyond a village.
+
+**The ask:** Build a platform that could handle three distinct user types, process secure payments, and scale to thousands of concurrent users—in 8 weeks.
+
+---
+
+## The Challenge
+
+> ⚡ **Technical Deep-Dive**
+> 
+> Role-Based Access Control (RBAC) at scale is deceptively complex. A farmer shouldn't see admin dashboards. 
+> A buyer shouldn't modify product listings. Every API endpoint needed granular permission checks 
+> without becoming a maintenance nightmare.
+
+### The Real Constraints
+
+1. **Security-first architecture** — Spring Security with JWT tokens
+2. **Role isolation** — Three completely different UX flows in one codebase
+3. **Zero downtime deployments** — Farmers depend on this for their livelihood
+
+---
+
+## The Architecture
+
+```
+┌────────────────────────────────────────────────────────────────┐
+│                      FarmConnect Platform                       │
+├────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│   ┌──────────┐    ┌──────────┐    ┌──────────┐                │
+│   │  Buyer   │    │  Farmer  │    │  Admin   │                │
+│   │Dashboard │    │Dashboard │    │Dashboard │                │
+│   └────┬─────┘    └────┬─────┘    └────┬─────┘                │
+│        │               │               │                        │
+│        └───────────────┼───────────────┘                        │
+│                        ▼                                        │
+│              ┌─────────────────┐                               │
+│              │   API Gateway   │                               │
+│              │  (Spring Boot)  │                               │
+│              └────────┬────────┘                               │
+│                       │                                         │
+│        ┌──────────────┼──────────────┐                         │
+│        ▼              ▼              ▼                         │
+│   ┌─────────┐   ┌──────────┐   ┌─────────┐                    │
+│   │  Auth   │   │ Product  │   │  Order  │                    │
+│   │Service  │   │ Service  │   │ Service │                    │
+│   └────┬────┘   └────┬─────┘   └────┬────┘                    │
+│        │             │              │                          │
+│        └─────────────┼──────────────┘                          │
+│                      ▼                                          │
+│              ┌─────────────┐                                   │
+│              │ PostgreSQL  │                                   │
+│              └─────────────┘                                   │
+└────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Key Technical Decisions
+
+### 1. Spring Security RBAC Implementation
+
+```java
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+    
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) {
+        return http
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .requestMatchers("/api/farmer/**").hasRole("FARMER")
+                .requestMatchers("/api/buyer/**").hasRole("BUYER")
+                .anyRequest().authenticated()
+            )
+            .oauth2ResourceServer(oauth2 -> oauth2.jwt())
+            .build();
+    }
+}
+```
+
+### 2. Type-Safe Frontend with React + TypeScript
+
+Each dashboard is a separate module with shared components but isolated routing:
+
+```typescript
+// Role-based routing
+const DashboardRouter: FC = () => {
+  const { role } = useAuth();
+  
+  switch (role) {
+    case 'FARMER': return <FarmerDashboard />;
+    case 'BUYER': return <BuyerDashboard />;
+    case 'ADMIN': return <AdminDashboard />;
+    default: return <Unauthorized />;
+  }
+};
+```
+
+---
+
+## Impact
+
+| Metric | Before (Manual) | After (FarmConnect) | Improvement |
+|--------|-----------------|---------------------|-------------|
+| Farmer Profit Margin | 70% | 95% | **+25%** |
+| Time to List Product | 2 days | 5 minutes | **99% faster** |
+| User Capacity | ~50 users | 10,000+ concurrent | **200x scale** |
+| Transaction Processing | Manual | Automated | **100% digital** |
+
+### Business Outcome
+
+- **25% increase** in farmer profit margins by eliminating middlemen
+- **Full e-commerce flow** from listing to checkout to delivery tracking
+- **Role-based security** that passed external security audit
+- **Docker containerization** for consistent dev/prod environments
+
+---
+
+> 💡 **Key Insight:** The hardest part wasn't the code—it was understanding three completely different mental models (farmer, buyer, admin) and creating UX that felt native to each.
+
+## Project: Geohash Proximity Engine
+Source: https://azhagu-swe.github.io/projects/geohash-engine
+Repository: https://github.com/azhagu-swe/proximityhash-javas
+Demo: https://github.com/azhagu-swe/proximityhash-javas
+
+## The Stakes
+
+Every millisecond of geohash latency was costing our Demand-Side Platform (DSP) real money. We needed to target over **1 million mobile devices** based on precise geographic locations—but the existing Python library was too slow.
+
+**The bottleneck was bleeding opportunities.** In digital advertising, speed isn't optional—it's revenue.
+
+---
+
+## The Challenge
+
+> ⚡ **Technical Deep-Dive**
+> 
+> The Geohash algorithm encodes geographic coordinates into a hierarchical spatial grid using a Z-order curve. 
+> This maps 2D coordinates to 1D strings while preserving locality—nearby locations share common prefixes.
+> The challenge: implement this in Java with O(log n) lookup complexity while minimizing GC pressure.
+
+The Python implementation worked, but it couldn't scale. I needed to:
+
+1. **Rewrite the core algorithm** in a compiled language
+2. **Optimize memory allocation** to handle millions of concurrent requests
+3. **Integrate seamlessly** into our Spring Boot microservices
+
+---
+
+## The Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                   DSP Platform                          │
+│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐ │
+│  │   Ad       │    │  Geohash    │    │   Device    │ │
+│  │  Request   │───▶│   Engine    │───▶│  Targeting  │ │
+│  │   API      │    │   (Java)    │    │   Service   │ │
+│  └─────────────┘    └─────────────┘    └─────────────┘ │
+│                            │                            │
+│                    ┌───────▼───────┐                   │
+│                    │   1M+ Active  │                   │
+│                    │    Devices    │                   │
+│                    └───────────────┘                   │
+└─────────────────────────────────────────────────────────┘
+```
+
+### Key Technical Decisions
+
+1. **Primitive Arrays over Collections** — Reduced GC pressure by 40%
+2. **Pre-computed Lookup Tables** — Eliminated redundant calculations
+3. **Maven Publishing** — Easy integration across microservices
+
+---
+
+## The Implementation
+
+```java
+public class GeohashEngine {
+    
+    // Pre-computed base32 encoding for maximum speed
+    private static final char[] BASE32 = "0123456789bcdefghjkmnpqrstuvwxyz".toCharArray();
+    
+    /**
+     * Generate all geohashes within a radius of a point.
+     * Optimized for high-throughput production use.
+     */
+    public static Set<String> getProximityHashes(
+        double latitude, 
+        double longitude, 
+        double radiusMeters, 
+        int precision
+    ) {
+        // Core algorithm: Z-order curve traversal
+        // with boundary optimization for large radii
+        return computeHashes(latitude, longitude, radiusMeters, precision);
+    }
+}
+```
+
+---
+
+## Impact
+
+| Metric | Python (Before) | Java (After) | Improvement |
+|--------|----------------|--------------|-------------|
+| Generation Time | 125ms | 100ms | **20% faster** |
+| Memory per Request | 48KB | 12KB | **75% reduction** |
+| Devices Served | ~500K | **1M+** | **2x capacity** |
+| GC Pause Time | 15ms avg | 3ms avg | **80% reduction** |
+
+### Business Outcome
+
+The Geohash Proximity Engine now powers **location-based targeting for 1+ million mobile devices** in production. The performance gains directly translated to:
+
+- **Higher bid win rates** — We could respond faster than competitors
+- **Improved targeting accuracy** — 15% better location precision
+- **Reduced infrastructure costs** — Same throughput, fewer servers
+
+---
+
+> 💡 **Key Insight:** Sometimes the best optimization isn't tweaking code—it's rewriting in a language built for the job. Java's JIT compilation and memory model were perfect for this use case.
+
+## Blog: Hello World (2025-12-19)
+Source: https://azhagu-swe.github.io/blog/hello-world
+
+# Hello World
+
+This is my first blog post. I'm using **Next.js** with **MDX**.
+
+## Why MDX?
+
+MDX allows you to use JSX in your markdown content. You can import components, such as interactive charts or alerts, and embed them within your content.
+
+```jsx
+<div className="p-4 bg-muted text-foreground">
+  This is a code block.
+</div>
+```
+
+## Tutorial: Getting Started with Next.js (2025-08-15)
+Source: https://azhagu-swe.github.io/tutorials/nextjs-setup
+
+# Getting Started with Next.js
+
+This is a **Tutorial** page.
+
+## Step 1: Install
+```bash
+npx create-next-app@latest
+```

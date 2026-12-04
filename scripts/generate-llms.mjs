@@ -85,6 +85,19 @@ function stripTags(text) {
     return String(text || '').replace(/<[^>]+>/g, '');
 }
 
+function formatIsoDate(value) {
+    if (!value) return '';
+    return String(value).slice(0, 10);
+}
+
+function readRawMdxBody(folderName, slug) {
+    const filePath = path.join(ROOT, 'content', folderName, `${slug}.mdx`);
+    if (!fs.existsSync(filePath)) return '';
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const { content } = matter(raw);
+    return content.trim();
+}
+
 function generateLlmsTxt() {
     const data = loadSiteData();
     const projects = loadCollection('projects', 'projects');
@@ -100,6 +113,8 @@ function generateLlmsTxt() {
     const skills = data.SKILLS_DATA || [];
     const experience = data.EXPERIENCE_DATA?.roles || [];
     const socialLinks = data.SOCIAL_LINKS || [];
+    const certifications = typeof data.CERTIFICATIONS_DATA === 'function' ? data.CERTIFICATIONS_DATA('') : [];
+    const achievements = typeof data.ACHIEVEMENTS_DATA === 'function' ? data.ACHIEVEMENTS_DATA('') : [];
 
     const lines = [];
     lines.push(`# ${hero.name || 'Alagappan P'} — ${hero.title || 'Java Full Stack Developer'}`);
@@ -107,6 +122,7 @@ function generateLlmsTxt() {
     lines.push(`> ${hero.description || ''}`);
     lines.push('');
     lines.push(`- Canonical URL: ${SITE_URL}`);
+    lines.push(`- Full Context: ${SITE_URL}/llms-full.txt`);
     lines.push(`- Availability: ${hero.availability?.status || 'Available'} (${hero.availability?.period || ''})`);
     if (resume?.personalInfo?.location) {
         lines.push(`- Location: ${resume.personalInfo.location}`);
@@ -135,14 +151,14 @@ function generateLlmsTxt() {
     lines.push('## Blog Posts');
     for (const post of posts) {
         const tagText = post.tags.length ? ` [${post.tags.join(', ')}]` : '';
-        lines.push(`- [${post.title}](${SITE_URL}/blog/${post.slug}) (${post.date}): ${post.description}${tagText}`);
+        lines.push(`- [${post.title}](${SITE_URL}/blog/${post.slug}) (${formatIsoDate(post.date)}): ${post.description}${tagText}`);
     }
     lines.push('');
 
     if (tutorials.length > 0) {
         lines.push('## Tutorials');
         for (const tut of tutorials) {
-            lines.push(`- [${tut.title}](${SITE_URL}/tutorials/${tut.slug}) (${tut.date}): ${tut.description}`);
+            lines.push(`- [${tut.title}](${SITE_URL}/tutorials/${tut.slug}) (${formatIsoDate(tut.date)}): ${tut.description}`);
         }
         lines.push('');
     }
@@ -165,6 +181,25 @@ function generateLlmsTxt() {
     }
     lines.push('');
 
+    if (resume?.education?.length) {
+        lines.push('## Education');
+        for (const edu of resume.education) {
+            lines.push(`- **${edu.degree}** — ${edu.institution} (${edu.duration}, ${edu.percentage})`);
+        }
+        lines.push('');
+    }
+
+    if (achievements.length > 0 || certifications.length > 0) {
+        lines.push('## Achievements & Certifications');
+        for (const ach of achievements) {
+            lines.push(`- ${ach.description}`);
+        }
+        for (const cert of certifications) {
+            lines.push(`- ${cert.description}`);
+        }
+        lines.push('');
+    }
+
     lines.push('## Profiles & Contact');
     for (const link of socialLinks) {
         lines.push(`- ${link.platform}: ${link.link}`);
@@ -175,6 +210,35 @@ function generateLlmsTxt() {
     fs.writeFileSync(outPath, lines.join('\n'), 'utf8');
     console.log(`llms.txt generated at public/llms.txt (${projects.length} projects, ${posts.length} posts, ${tutorials.length} tutorials)`);
 
+    const fullLines = [...lines, '---', '', '# Full Content Archive', ''];
+    for (const p of projects) {
+        const body = readRawMdxBody('projects', p.slug);
+        if (!body) continue;
+        fullLines.push(`## Project: ${p.title}`);
+        fullLines.push(`Source: ${SITE_URL}/projects/${p.slug}`);
+        if (p.repo) fullLines.push(`Repository: ${p.repo}`);
+        if (p.demo) fullLines.push(`Demo: ${p.demo}`);
+        fullLines.push('', body, '');
+    }
+    for (const post of posts) {
+        const body = readRawMdxBody('blog', post.slug);
+        if (!body) continue;
+        fullLines.push(`## Blog: ${post.title} (${formatIsoDate(post.date)})`);
+        fullLines.push(`Source: ${SITE_URL}/blog/${post.slug}`);
+        fullLines.push('', body, '');
+    }
+    for (const tut of tutorials) {
+        const body = readRawMdxBody('tutorials', tut.slug);
+        if (!body) continue;
+        fullLines.push(`## Tutorial: ${tut.title} (${formatIsoDate(tut.date)})`);
+        fullLines.push(`Source: ${SITE_URL}/tutorials/${tut.slug}`);
+        fullLines.push('', body, '');
+    }
+
+    const fullOutPath = path.join(ROOT, 'public/llms-full.txt');
+    fs.writeFileSync(fullOutPath, fullLines.join('\n'), 'utf8');
+    console.log(`llms-full.txt generated at public/llms-full.txt`);
+
     const searchIndex = {
         posts: posts.map((p) => ({
             slug: p.slug,
@@ -183,6 +247,10 @@ function generateLlmsTxt() {
         projects: projects.map((p) => ({
             slug: p.slug,
             frontmatter: { title: p.title },
+        })),
+        tutorials: tutorials.map((t) => ({
+            slug: t.slug,
+            frontmatter: { title: t.title },
         })),
     };
     const searchIndexPath = path.join(ROOT, 'public/search-index.json');

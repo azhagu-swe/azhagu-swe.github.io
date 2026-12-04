@@ -7,6 +7,13 @@ import { BentoHeader } from "@/components/mdx/bento-header"
 import { ReadingProgress } from "@/components/blog/reading-progress"
 import { Button } from "@/components/ui/button"
 import { JsonLd } from "@/components/json-ld"
+import {
+    AUTHOR_NAME,
+    createPageMetadata,
+    PERSON_ID,
+    resolveAbsoluteImageUrl,
+    SITE_URL,
+} from "@/lib/seo"
 
 interface TutorialPageProps {
     params: Promise<{
@@ -30,10 +37,15 @@ export async function generateMetadata({ params }: TutorialPageProps) {
     }
     const { frontmatter } = post
 
-    return {
+    return createPageMetadata({
         title: frontmatter.title,
         description: frontmatter.description,
-    }
+        path: `/tutorials/${slug}`,
+        image: frontmatter.image,
+        type: "article",
+        publishedTime: frontmatter.date,
+        tags: frontmatter.tags,
+    })
 }
 
 export default async function TutorialPage({ params }: TutorialPageProps) {
@@ -52,19 +64,34 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
             ? allTutorials[currentIdx + 1]
             : null
 
+    const tutorialUrl = `${SITE_URL}/tutorials/${slug}`
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": "TechArticle",
+        "@id": `${tutorialUrl}#article`,
+        mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": tutorialUrl,
+        },
         headline: frontmatter.title,
         description: frontmatter.description,
         datePublished: frontmatter.date,
+        dateModified: frontmatter.date,
         keywords: frontmatter.tags?.join(", "),
         author: {
             "@type": "Person",
-            name: "Alagappan P",
-            url: "https://azhagu-swe.github.io",
+            "@id": PERSON_ID,
+            name: AUTHOR_NAME,
+            url: SITE_URL,
         },
-        url: `https://azhagu-swe.github.io/tutorials/${slug}`,
+        publisher: {
+            "@type": "Person",
+            "@id": PERSON_ID,
+            name: AUTHOR_NAME,
+            url: SITE_URL,
+        },
+        url: tutorialUrl,
+        image: resolveAbsoluteImageUrl(frontmatter.image),
     }
 
     return (

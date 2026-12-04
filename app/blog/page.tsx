@@ -4,11 +4,13 @@ import { Metadata } from "next"
 import { PostList } from "@/components/content/post-list"
 import { PAGES_DATA } from "@/lib/data"
 import { JsonLd } from "@/components/json-ld"
+import { AUTHOR_NAME, createPageMetadata, PERSON_ID, SITE_URL } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
     title: PAGES_DATA.blog.metadata.title,
     description: PAGES_DATA.blog.metadata.description,
-}
+    path: "/blog",
+})
 
 export default async function BlogPage() {
     const posts = await getAllPosts()
@@ -23,7 +25,12 @@ export default async function BlogPage() {
             "headline": post.frontmatter.title,
             "description": post.frontmatter.description,
             "datePublished": post.frontmatter.date,
-            "url": `https://azhagu-swe.github.io/blog/${post.slug}`,
+            "url": `${SITE_URL}/blog/${post.slug}`,
+            "author": {
+                "@type": "Person",
+                "@id": PERSON_ID,
+                "name": AUTHOR_NAME,
+            },
         }))
     }
 

@@ -17,27 +17,18 @@ import { GitHubStats } from "@/components/github-stats"
 import { SafeHighlight } from "@/lib/safe-highlight"
 import { getGitHubStats } from "@/lib/github"
 import { JsonLd } from "@/components/json-ld"
+import { createPageMetadata, createPersonJsonLd, SITE_URL } from "@/lib/seo"
 
-export const metadata: Metadata = {
-    title: "About | Alagappan P",
-    description: "Learn more about my experience, skills, and journey.",
-}
+export const metadata: Metadata = createPageMetadata({
+    title: "About",
+    description: "Learn more about Alagappan P's experience, technical skills, certifications, and engineering journey.",
+    path: "/about",
+})
 
 export default async function AboutPage() {
     const githubStats = await getGitHubStats("azhagu-swe")
 
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        name: "Alagappan P",
-        jobTitle: "Associate Consultant (Java Full Stack Developer)",
-        url: "https://azhagu-swe.github.io/about",
-        worksFor: {
-            "@type": "Organization",
-            name: "Infosys",
-        },
-        knowsAbout: SKILLS_DATA.flatMap((c) => c.skills.split(",").map((s) => s.trim())),
-    }
+    const jsonLd = createPersonJsonLd(`${SITE_URL}/about`)
 
     return (
         <div className="container pt-10 pb-0 max-w-5xl mx-auto space-y-16">

@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
 import { MatrixWrapper } from "@/components/ui/matrix-wrapper";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata: Metadata = createPageMetadata({
     title: "Privacy Policy",
-};
+    description: "Privacy policy for Alagappan P's static portfolio hosted on GitHub Pages.",
+    path: "/privacy",
+});
 
 export default function PrivacyPage() {
     return (

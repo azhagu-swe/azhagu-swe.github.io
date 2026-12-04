@@ -128,6 +128,7 @@ self.addEventListener("fetch", (event) => {
         url.origin === self.location.origin &&
         (url.pathname === "/sw.js" ||
             url.pathname === "/llms.txt" ||
+            url.pathname === "/llms-full.txt" ||
             url.pathname === "/rss.xml" ||
             url.pathname === "/sitemap.xml" ||
             url.pathname === "/search-index.json")

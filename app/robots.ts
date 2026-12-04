@@ -1,15 +1,27 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
-export const dynamic = "force-static"
+export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
-    const baseUrl = 'https://azhagu-swe.github.io'
-
     return {
-        rules: {
-            userAgent: '*',
-            allow: '/',
-        },
-        sitemap: `${baseUrl}/sitemap.xml`,
-    }
+        rules: [
+            {
+                userAgent: "*",
+                allow: "/",
+            },
+            {
+                userAgent: [
+                    "GPTBot",
+                    "OAI-SearchBot",
+                    "ChatGPT-User",
+                    "ClaudeBot",
+                    "PerplexityBot",
+                    "Google-Extended",
+                ],
+                allow: "/",
+            },
+        ],
+        sitemap: `${SITE_URL}/sitemap.xml`,
+    };
 }

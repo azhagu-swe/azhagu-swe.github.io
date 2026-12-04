@@ -12,13 +12,14 @@ const LazyCommandMenu = dynamic(
 interface CommandMenuLoaderProps {
     posts?: SearchIndexItem[]
     projects?: SearchIndexItem[]
+    tutorials?: SearchIndexItem[]
 }
 
 /**
  * Defers loading cmdk + Radix Dialog JS until the user presses Cmd/Ctrl+K
  * or dispatches the open-command-menu event.
  */
-export function CommandMenuLoader({ posts = [], projects = [] }: CommandMenuLoaderProps) {
+export function CommandMenuLoader({ posts = [], projects = [], tutorials = [] }: CommandMenuLoaderProps) {
     const [hasActivated, setHasActivated] = React.useState(false)
 
     React.useEffect(() => {
@@ -45,5 +46,5 @@ export function CommandMenuLoader({ posts = [], projects = [] }: CommandMenuLoad
 
     if (!hasActivated) return null
 
-    return <LazyCommandMenu posts={posts} projects={projects} defaultOpen />
+    return <LazyCommandMenu posts={posts} projects={projects} tutorials={tutorials} defaultOpen />
 }

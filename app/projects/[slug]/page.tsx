@@ -9,6 +9,14 @@ import { BentoHeader } from "@/components/mdx/bento-header"
 import { Button } from "@/components/ui/button"
 import { CopyMarkdownButton } from "@/components/ui/copy-markdown-button"
 import { JsonLd } from "@/components/json-ld"
+import {
+    AUTHOR_NAME,
+    createPageMetadata,
+    extractProgrammingLanguages,
+    PERSON_ID,
+    resolveAbsoluteImageUrl,
+    SITE_URL,
+} from "@/lib/seo"
 
 interface ProjectPageProps {
     params: Promise<{
@@ -32,10 +40,15 @@ export async function generateMetadata({ params }: ProjectPageProps) {
     }
     const { frontmatter } = post
 
-    return {
+    return createPageMetadata({
         title: frontmatter.title,
         description: frontmatter.description,
-    }
+        path: `/projects/${slug}`,
+        image: frontmatter.image,
+        type: "article",
+        publishedTime: frontmatter.date,
+        tags: frontmatter.tags,
+    })
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
@@ -47,6 +60,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     }
     const { frontmatter } = post
     const rawMarkdown = getRawMdxMarkdown("projects", slug)
+    const languages = extractProgrammingLanguages(frontmatter.tags)
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -54,19 +68,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         name: frontmatter.title,
         description: frontmatter.description,
         datePublished: frontmatter.date,
-        url: `https://azhagu-swe.github.io/projects/${slug}`,
+        url: `${SITE_URL}/projects/${slug}`,
         codeRepository: frontmatter.repoUrl || "https://github.com/azhagu-swe",
-        programmingLanguage: frontmatter.tags || [],
+        ...(languages.length > 0 ? { programmingLanguage: languages } : {}),
         keywords: frontmatter.tags?.join(", "),
-        image: frontmatter.image
-            ? frontmatter.image.startsWith("http")
-                ? frontmatter.image
-                : `https://azhagu-swe.github.io${frontmatter.image}`
-            : undefined,
+        image: resolveAbsoluteImageUrl(frontmatter.image),
         author: {
             "@type": "Person",
-            name: "Alagappan P",
-            url: "https://azhagu-swe.github.io",
+            "@id": PERSON_ID,
+            name: AUTHOR_NAME,
+            url: SITE_URL,
         },
     }
 

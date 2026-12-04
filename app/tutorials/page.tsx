@@ -4,11 +4,13 @@ import { Metadata } from "next"
 import { PostList } from "@/components/content/post-list"
 import { EliteText } from "@/components/ui/elite-text"
 import { JsonLd } from "@/components/json-ld"
+import { AUTHOR_NAME, createPageMetadata, PERSON_ID, SITE_URL } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
     title: "Tutorials",
-    description: "Step-by-step guides for developers.",
-}
+    description: "Step-by-step guides for developers on Next.js, Java, and modern web engineering.",
+    path: "/tutorials",
+})
 
 export default async function TutorialsPage() {
     const posts = await getAllPosts("tutorials")
@@ -23,7 +25,12 @@ export default async function TutorialsPage() {
             "headline": post.frontmatter.title,
             "description": post.frontmatter.description,
             "datePublished": post.frontmatter.date,
-            "url": `https://azhagu-swe.github.io/tutorials/${post.slug}`,
+            "url": `${SITE_URL}/tutorials/${post.slug}`,
+            "author": {
+                "@type": "Person",
+                "@id": PERSON_ID,
+                "name": AUTHOR_NAME,
+            },
         }))
     }
 

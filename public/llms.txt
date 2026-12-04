@@ -3,6 +3,7 @@
 > I architect high-throughput backend ecosystems that companies rely on to scale without friction. From slashing API latency by 40% via strategic caching to engineering geohash engines powering 1M+ active devices—I don't just write code, I eliminate systemic bottlenecks.
 
 - Canonical URL: https://azhagu-swe.github.io
+- Full Context: https://azhagu-swe.github.io/llms-full.txt
 - Availability: Available (Q2 2026)
 - Location: Chennai, Tamil Nadu, India
 - RSS Feed: https://azhagu-swe.github.io/rss.xml
@@ -23,10 +24,10 @@
 - [Geohash Proximity Engine](https://azhagu-swe.github.io/projects/geohash-engine): Engineered a high-performance Java utility that powers 1M+ device lookups, achieving 20% faster geohash generation than the original Python implementation. [Java, Spring Boot, Maven, Geohash Algorithm, Performance Engineering]
 
 ## Blog Posts
-- [Hello World](https://azhagu-swe.github.io/blog/hello-world) (2025-12-19T00:00:00.000Z): My first blog post using Next.js and MDX. [nextjs, mdx, blog]
+- [Hello World](https://azhagu-swe.github.io/blog/hello-world) (2025-12-19): My first blog post using Next.js and MDX. [nextjs, mdx, blog]
 
 ## Tutorials
-- [Getting Started with Next.js](https://azhagu-swe.github.io/tutorials/nextjs-setup) (2025-08-15T00:00:00.000Z): How to setup a new Next.js project.
+- [Getting Started with Next.js](https://azhagu-swe.github.io/tutorials/nextjs-setup) (2025-08-15): How to setup a new Next.js project.
 
 ## Experience
 ### Associate Consultant (Java Full Stack Developer) @ Infosys (Nov 2025 – Present | Chennai, Tamil Nadu, India)
@@ -51,6 +52,17 @@
 - **Databases:** PostgreSQL, MySQL
 - **Tools & DevOps:** Git, IntelliJ IDEA, Maven, Docker, JFrog Artifactory, Splunk, SonarQube, Windows, Ubuntu
 - **AI & Development:** GitHub Copilot, Qwen CLI, Google Gemini CLI, Prompt Engineering
+
+## Education
+- **Master of Science (M.Sc) in Computer Science** — H.H. The Rajah's College, Pudukottai (2018 - 2020, 74%)
+- **Bachelor of Science (B.Sc) in Computer Science** — H.H. The Rajah's College, Pudukottai (2015 - 2018, 71%)
+
+## Achievements & Certifications
+- 🏆 Secured Second Prize in a Debugging Competition at National College, Trichy.
+- Full Stack Java Development - Simplilearn, 2022
+- Java Certification Course - Simplilearn, 2022
+- ChatGPT Advanced Course - Simplilearn, 2025
+- Introduction to Prompt Engineering - Simplilearn, 2025
 
 ## Profiles & Contact
 - Email: mailto:azhagu.swe@gmail.com

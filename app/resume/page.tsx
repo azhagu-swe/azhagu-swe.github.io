@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ResumeView } from "@/components/resume/resume-view";
 import {
-    BASE_URLS,
     CONTACT_DATA,
     EXPERIENCE_DATA,
     HERO_DATA,
@@ -9,12 +8,14 @@ import {
 } from "@/lib/data";
 import resumeJson from "@/content/resume.json";
 import { JsonLd } from "@/components/json-ld";
+import { createPageMetadata, createPersonJsonLd, SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "Resume | Alagappan P",
+export const metadata: Metadata = createPageMetadata({
+    title: "Resume",
     description:
         "Interactive resume and technical blueprint of Alagappan P — Java Full Stack Developer specializing in Java, Spring Boot, Redis, and Next.js.",
-};
+    path: "/resume",
+});
 
 function buildResumeMarkdown(): string {
     const stripHtml = (s: string) => s.replace(/<[^>]+>/g, "");
@@ -70,24 +71,7 @@ function buildResumeMarkdown(): string {
 }
 
 export default function ResumePage() {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        name: HERO_DATA.name,
-        jobTitle: "Associate Consultant (Java Full Stack Developer)",
-        url: `${BASE_URLS.PORTFOLIO}/resume`,
-        worksFor: {
-            "@type": "Organization",
-            name: "Infosys",
-        },
-        knowsAbout: SKILLS_DATA.flatMap((cat) =>
-            cat.skills.split(",").map((s) => s.trim())
-        ),
-        sameAs: CONTACT_DATA.socialLinks
-            .filter((s) => s.link.startsWith("https://"))
-            .map((s) => s.link),
-        description: HERO_DATA.description,
-    };
+    const jsonLd = createPersonJsonLd(`${SITE_URL}/resume`);
 
     return (
         <>

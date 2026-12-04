@@ -4,11 +4,14 @@ import { ProjectList } from "@/components/projects/project-list"
 import { PAGES_DATA } from "@/lib/data"
 import { EliteText } from "@/components/ui/elite-text"
 import type { Post } from "@/lib/types"
+import { JsonLd } from "@/components/json-ld"
+import { createPageMetadata, SITE_URL } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
     title: PAGES_DATA.projects.metadata.title,
     description: PAGES_DATA.projects.metadata.description,
-}
+    path: "/projects",
+})
 
 export default async function ProjectsPage() {
     const posts = await getAllProjects()
@@ -36,8 +39,24 @@ export default async function ProjectsPage() {
         }
     }))
 
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: PAGES_DATA.projects.title,
+        description: PAGES_DATA.projects.description,
+        url: `${SITE_URL}/projects`,
+        hasPart: posts.map((project) => ({
+            "@type": "SoftwareSourceCode",
+            name: project.title,
+            description: project.description,
+            datePublished: project.date,
+            url: `${SITE_URL}/projects/${project.slugAsParams}`,
+        })),
+    }
+
     return (
         <div className="container pt-10 pb-0 max-w-5xl mx-auto">
+            <JsonLd data={jsonLd} />
             <div className="flex flex-col items-start gap-4 mb-10">
                 <EliteText
                     text="Engineering Portfolio"
