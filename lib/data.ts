@@ -9,10 +9,10 @@ export const BASE_URLS = {
 // Shared constants to avoid duplication
 const SHARED_TEXT = {
     NAME: "Alagappan P",
-    ROLE: "High-Performance System Architect @ Infosys",
+    ROLE: "Associate Consultant (Java Full Stack Developer) @ Infosys",
     TAGLINE: "I Architect Systems That Scale & Ship 40% Faster",
     BIO: "I architect high-throughput backend ecosystems that companies rely on to scale without friction. From slashing API latency by 40% via strategic caching to engineering geohash engines powering 1M+ active devices—I don't just write code, I eliminate systemic bottlenecks.",
-    SHORT_BIO: "High-Performance System Architect specializing in scalable microservices. Reduced API latency by 40% • Engineered systems serving 1M+ devices.",
+    SHORT_BIO: "Java Full Stack Developer specializing in scalable microservices. Reduced API latency by 40% • Engineered systems serving 1M+ devices.",
     ORIGIN_STORY: "I became a developer because I couldn't stand inefficiency. That drive led me to win 2nd place in a national debugging competition and now I architect systems that handle millions of requests with sub-second precision.",
 };
 
@@ -113,22 +113,22 @@ export const SOCIAL_PROOF_DATA = {
             quote: "Alagappan's proximity hash algorithm improved our targeting accuracy by 15%. His attention to performance is exceptional.",
             author: "Tech Lead",
             company: "Memob Plus",
-            avatar: "/image/logos/memob.svg",
+            avatar: "/image/logo/memobtechnology_logo.jpg",
         },
         {
             quote: "He reduced our API response time from 200ms to 60ms. The Redis caching strategy he implemented was game-changing.",
             author: "Senior Software Engineer",
             company: "Memob Plus",
-            avatar: "/image/logos/memob.svg",
+            avatar: "/image/logo/memobtechnology_logo.jpg",
         },
     ],
 };
 
 // Trusted By Companies - Psychology: Logo bar creates instant authority (Halo Effect)
 export const TRUSTED_BY_DATA = [
-    { name: "Infosys", logo: "/image/logos/infosys.svg" },
-    { name: "Memob Plus", logo: "/image/logos/memob.svg" },
-    { name: "Anna University", logo: "/image/logos/anna-university.svg" },
+    { name: "Infosys", logo: "/image/logo/infosys-logo.png" },
+    { name: "Memob Plus", logo: "/image/logo/memobtechnology_logo.jpg" },
+    { name: "Bharathidasan University", logo: "/image/logo/bharathidasan_university_logo.jpg" },
 ];
 
 export const CONTACT_DATA = {
@@ -225,7 +225,7 @@ export const EXPERIENCE_DATA = {
     },
     roles: [
         {
-            title: "High-Performance System Architect",
+            title: "Associate Consultant (Java Full Stack Developer)",
             company: "Infosys",
             duration: "Nov 2025 – Present",
             location: "Chennai, Tamil Nadu, India",
@@ -332,7 +332,7 @@ export const PAGES_DATA = {
     projects: {
         title: "Case Studies",
         metadata: {
-            title: "Engineering Case Studies | System Architect",
+            title: "Engineering Case Studies | Java Full Stack Developer",
             description: "Deep dives into high-performance systems, 40% latency reductions, and large-scale algorithms.",
         },
         description: "Technical breakdowns of how I solve complex engineering challenges.",

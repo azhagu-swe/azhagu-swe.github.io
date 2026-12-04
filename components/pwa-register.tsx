@@ -8,6 +8,17 @@ export function PwaRegister() {
             return;
         }
 
+        // Prevent offline caching from hijacking localhost during `next dev`
+        if (process.env.NODE_ENV !== "production") {
+            navigator.serviceWorker
+                .getRegistrations()
+                .then((registrations) =>
+                    Promise.all(registrations.map((reg) => reg.unregister()))
+                )
+                .catch(() => {});
+            return;
+        }
+
         let refreshing = false;
         const hadController = Boolean(navigator.serviceWorker.controller);
 
@@ -38,10 +49,8 @@ export function PwaRegister() {
                         }
                     });
                 });
-            } catch (error) {
-                if (process.env.NODE_ENV === "development") {
-                    console.warn("SW registration failed:", error);
-                }
+            } catch {
+                // Ignore SW registration errors on unsupported origins
             }
         };
 

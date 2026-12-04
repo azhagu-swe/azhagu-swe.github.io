@@ -129,19 +129,18 @@ azhagu-swe.github.io/
 │   └── blog/               # Blog-specific components
 ├── content/                # MDX content source
 │   ├── blog/               # Blog posts (*.mdx)
-│   └── projects/           # Project case studies (*.mdx)
+│   ├── projects/           # Project case studies (*.mdx)
+│   ├── tutorials/          # Step-by-step tutorials (*.mdx)
+│   └── resume.json         # Structured resume data
+├── lex/                    # LaTeX resume source (resume.tex)
 ├── lib/                    # Utilities
-│   ├── data.ts             # Static data (resume, links)
-│   ├── mdx.ts              # MDX processing utilities
-│   └── schemas.ts          # Zod validation schemas
-├── public/                 # Static assets
-│   ├── images/             # Optimized images
-│   └── fonts/              # Custom fonts
-├── scripts/                # Build scripts
-│   └── generate-rss.js     # RSS feed generator
-├── docs/                   # Documentation (this folder)
+│   ├── data.ts             # Static data (resume, links, portfolio copy)
+│   ├── github.ts           # Build-time GitHub API + client TTL cache
+│   └── mdx.ts              # Velite query & heading/Markdown helpers
+├── public/                 # Static assets, sw.js, offline.html, rss.xml, llms.txt
+├── scripts/                # Build scripts (generate-rss.js, generate-llms.mjs, stamp-sw.mjs)
+├── docs/                   # Documentation (FEATURES.md, DESIGN_SYSTEM.md, SKILLS.md, ...)
 ├── velite.config.ts        # Velite CMS configuration
-├── tailwind.config.js      # Tailwind CSS configuration
 └── tsconfig.json           # TypeScript configuration
 ```
 
@@ -149,7 +148,7 @@ azhagu-swe.github.io/
 
 #### Blog Post Template
 
-Create a new file in `content/blog/your-post-slug/index.mdx`:
+Create a new file in `content/blog/<slug>.mdx`:
 
 ```markdown
 ---
@@ -157,19 +156,13 @@ title: "Your Post Title"
 description: "A compelling description for SEO"
 date: "2026-02-20"
 tags: ["typescript", "nextjs", "react"]
-author: "Alagappan P"
-draft: false
-coverImage: "/images/cover.jpg"
+published: true
+image: "/image/cover.webp"
 ---
 
 # Your Content Here
 
-Write your blog post in Markdown with support for JSX components.
-
-```typescript
-// Code blocks are syntax-highlighted automatically
-const greeting = "Hello, World!";
-```
+Write your blog post in Markdown with support for JSX components (`<TLDR>`, `<Note>`).
 ```
 
 ---
@@ -227,13 +220,13 @@ gh-pages -d out
 
 | Command | Description |
 | :--- | :--- |
-| `npm run dev` | Start development server with hot reload |
-| `npm run build` | Create production build (static export) |
-| `npm run start` | Serve production build locally |
-| `npm run lint` | Run ESLint for code quality |
-| `npm run lint:fix` | Auto-fix linting issues |
-| `npm test` | Run Playwright E2E tests |
-| `npm run test:ui` | Run tests with UI debugger |
+| `npm run dev` | Start Velite watch + Next.js development server |
+| `npm run build` | Run full static build (`velite`, RSS, `llms.txt`, `next build`, SW stamp) |
+| `npm run start` | Start Next.js server (static preview recommended via `npx serve out`) |
+| `npm run lint` | Run ESLint |
+| `npx tsc --noEmit` | Run TypeScript type check |
+| `npx playwright test` | Run Playwright E2E tests |
+| `npx @lhci/cli autorun` | Run Lighthouse CI against `out/` |
 
 ---
 

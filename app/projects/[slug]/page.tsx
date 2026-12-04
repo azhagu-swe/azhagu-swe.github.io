@@ -127,6 +127,38 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                         tags={frontmatter.tags}
                     />
 
+                    {/* Mobile preview & links (visible below lg) */}
+                    {(frontmatter.image || frontmatter.demoUrl || frontmatter.repoUrl) && (
+                        <div className="lg:hidden mb-8 space-y-4">
+                            {frontmatter.image && (
+                                <div className="w-full aspect-video rounded-xl border border-border overflow-hidden shadow-lg">
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img src={frontmatter.image} alt={frontmatter.title} className="w-full h-full object-cover" />
+                                </div>
+                            )}
+                            {(frontmatter.demoUrl || frontmatter.repoUrl) && (
+                                <div className="flex flex-wrap gap-3">
+                                    {frontmatter.demoUrl && (
+                                        <Button asChild variant="outline" size="sm" className="gap-2">
+                                            <a href={frontmatter.demoUrl} target="_blank" rel="noopener noreferrer">
+                                                <Icon icon="lucide:external-link" className="w-4 h-4" />
+                                                Live Demo
+                                            </a>
+                                        </Button>
+                                    )}
+                                    {frontmatter.repoUrl && (
+                                        <Button asChild variant="outline" size="sm" className="gap-2">
+                                            <a href={frontmatter.repoUrl} target="_blank" rel="noopener noreferrer">
+                                                <Icon icon="mdi:github" className="w-4 h-4" />
+                                                Source
+                                            </a>
+                                        </Button>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    )}
+
                     <div className="prose dark:prose-invert max-w-none prose-lg prose-headings:font-heading prose-headings:tracking-tighter prose-p:leading-loose">
                         <CustomMDX source={content} />
                     </div>

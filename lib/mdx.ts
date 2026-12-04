@@ -140,3 +140,50 @@ export function getRawMdxMarkdown(
     lines.push('', content.trim())
     return lines.join('\n')
 }
+
+export interface TocHeading {
+    text: string
+    slug: string
+    level: 2 | 3
+}
+
+function slugifyHeading(text: string): string {
+    return text
+        .toLowerCase()
+        .trim()
+        .replace(/[`*_~]/g, '')
+        .replace(/[^\w\s-]/g, '')
+        .replace(/\s+/g, '-')
+}
+
+/**
+ * Extracts h2/h3 headings from raw MDX for the "On this page" TOC.
+ */
+export function getMdxHeadings(
+    type: 'blog' | 'tutorials' | 'projects',
+    slug: string
+): TocHeading[] {
+    const filePath = path.join(process.cwd(), 'content', type, `${slug}.mdx`)
+    if (!fs.existsSync(filePath)) return []
+
+    const raw = fs.readFileSync(filePath, 'utf8')
+    const { content } = matter(raw)
+    const headings: TocHeading[] = []
+    let inCodeBlock = false
+
+    for (const line of content.split(/\r?\n/)) {
+        if (line.trim().startsWith('```')) {
+            inCodeBlock = !inCodeBlock
+            continue
+        }
+        if (inCodeBlock) continue
+
+        const match = /^(#{2,3})\s+(.+)$/.exec(line.trim())
+        if (!match) continue
+        const level = match[1].length as 2 | 3
+        const text = match[2].replace(/[`*_~]/g, '').trim()
+        headings.push({ text, slug: slugifyHeading(text), level })
+    }
+
+    return headings
+}

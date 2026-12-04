@@ -1,4 +1,4 @@
-# Alagappan P — High-Performance System Architect @ Infosys
+# Alagappan P — Associate Consultant (Java Full Stack Developer) @ Infosys
 
 > I architect high-throughput backend ecosystems that companies rely on to scale without friction. From slashing API latency by 40% via strategic caching to engineering geohash engines powering 1M+ active devices—I don't just write code, I eliminate systemic bottlenecks.
 
@@ -29,7 +29,7 @@
 - [Getting Started with Next.js](https://azhagu-swe.github.io/tutorials/nextjs-setup) (2025-08-15T00:00:00.000Z): How to setup a new Next.js project.
 
 ## Experience
-### High-Performance System Architect @ Infosys (Nov 2025 – Present | Chennai, Tamil Nadu, India)
+### Associate Consultant (Java Full Stack Developer) @ Infosys (Nov 2025 – Present | Chennai, Tamil Nadu, India)
 - Spearheading core Banking microservices development using Java 17 and Spring Boot, focusing on transaction atomicity, multi-threading, and secure financial processing.
 - Architecting high-throughput RESTful APIs designed for financial data integrity and sub-second response times (99.9% uptime).
 - Collaborating in an Agile squad to modernize legacy payment systems, utilizing JFrog Artifactory and Splunk for real-time monitoring.

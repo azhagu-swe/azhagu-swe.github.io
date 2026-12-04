@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Portfolio E2E Tests', () => {
     test('should load home page correctly', async ({ page }) => {
         await page.goto('/');
-        await expect(page).toHaveTitle(/Alagappan P | High-Performance System Architect/);
+        await expect(page).toHaveTitle(/Alagappan P \| Java Full Stack Developer/);
 
         const hireMeButton = page.getByText("Hire Me for Your Next Project", { exact: false });
         await expect(hireMeButton).toBeVisible();

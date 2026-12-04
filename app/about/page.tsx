@@ -29,7 +29,7 @@ export default async function AboutPage() {
         "@context": "https://schema.org",
         "@type": "Person",
         name: "Alagappan P",
-        jobTitle: "High-Performance System Architect",
+        jobTitle: "Associate Consultant (Java Full Stack Developer)",
         url: "https://azhagu-swe.github.io/about",
         worksFor: {
             "@type": "Organization",

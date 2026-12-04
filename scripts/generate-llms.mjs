@@ -102,7 +102,7 @@ function generateLlmsTxt() {
     const socialLinks = data.SOCIAL_LINKS || [];
 
     const lines = [];
-    lines.push(`# ${hero.name || 'Alagappan P'} — ${hero.title || 'High-Performance System Architect'}`);
+    lines.push(`# ${hero.name || 'Alagappan P'} — ${hero.title || 'Java Full Stack Developer'}`);
     lines.push('');
     lines.push(`> ${hero.description || ''}`);
     lines.push('');

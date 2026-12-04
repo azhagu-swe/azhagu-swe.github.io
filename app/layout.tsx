@@ -27,7 +27,7 @@ const jsonLd = {
   name: "Alagappan P",
   url: "https://azhagu-swe.github.io",
   image: "https://azhagu-swe.github.io/image/profile.webp",
-  jobTitle: "High-Performance System Architect",
+  jobTitle: "Associate Consultant (Java Full Stack Developer)",
   worksFor: {
     "@type": "Organization",
     name: "Infosys",
@@ -47,13 +47,13 @@ const jsonLd = {
     "https://www.linkedin.com/in/azhagu-swe/",
     "https://twitter.com/azhagu_swe"
   ],
-  description: "High-Performance System Architect specializing in scalable microservices, Redis caching, and distributed systems."
+  description: "Java Full Stack Developer specializing in scalable microservices, Redis caching, and distributed systems."
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://azhagu-swe.github.io"),
-  title: "Alagappan P | High-Performance System Architect",
-  description: "High-Performance System Architect specializing in scalable microservices. Reduced API latency by 40% • Built systems serving 1M+ devices.",
+  title: "Alagappan P | Java Full Stack Developer",
+  description: "Java Full Stack Developer specializing in scalable microservices. Reduced API latency by 40% • Built systems serving 1M+ devices.",
   icons: {
     icon: [
       { media: '(prefers-color-scheme: light)', url: '/favicon/light/favicon.ico', href: '/favicon/light/favicon.ico' },
@@ -61,8 +61,8 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "Alagappan P | High-Performance System Architect",
-    description: "High-Performance System Architect — 40% API Latency Reduction • 1M+ Devices Powered • 3+ Years Experience",
+    title: "Alagappan P | Java Full Stack Developer",
+    description: "Java Full Stack Developer — 40% API Latency Reduction • 1M+ Devices Powered • 3+ Years Experience",
     url: "https://azhagu-swe.github.io",
     siteName: "Alagappan P Portfolio",
     images: [
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
         url: "/image/portfolio.webp",
         width: 1200,
         height: 630,
-        alt: "Alagappan P — High-Performance System Architect",
+        alt: "Alagappan P — Java Full Stack Developer",
       },
     ],
     locale: "en_US",
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alagappan P | High-Performance System Architect",
+    title: "Alagappan P | Java Full Stack Developer",
     description: "Full-Stack Java Developer — 40% API Latency Reduction • 1M+ Devices Powered",
     images: ["/image/portfolio.webp"],
     creator: "@azhagu_swe",

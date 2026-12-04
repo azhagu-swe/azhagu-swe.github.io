@@ -129,6 +129,14 @@ export function CommandMenu({ posts = [], projects = [], defaultOpen = false }: 
                         <Moon className="mr-2 h-4 w-4" />
                         <span>Dark Mode</span>
                     </CommandItem>
+                    <CommandItem onSelect={() => runCommand(() => setTheme("abyss"))}>
+                        <Monitor className="mr-2 h-4 w-4" />
+                        <span>Abyss Mode</span>
+                    </CommandItem>
+                    <CommandItem onSelect={() => runCommand(() => setTheme("paper"))}>
+                        <Sun className="mr-2 h-4 w-4" />
+                        <span>Paper Mode</span>
+                    </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => setTheme("system"))}>
                         <Monitor className="mr-2 h-4 w-4" />
                         <span>System</span>

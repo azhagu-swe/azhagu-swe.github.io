@@ -15,7 +15,7 @@ graph TB
     subgraph "Portfolio Application"
         NextJS["Next.js App Router<br/>Next.js 16 + React 19<br/>TypeScript"]
         Velite["Velite CMS<br/>Velite + Zod<br/>Content Pipeline"]
-        Tailwind["Tailwind CSS<br/>Tailwind v3 + Framer Motion<br/>Styling & Animation"]
+        Tailwind["Tailwind CSS<br/>Tailwind v4 + Framer Motion<br/>Styling & Animation"]
     end
 
     subgraph "External Dependencies"
@@ -82,24 +82,9 @@ sequenceDiagram
     end
 ```
 
-### 2.2 Frontmatter Schema (Zod)
+### 2.2 Frontmatter Schema (`velite.config.ts`)
 
-```typescript
-// lib/schemas.ts
-import { z } from 'zod';
-
-export const frontmatterSchema = z.object({
-  title: z.string().min(1),
-  description: z.string().min(1),
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  tags: z.array(z.string()).default([]),
-  author: z.string().default('Alagappan P'),
-  draft: z.boolean().default(false),
-  coverImage: z.string().optional(),
-});
-
-export type Frontmatter = z.infer<typeof frontmatterSchema>;
-```
+Frontmatter schemas are defined directly in `velite.config.ts` using Velite's `s` schema builder for `posts`, `projects`, and `tutorials` (`published`, `image`, `tags`, `demo`/`demoUrl`, `repo`/`repoUrl`).
 
 ### 2.3 Component Class Diagram
 

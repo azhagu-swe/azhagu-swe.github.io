@@ -12,7 +12,7 @@ import resumeJson from "@/content/resume.json";
 export const metadata: Metadata = {
     title: "Resume | Alagappan P",
     description:
-        "Interactive resume and technical blueprint of Alagappan P — High-Performance System Architect specializing in Java, Spring Boot, Redis, and Next.js.",
+        "Interactive resume and technical blueprint of Alagappan P — Java Full Stack Developer specializing in Java, Spring Boot, Redis, and Next.js.",
 };
 
 function buildResumeMarkdown(): string {
@@ -73,7 +73,7 @@ export default function ResumePage() {
         "@context": "https://schema.org",
         "@type": "Person",
         name: HERO_DATA.name,
-        jobTitle: "High-Performance System Architect",
+        jobTitle: "Associate Consultant (Java Full Stack Developer)",
         url: `${BASE_URLS.PORTFOLIO}/resume`,
         worksFor: {
             "@type": "Organization",

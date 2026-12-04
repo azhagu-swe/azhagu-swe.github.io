@@ -30,127 +30,15 @@ graph LR
 
 ### 2.1 Content Functions
 
-Located in `lib/mdx.ts`
+Located in `lib/mdx.ts`:
 
-#### 2.1.1 `getAllPosts(type)`
-
-Retrieves all published posts of a specified type.
-
-```typescript
-/**
- * Get all published posts of a specific type
- * @param type - Content type ('blog' | 'projects')
- * @returns Array of posts sorted by date (descending)
- */
-function getAllPosts(type: 'blog' | 'projects'): Post[]
-```
-
-**Response Schema:**
-
-```typescript
-interface Post {
-  slug: string;
-  frontmatter: {
-    title: string;
-    description: string;
-    date: string;        // ISO 8601 format: YYYY-MM-DD
-    tags: string[];
-    author: string;
-    draft: boolean;
-    coverImage?: string;
-  };
-  content: string;
-  readingTime: number;   // Minutes
-}
-```
-
-**Example Usage:**
-
-```typescript
-import { getAllPosts } from '@/lib/mdx';
-
-const posts = getAllPosts('blog');
-// Returns: [{ slug: 'my-post', frontmatter: {...}, content: '...', readingTime: 5 }]
-```
-
----
-
-#### 2.1.2 `getPostBySlug(type, slug)`
-
-Retrieves a single post by its slug identifier.
-
-```typescript
-/**
- * Get a single post by slug
- * @param type - Content type ('blog' | 'projects')
- * @param slug - Post slug (e.g., 'my-first-post')
- * @returns Post object or undefined if not found
- */
-function getPostBySlug(
-  type: 'blog' | 'projects',
-  slug: string
-): Post | undefined
-```
-
-**Example Usage:**
-
-```typescript
-const post = getPostBySlug('blog', 'my-first-post');
-if (!post) {
-  notFound(); // Next.js 404 handler
-}
-```
-
----
-
-#### 2.1.3 `getRelatedPosts(currentPost, allPosts, limit)`
-
-Finds related posts using Jaccard similarity on tags.
-
-```typescript
-/**
- * Get related posts based on tag similarity
- * @param currentPost - The reference post
- * @param allPosts - All available posts for comparison
- * @param limit - Maximum number of related posts to return (default: 3)
- * @returns Array of related posts with similarity score
- */
-function getRelatedPosts(
-  currentPost: Post,
-  allPosts: Post[],
-  limit?: number
-): Array<Post & { similarity: number }>
-```
-
-**Algorithm:** Jaccard Similarity Index
-
-```
-Similarity(A, B) = |A ∩ B| / |A ∪ B|
-```
-
-**Example Usage:**
-
-```typescript
-const related = getRelatedPosts(currentPost, allPosts, 3);
-// Returns: [{ ...post, similarity: 0.67 }, ...]
-```
-
----
-
-#### 2.1.4 `getReadingTime(content)`
-
-Calculates estimated reading time for content.
-
-```typescript
-/**
- * Calculate reading time in minutes
- * @param content - Markdown/MDX content string
- * @returns Reading time in minutes (rounded up)
- */
-function getReadingTime(content: string): number
-```
-
-**Formula:** 200 words per minute (average reading speed)
+- `getPostSlugs(type: 'blog' | 'tutorials' | 'projects'): string[]`
+- `getAllPosts(type: 'blog' | 'tutorials'): Promise<Post[]>` — Filters unpublished entries in production and sorts by `date` descending.
+- `getPostBySlug(slug: string, type: 'blog' | 'tutorials' | 'projects'): Promise<Post | null>`
+- `getRelatedPosts(currentSlug: string, tags: string[], limit?: number): Promise<Post[]>` — Ranks candidates by shared tag count and date.
+- `getAllProjects(): Promise<VeliteProject[]>`
+- `getRawMdxMarkdown(type, slug): string` — Extracts clean Markdown for the **Copy as Markdown** feature.
+- `getMdxHeadings(type, slug): TocHeading[]` — Extracts `h2`/`h3` headings for blog Table of Contents links.
 
 ---
 

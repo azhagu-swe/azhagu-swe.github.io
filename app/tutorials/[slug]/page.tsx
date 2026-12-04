@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
 import { Icon } from "@iconify/react"
-import { getPostBySlug, getPostSlugs } from "@/lib/mdx"
+import { getAllPosts, getPostBySlug, getPostSlugs } from "@/lib/mdx"
 import { CustomMDX } from "@/components/custom-mdx"
 import { BentoHeader } from "@/components/mdx/bento-header"
 import { ReadingProgress } from "@/components/blog/reading-progress"
@@ -43,6 +43,13 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
         notFound()
     }
     const { content, frontmatter, readingTime } = post
+    const allTutorials = await getAllPosts("tutorials")
+    const currentIdx = allTutorials.findIndex((t) => t.slug === slug)
+    const prevTutorial = currentIdx > 0 ? allTutorials[currentIdx - 1] : null
+    const nextTutorial =
+        currentIdx >= 0 && currentIdx < allTutorials.length - 1
+            ? allTutorials[currentIdx + 1]
+            : null
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -91,13 +98,33 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
                 </div>
 
                 {/* Step-by-Step Navigation Footer */}
-                <div className="mt-16 border-t border-border pt-8 flex justify-between items-center">
-                    <Button variant="ghost" className="text-muted-foreground gap-2">
-                        <Icon icon="lucide:chevron-left" /> Previous Step
-                    </Button>
-                    <Button className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-500/20">
-                        Next Step <Icon icon="lucide:chevron-right" />
-                    </Button>
+                <div className="mt-16 border-t border-border pt-8 flex justify-between items-center gap-4">
+                    {prevTutorial ? (
+                        <Button asChild variant="ghost" className="text-muted-foreground gap-2">
+                            <Link href={`/tutorials/${prevTutorial.slug}`}>
+                                <Icon icon="lucide:chevron-left" /> {prevTutorial.frontmatter.title}
+                            </Link>
+                        </Button>
+                    ) : (
+                        <Button asChild variant="ghost" className="text-muted-foreground gap-2">
+                            <Link href="/tutorials">
+                                <Icon icon="lucide:chevron-left" /> All Labs
+                            </Link>
+                        </Button>
+                    )}
+                    {nextTutorial ? (
+                        <Button asChild className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-500/20">
+                            <Link href={`/tutorials/${nextTutorial.slug}`}>
+                                {nextTutorial.frontmatter.title} <Icon icon="lucide:chevron-right" />
+                            </Link>
+                        </Button>
+                    ) : (
+                        <Button asChild className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-500/20">
+                            <Link href="/projects">
+                                Explore Projects <Icon icon="lucide:chevron-right" />
+                            </Link>
+                        </Button>
+                    )}
                 </div>
             </div>
         </div>
