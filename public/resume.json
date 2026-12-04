@@ -1,0 +1,205 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Alagappan P",
+    "label": "Associate Consultant (Java Full Stack Developer) @ Infosys",
+    "image": "https://azhagu-swe.github.io/image/profile.webp",
+    "email": "azhagu.swe@gmail.com",
+    "url": "https://azhagu-swe.github.io",
+    "summary": "Java Full Stack Developer with 3.5+ years of experience architecting high-throughput backend ecosystems. Slashed API latency by 40% via strategic Redis caching and engineered geohash proximity engines powering 1M+ active devices.",
+    "location": {
+      "city": "Chennai",
+      "region": "Tamil Nadu",
+      "countryCode": "IN"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "azhagu-swe",
+        "url": "https://www.linkedin.com/in/azhagu-swe/"
+      },
+      {
+        "network": "GitHub",
+        "username": "azhagu-swe",
+        "url": "https://github.com/azhagu-swe"
+      },
+      {
+        "network": "X (Twitter)",
+        "username": "azhagu_swe",
+        "url": "https://twitter.com/azhagu_swe"
+      },
+      {
+        "network": "Instagram",
+        "username": "azhagu.swe",
+        "url": "https://instagram.com/azhagu.swe"
+      },
+      {
+        "network": "YouTube",
+        "username": "azhagu-swe",
+        "url": "https://www.youtube.com/channel/UCuA9qjEfLAk6hmiNPYvZEvQ"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Infosys",
+      "position": "Associate Consultant (Java Full Stack Developer)",
+      "location": "Chennai, Tamil Nadu, India",
+      "startDate": "2025-11",
+      "summary": "Architecting secure core banking microservices and high-throughput RESTful APIs in an Agile environment.",
+      "highlights": [
+        "Spearheading core Banking microservices development using Java 17 and Spring Boot, focusing on transaction atomicity, multi-threading, and secure financial processing.",
+        "Architecting high-throughput RESTful APIs designed for financial data integrity and sub-second response times (99.9% uptime).",
+        "Collaborating in an Agile squad to modernize legacy payment systems, utilizing JFrog Artifactory and Splunk for real-time monitoring.",
+        "Utilizing AI-augmented coding tools (GitHub Copilot) to streamline unit testing and achieve 80%+ code coverage."
+      ]
+    },
+    {
+      "name": "MEmob Plus Pvt Ltd",
+      "position": "Software Developer",
+      "location": "Chennai, Tamil Nadu, India",
+      "startDate": "2022-08",
+      "endDate": "2025-10",
+      "summary": "Built and scaled distributed microservices, audience management pipelines, and geospatial Java utilities.",
+      "highlights": [
+        "Optimized distributed microservices, achieving a 40% reduction in API latency (200ms to 60ms) via strategic Redis caching architecture.",
+        "Architected a unified audience management service integrating Meta, Snapchat, and TikTok APIs, processing millions of daily data points.",
+        "Improved PostgreSQL query performance by 35% through indexing and query optimization.",
+        "Developed a specialized proximity hash algorithm in Java, increasing location-targeting accuracy for 1M+ devices.",
+        "Modernized legacy UI to Next.js, reducing page load time by 60%.",
+        "Established automated code quality gates using SonarQube, resolving 100+ critical vulnerabilities."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "H.H. The Rajah's College, Pudukottai",
+      "area": "Computer Science",
+      "studyType": "Master of Science (M.Sc)",
+      "startDate": "2018",
+      "endDate": "2020",
+      "score": "74%"
+    },
+    {
+      "institution": "H.H. The Rajah's College, Pudukottai",
+      "area": "Computer Science",
+      "studyType": "Bachelor of Science (B.Sc)",
+      "startDate": "2015",
+      "endDate": "2018",
+      "score": "71%"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Second Prize — National Level Debugging Competition",
+      "awarder": "National College, Trichy",
+      "summary": "Secured Second Prize in a Debugging Competition at National College, Trichy."
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Full Stack Java Development",
+      "date": "2022",
+      "issuer": "Simplilearn"
+    },
+    {
+      "name": "Java Certification Course",
+      "date": "2022",
+      "issuer": "Simplilearn"
+    },
+    {
+      "name": "ChatGPT Advanced Course",
+      "date": "2025",
+      "issuer": "Simplilearn"
+    },
+    {
+      "name": "Introduction to Prompt Engineering",
+      "date": "2025",
+      "issuer": "Simplilearn"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "keywords": ["Java (Core 8+)", "SQL", "JavaScript", "TypeScript", "HTML", "CSS"]
+    },
+    {
+      "name": "Frameworks & Backend",
+      "keywords": [
+        "Spring Boot",
+        "Spring MVC",
+        "Spring Data JPA",
+        "Hibernate",
+        "RESTful APIs",
+        "Microservices",
+        "RabbitMQ",
+        "Redis",
+        "Next.js"
+      ]
+    },
+    {
+      "name": "Databases",
+      "keywords": ["PostgreSQL", "MySQL"]
+    },
+    {
+      "name": "Tools & DevOps",
+      "keywords": [
+        "Git",
+        "IntelliJ IDEA",
+        "Maven",
+        "Docker",
+        "JFrog Artifactory",
+        "Splunk",
+        "SonarQube",
+        "Windows",
+        "Ubuntu"
+      ]
+    },
+    {
+      "name": "AI & Development",
+      "keywords": ["GitHub Copilot", "Qwen CLI", "Google Gemini CLI", "Prompt Engineering"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Geohash Proximity Engine",
+      "description": "High-performance Java utility powering 1M+ device lookups, achieving 20% faster geohash generation and 75% lower per-request memory usage than the original Python implementation.",
+      "startDate": "2024-05-20",
+      "url": "https://azhagu-swe.github.io/projects/geohash-engine",
+      "keywords": ["Java", "Spring Boot", "Maven", "Geohash Algorithm", "Performance Engineering"],
+      "highlights": [
+        "20% faster geohash generation (125ms to 100ms)",
+        "75% memory reduction per request and 80% lower GC pause time",
+        "Powers location-based targeting for 1M+ active mobile devices"
+      ]
+    },
+    {
+      "name": "FarmConnect: E-Commerce Platform",
+      "description": "Role-based e-commerce platform built with Spring Security JWT RBAC and React + TypeScript, enabling farmers to bypass intermediaries and increase profit margins by 25%.",
+      "startDate": "2024-11-15",
+      "url": "https://azhagu-swe.github.io/projects/farm-connect",
+      "keywords": ["Java", "Spring Boot", "Spring Security", "PostgreSQL", "React", "TypeScript", "Docker"],
+      "highlights": [
+        "+25% farmer profit margin improvement",
+        "Role-isolated Buyer, Farmer, and Admin dashboards",
+        "10,000+ concurrent user capacity"
+      ]
+    },
+    {
+      "name": "Personal Portfolio & Blog",
+      "description": "Statically exported Next.js 16 portfolio PWA with 95+ Lighthouse scores, Velite MDX content engine, 4-theme design system, and AI search/GEO feeds.",
+      "startDate": "2024-12-01",
+      "url": "https://azhagu-swe.github.io/projects/personal-portfolio",
+      "keywords": ["Next.js", "React.js", "Tailwind CSS", "TypeScript", "Framer Motion", "MDX"],
+      "highlights": [
+        "Zero-runtime static export to GitHub Pages",
+        "Automated RSS, Sitemap, Schema.org JSON-LD, and llms.txt generation"
+      ]
+    }
+  ],
+  "meta": {
+    "canonical": "https://azhagu-swe.github.io/resume.json",
+    "version": "v1.0.0",
+    "lastModified": "2026-12-04"
+  }
+}

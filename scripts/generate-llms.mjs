@@ -123,6 +123,8 @@ function generateLlmsTxt() {
     lines.push('');
     lines.push(`- Canonical URL: ${SITE_URL}`);
     lines.push(`- Full Context: ${SITE_URL}/llms-full.txt`);
+    lines.push(`- Interactive Resume: ${SITE_URL}/resume`);
+    lines.push(`- JSON Resume: ${SITE_URL}/resume.json`);
     lines.push(`- Availability: ${hero.availability?.status || 'Available'} (${hero.availability?.period || ''})`);
     if (resume?.personalInfo?.location) {
         lines.push(`- Location: ${resume.personalInfo.location}`);

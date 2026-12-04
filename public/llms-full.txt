@@ -4,6 +4,8 @@
 
 - Canonical URL: https://azhagu-swe.github.io
 - Full Context: https://azhagu-swe.github.io/llms-full.txt
+- Interactive Resume: https://azhagu-swe.github.io/resume
+- JSON Resume: https://azhagu-swe.github.io/resume.json
 - Availability: Available (Q2 2026)
 - Location: Chennai, Tamil Nadu, India
 - RSS Feed: https://azhagu-swe.github.io/rss.xml

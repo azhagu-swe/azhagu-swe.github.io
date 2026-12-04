@@ -131,7 +131,8 @@ self.addEventListener("fetch", (event) => {
             url.pathname === "/llms-full.txt" ||
             url.pathname === "/rss.xml" ||
             url.pathname === "/sitemap.xml" ||
-            url.pathname === "/search-index.json")
+            url.pathname === "/search-index.json" ||
+            url.pathname === "/resume.json")
     ) {
         event.respondWith(
             fetch(request, { cache: "no-cache" }).catch(

@@ -1,0 +1,26 @@
+# Auto-generated build & content artifacts
+out/
+.next/
+.velite/
+build/
+coverage/
+.lighthouseci/
+public/static/
+public/rss.xml
+public/llms-full.txt
+public/search-index.json
+next-env.d.ts
+*.tsbuildinfo
+
+# Dependencies & lockfiles
+node_modules/
+package-lock.json
+
+# Test outputs
+playwright-report/
+test-results/
+
+# Local secrets
+.env
+.env.*
+!.env.example
