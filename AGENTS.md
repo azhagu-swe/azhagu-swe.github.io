@@ -9,7 +9,7 @@ Personal portfolio, technical blog, and interactive resume of **Alagappan P** (`
 - **Styling:** Tailwind CSS v4 (`^4.3.5`, `@tailwindcss/postcss`, CSS-first `@theme` in `app/globals.css`)
 - **Content Engine:** Velite `^0.3.1` (`velite.config.ts`) compiling `content/{blog,projects,tutorials}/*.mdx`
 - **UI & Extras:** Radix UI (`components/ui/*`), `framer-motion`, `cmdk`, `@giscus/react`, `@iconify/react`, `lucide-react`, Service Worker (`public/sw.js`)
-- **Quality Gates:** ESLint `^9.21.0` (`eslint.config.mjs`), Playwright `^1.58.2` (`tests/e2e.spec.ts`), Lighthouse CI (`lighthouserc.json`)
+- **Quality Gates:** ESLint `^9.21.0` (`eslint.config.mjs`), Playwright `^1.65.2` (`tests/e2e.spec.ts`), Lighthouse CI (`lighthouserc.json`)
 
 ## 2. Commands
 - `npm run dev` — Run `velite --watch` and `next dev` concurrently
