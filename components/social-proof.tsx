@@ -2,45 +2,6 @@
 
 import { motion } from "framer-motion"
 import { Icon } from "@iconify/react"
-import { SOCIAL_PROOF_DATA } from "@/lib/data"
-
-// Proof Banner Component - Psychology: Achievement badges create instant credibility
-export function ProofBanner() {
-    const { proofBanner } = SOCIAL_PROOF_DATA
-
-    return (
-        <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="w-full overflow-hidden"
-        >
-            <div className="flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-r from-primary/5 via-accent/5 to-primary/5 border-y border-primary/10">
-                <div className="flex items-center gap-6 animate-marquee">
-                    {proofBanner.map((item, idx) => (
-                        <div
-                            key={idx}
-                            className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-background/50 border border-primary/20 whitespace-nowrap"
-                        >
-                            <Icon icon={item.icon} className="w-4 h-4 text-primary shrink-0" />
-                            <span className="text-sm font-medium">{item.text}</span>
-                        </div>
-                    ))}
-                    {/* Duplicate for seamless loop */}
-                    {proofBanner.map((item, idx) => (
-                        <div
-                            key={`dup-${idx}`}
-                            className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-background/50 border border-primary/20 whitespace-nowrap"
-                        >
-                            <Icon icon={item.icon} className="w-4 h-4 text-primary shrink-0" />
-                            <span className="text-sm font-medium">{item.text}</span>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </motion.div>
-    )
-}
 
 // Achievement Highlights - Psychology: Golden/amber colors signal prestige and value
 export function AchievementHighlights() {

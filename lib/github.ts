@@ -53,7 +53,6 @@ export async function getGitHubStats(username: string): Promise<GitHubStats> {
         });
 
         if (res.status === 403 || res.status === 429) {
-            console.warn(`GitHub API Rate Limited for ${username}; using static fallback.`);
             return FALLBACK_STATS;
         }
 
@@ -69,8 +68,7 @@ export async function getGitHubStats(username: string): Promise<GitHubStats> {
         };
         buildCache.set(cacheKey, stats);
         return stats;
-    } catch (error) {
-        console.warn("GitHub stats fetch unavailable at build time, using fallback:", error);
+    } catch {
         return FALLBACK_STATS;
     }
 }
@@ -88,7 +86,6 @@ export async function getGitHubEvents(username: string): Promise<GitHubEventSumm
         });
 
         if (res.status === 403 || res.status === 429) {
-            console.warn(`GitHub API Rate Limited (Events) for ${username}`);
             return null;
         }
 
@@ -106,8 +103,7 @@ export async function getGitHubEvents(username: string): Promise<GitHubEventSumm
         }));
         buildCache.set(cacheKey, events);
         return events;
-    } catch (error) {
-        console.warn("GitHub events fetch unavailable at build time:", error);
+    } catch {
         return null;
     }
 }

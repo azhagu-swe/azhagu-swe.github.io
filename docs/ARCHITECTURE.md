@@ -204,7 +204,7 @@ graph LR
 
 ### 6.3 SEO & Metadata
 - Dynamic OpenGraph images per post
-- Sitemap generation via `next-sitemap`
+- Sitemap generation via `app/sitemap.ts`
 - Structured data (JSON-LD) for articles
 
 ---
