@@ -10,7 +10,7 @@ import {
     type GitHubEventSummary,
     readClientCache,
     writeClientCache,
-} from "@/lib/github"
+} from "@/lib/github-cache"
 
 interface WeekData {
     week: string

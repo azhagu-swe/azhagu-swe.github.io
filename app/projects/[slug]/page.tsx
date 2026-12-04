@@ -6,6 +6,7 @@ import { CustomMDX } from "@/components/custom-mdx"
 import { BentoHeader } from "@/components/mdx/bento-header"
 import { Button } from "@/components/ui/button"
 import { CopyMarkdownButton } from "@/components/ui/copy-markdown-button"
+import { JsonLd } from "@/components/json-ld"
 
 interface ProjectPageProps {
     params: Promise<{
@@ -42,7 +43,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     if (!post) {
         notFound()
     }
-    const { content, frontmatter } = post
+    const { frontmatter } = post
     const rawMarkdown = getRawMdxMarkdown("projects", slug)
 
     const jsonLd = {
@@ -69,10 +70,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
     return (
         <div className="min-h-screen bg-background text-foreground">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLd data={jsonLd} />
             <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
                 {/* Left: Sticky Mockup (Cinematic) */}
                 <div className="relative hidden lg:flex flex-col justify-center items-center h-screen sticky top-0 bg-muted/20 border-r border-border p-10 overflow-hidden group">
@@ -160,7 +158,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     )}
 
                     <div className="prose dark:prose-invert max-w-none prose-lg prose-headings:font-heading prose-headings:tracking-tighter prose-p:leading-loose">
-                        <CustomMDX source={content} />
+                        <CustomMDX mdxKey={`projects/${slug}`} />
                     </div>
                 </div>
             </div>

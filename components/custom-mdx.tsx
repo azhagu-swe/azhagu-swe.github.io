@@ -1,16 +1,11 @@
-import React from "react"
-import * as runtime from "react/jsx-runtime"
+import { mdxModules } from "@/.velite/mdx-map"
 import { components } from "@/components/mdx-components"
 
-export function CustomMDX({ source }: { source: string }) {
-    const Component = React.useMemo(() => {
-        const fn = new Function("runtime", `
-            return (function() {
-                ${source}
-            })(runtime);
-        `)
-        return fn({ ...runtime }).default
-    }, [source])
+export function CustomMDX({ mdxKey }: { mdxKey: string }) {
+    const Component = mdxModules[mdxKey]
+    if (!Component) {
+        return null
+    }
 
     return (
         <div className="mdx">

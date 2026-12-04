@@ -7,7 +7,7 @@ import {
     type GitHubStats as GitHubStatsType,
     readClientCache,
     writeClientCache,
-} from "@/lib/github"
+} from "@/lib/github-cache"
 
 const emptySubscribe = () => () => { }
 

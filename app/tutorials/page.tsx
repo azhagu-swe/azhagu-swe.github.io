@@ -3,6 +3,7 @@ import { getAllPosts } from "@/lib/mdx"
 import { Metadata } from "next"
 import { PostList } from "@/components/content/post-list"
 import { EliteText } from "@/components/ui/elite-text"
+import { JsonLd } from "@/components/json-ld"
 
 export const metadata: Metadata = {
     title: "Tutorials",
@@ -28,10 +29,7 @@ export default async function TutorialsPage() {
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLd data={jsonLd} />
             <div className="container pt-10 pb-0 max-w-5xl px-4 md:px-0 mx-auto">
                 <div className="mb-10 text-center">
                     <EliteText

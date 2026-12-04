@@ -146,15 +146,15 @@ export function CommandMenu({ posts = [], projects = [], defaultOpen = false }: 
                 <CommandSeparator />
 
                 <CommandGroup heading="Social">
-                    <CommandItem onSelect={() => runCommand(() => window.open("https://github.com/azhagu-swe", "_blank"))}>
+                    <CommandItem onSelect={() => runCommand(() => window.open("https://github.com/azhagu-swe", "_blank", "noopener,noreferrer"))}>
                         <Github className="mr-2 h-4 w-4" />
                         <span>GitHub</span>
                     </CommandItem>
-                    <CommandItem onSelect={() => runCommand(() => window.open("https://linkedin.com/in/azhagu-swe", "_blank"))}>
+                    <CommandItem onSelect={() => runCommand(() => window.open("https://linkedin.com/in/azhagu-swe", "_blank", "noopener,noreferrer"))}>
                         <Linkedin className="mr-2 h-4 w-4" />
                         <span>LinkedIn</span>
                     </CommandItem>
-                    <CommandItem onSelect={() => runCommand(() => window.open("https://twitter.com/azhagu_swe", "_blank"))}>
+                    <CommandItem onSelect={() => runCommand(() => window.open("https://twitter.com/azhagu_swe", "_blank", "noopener,noreferrer"))}>
                         <Twitter className="mr-2 h-4 w-4" />
                         <span>Twitter</span>
                     </CommandItem>

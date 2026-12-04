@@ -25,6 +25,8 @@ const getAllPosts = () => {
         .sort((a, b) => new Date(b.date) - new Date(a.date));
 };
 
+const escapeCdata = (value) => String(value ?? '').replace(/\]\]>/g, ']]]]><![CDATA[>');
+
 const generateRSS = () => {
     const posts = getAllPosts();
     const date = new Date();
@@ -40,11 +42,11 @@ const generateRSS = () => {
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
     ${posts.map(post => `
     <item>
-      <title><![CDATA[${post.title}]]></title>
+      <title><![CDATA[${escapeCdata(post.title)}]]></title>
       <link>${SITE_URL}/blog/${post.slug}</link>
       <guid>${SITE_URL}/blog/${post.slug}</guid>
       <pubDate>${new Date(post.date).toUTCString()}</pubDate>
-      <description><![CDATA[${post.description}]]></description>
+      <description><![CDATA[${escapeCdata(post.description)}]]></description>
     </item>`).join('')}
   </channel>
 </rss>`;

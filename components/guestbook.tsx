@@ -27,10 +27,10 @@ export function Guestbook() {
             : "light"
         : "light"
 
-    const REPO = "azhagu-swe/azhagu-swe.github.io"
-    const REPO_ID = "R_kgDOQsBa0A"
+    const REPO = (process.env.NEXT_PUBLIC_GISCUS_REPO || "azhagu-swe/azhagu-swe.github.io") as `${string}/${string}`
+    const REPO_ID = process.env.NEXT_PUBLIC_GISCUS_REPO_ID || "R_kgDOQsBa0A"
     const CATEGORY = "General"
-    const CATEGORY_ID = "DIC_kwDOQsBa0M4C2WpV"
+    const CATEGORY_ID = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID || "DIC_kwDOQsBa0M4C2WpV"
 
     if (!REPO_ID || !CATEGORY_ID) {
         return (

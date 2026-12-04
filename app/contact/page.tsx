@@ -89,7 +89,7 @@ export default function ContactPage() {
 
                     <div className="grid gap-4 sm:grid-cols-2">
                         {CONTACT_DATA.socialLinks.slice(0, 4).map((link) => (
-                            <Link key={link.platform} href={link.link} target="_blank" className="group">
+                            <Link key={link.platform} href={link.link} target="_blank" rel="noopener noreferrer" className="group">
                                 <MatrixWrapper className="h-full rounded-xl">
                                     <Card className="bg-card/50 border-border/50 hover:border-primary/50 transition-colors h-full">
                                         <CardContent className="p-4 flex items-center gap-4">

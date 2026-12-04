@@ -8,6 +8,7 @@ import {
     SKILLS_DATA,
 } from "@/lib/data";
 import resumeJson from "@/content/resume.json";
+import { JsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
     title: "Resume | Alagappan P",
@@ -90,10 +91,7 @@ export default function ResumePage() {
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLd data={jsonLd} />
             <ResumeView markdown={buildResumeMarkdown()} />
         </>
     );

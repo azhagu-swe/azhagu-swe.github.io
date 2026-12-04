@@ -1,25 +1,16 @@
 /**
- * GitHub API Utility
+ * Server / Build-Time GitHub API Utility
  * Runs at build time (SSG) with optional GITHUB_TOKEN, timeout protection, and
- * in-memory build deduplication. Provides safe client-side localStorage + TTL
- * caching helpers so visitors never trigger uncached GitHub API calls or hit
- * GitHub's 60 req/hr unauthenticated rate limit.
+ * in-memory build deduplication. Client components must import types and cache
+ * helpers from `@/lib/github-cache`.
  */
+
+import type { GitHubEventSummary, GitHubStats } from "./github-cache";
+
+export type { GitHubEventSummary, GitHubStats } from "./github-cache";
 
 const GITHUB_API_BASE = "https://api.github.com";
 const FETCH_TIMEOUT_MS = 5000;
-const CLIENT_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
-
-export interface GitHubStats {
-    public_repos: number;
-    followers: number;
-    following: number;
-}
-
-export interface GitHubEventSummary {
-    created_at: string;
-    type?: string;
-}
 
 const FALLBACK_STATS: GitHubStats = {
     public_repos: 24,
@@ -30,7 +21,14 @@ const FALLBACK_STATS: GitHubStats = {
 // Build-time in-memory cache to prevent duplicate fetches across pages
 const buildCache = new Map<string, unknown>();
 
+function assertServerOnly(): void {
+    if (typeof window !== "undefined") {
+        throw new Error("lib/github.ts is restricted to server/build-time execution.");
+    }
+}
+
 function getHeaders(): HeadersInit {
+    assertServerOnly();
     return {
         ...(process.env.GITHUB_TOKEN && {
             Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
@@ -41,6 +39,7 @@ function getHeaders(): HeadersInit {
 }
 
 export async function getGitHubStats(username: string): Promise<GitHubStats> {
+    assertServerOnly();
     const cacheKey = `stats:${username}`;
     if (buildCache.has(cacheKey)) {
         return buildCache.get(cacheKey) as GitHubStats;
@@ -74,6 +73,7 @@ export async function getGitHubStats(username: string): Promise<GitHubStats> {
 }
 
 export async function getGitHubEvents(username: string): Promise<GitHubEventSummary[] | null> {
+    assertServerOnly();
     const cacheKey = `events:${username}`;
     if (buildCache.has(cacheKey)) {
         return buildCache.get(cacheKey) as GitHubEventSummary[] | null;
@@ -105,45 +105,5 @@ export async function getGitHubEvents(username: string): Promise<GitHubEventSumm
         return events;
     } catch {
         return null;
-    }
-}
-
-interface CachedEntry<T> {
-    data: T;
-    expiresAt: number;
-}
-
-/**
- * Reads a cached value from localStorage if present and within TTL.
- */
-export function readClientCache<T>(key: string): T | null {
-    if (typeof window === "undefined") return null;
-    try {
-        const raw = window.localStorage.getItem(key);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw) as CachedEntry<T>;
-        if (!parsed || typeof parsed.expiresAt !== "number" || Date.now() > parsed.expiresAt) {
-            window.localStorage.removeItem(key);
-            return null;
-        }
-        return parsed.data;
-    } catch {
-        return null;
-    }
-}
-
-/**
- * Writes a value to localStorage with a bounded TTL (default 1 hour).
- */
-export function writeClientCache<T>(key: string, data: T, ttlMs: number = CLIENT_CACHE_TTL_MS): void {
-    if (typeof window === "undefined") return;
-    try {
-        const entry: CachedEntry<T> = {
-            data,
-            expiresAt: Date.now() + ttlMs,
-        };
-        window.localStorage.setItem(key, JSON.stringify(entry));
-    } catch {
-        // Ignore storage quota or private-mode errors
     }
 }

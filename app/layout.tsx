@@ -9,6 +9,7 @@ import { FaviconManager } from "@/components/favicon-manager";
 import { Footer } from "@/components/layout/footer";
 import { PwaRegister } from "@/components/pwa-register";
 import { CommandMenuLoader } from "@/components/command-menu-loader";
+import { JsonLd } from "@/components/json-ld";
 import { getAllPosts, getAllProjects } from "@/lib/mdx";
 
 const SystemBoot = dynamic(() =>
@@ -105,22 +106,29 @@ export default async function RootLayout({
     frontmatter: { title: p.title },
   }));
 
+  const isDev = process.env.NODE_ENV !== "production";
+  const cspContent = [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "form-action 'self' mailto:",
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://giscus.app`,
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://giscus.app",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: https://github.com https://avatars.githubusercontent.com https://placehold.co",
+    "connect-src 'self' https://api.github.com https://api.iconify.design https://giscus.app",
+    "frame-src 'self' https://giscus.app",
+  ].join("; ");
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta
-          httpEquiv="Content-Security-Policy"
-          content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://giscus.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://giscus.app; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: https://github.com https://avatars.githubusercontent.com; connect-src 'self' https://api.github.com https://api.iconify.design https://giscus.app; frame-src 'self' https://giscus.app;"
-        />
-        <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
+        <meta httpEquiv="Content-Security-Policy" content={cspContent} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
       </head>
       <body className={inter.className}>
         <CRTFlicker />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={jsonLd} />
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="system"

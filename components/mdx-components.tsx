@@ -3,8 +3,28 @@ import type { ComponentPropsWithoutRef } from "react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 
+const SAFE_PROTOCOLS = new Set(["http:", "https:", "mailto:"])
+
+function isSafeHref(href: string): boolean {
+    if (href.startsWith("/") || href.startsWith("#")) return true
+    try {
+        const parsed = new URL(href)
+        return SAFE_PROTOCOLS.has(parsed.protocol)
+    } catch {
+        return false
+    }
+}
+
 function CustomLink(props: ComponentPropsWithoutRef<"a">) {
     const href = props.href || ""
+
+    if (!isSafeHref(href)) {
+        return (
+            <span className={cn("text-muted-foreground", props.className)}>
+                {props.children}
+            </span>
+        )
+    }
 
     if (href.startsWith("/")) {
         return (

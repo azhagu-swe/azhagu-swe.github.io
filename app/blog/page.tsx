@@ -3,6 +3,7 @@ import { getAllPosts } from "@/lib/mdx"
 import { Metadata } from "next"
 import { PostList } from "@/components/content/post-list"
 import { PAGES_DATA } from "@/lib/data"
+import { JsonLd } from "@/components/json-ld"
 
 export const metadata: Metadata = {
     title: PAGES_DATA.blog.metadata.title,
@@ -28,10 +29,7 @@ export default async function BlogPage() {
 
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLd data={jsonLd} />
             <div className="container pt-10 pb-0 max-w-5xl px-4 md:px-0 mx-auto">
                 <div className="mb-10 text-center">
                     <h1 className="font-heading text-4xl tracking-tight lg:text-5xl mb-4">

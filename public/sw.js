@@ -53,7 +53,7 @@ async function networkFirst(request, cacheName, fallbackUrl) {
         });
         clearTimeout(timeoutId);
 
-        if (response && response.ok) {
+        if (response && response.ok && response.type === "basic") {
             cache.put(request, response.clone());
         }
         return response;
@@ -74,7 +74,7 @@ async function cacheFirst(request, cacheName) {
     if (cached) return cached;
 
     const response = await fetch(request);
-    if (response && response.ok) {
+    if (response && response.ok && response.type === "basic") {
         cache.put(request, response.clone());
     }
     return response;
@@ -86,7 +86,7 @@ async function staleWhileRevalidate(request, cacheName) {
 
     const networkPromise = fetch(request)
         .then((response) => {
-            if (response && response.ok) {
+            if (response && response.ok && response.type !== "opaque") {
                 cache.put(request, response.clone());
             }
             return response;
@@ -102,6 +102,11 @@ self.addEventListener("fetch", (event) => {
 
     const url = new URL(request.url);
     if (url.protocol !== "http:" && url.protocol !== "https:") return;
+
+    // Never intercept or cache future API / AI Agent endpoints
+    if (url.origin === self.location.origin && url.pathname.startsWith("/api/")) {
+        return;
+    }
 
     // Navigation requests: Network-first so GitHub Pages deploys take effect immediately
     if (request.mode === "navigate") {

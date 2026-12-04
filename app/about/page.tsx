@@ -16,6 +16,7 @@ import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
 import { GitHubStats } from "@/components/github-stats"
 import { SafeHighlight } from "@/lib/safe-highlight"
 import { getGitHubStats } from "@/lib/github"
+import { JsonLd } from "@/components/json-ld"
 
 export const metadata: Metadata = {
     title: "About | Alagappan P",
@@ -40,10 +41,7 @@ export default async function AboutPage() {
 
     return (
         <div className="container pt-10 pb-0 max-w-5xl mx-auto space-y-16">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLd data={jsonLd} />
             {/* Header Section */}
             <section className="space-y-4">
                 <EliteText

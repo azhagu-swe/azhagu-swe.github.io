@@ -6,6 +6,7 @@ import { CustomMDX } from "@/components/custom-mdx"
 import { BentoHeader } from "@/components/mdx/bento-header"
 import { ReadingProgress } from "@/components/blog/reading-progress"
 import { Button } from "@/components/ui/button"
+import { JsonLd } from "@/components/json-ld"
 
 interface TutorialPageProps {
     params: Promise<{
@@ -42,7 +43,7 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
     if (!post) {
         notFound()
     }
-    const { content, frontmatter, readingTime } = post
+    const { frontmatter, readingTime } = post
     const allTutorials = await getAllPosts("tutorials")
     const currentIdx = allTutorials.findIndex((t) => t.slug === slug)
     const prevTutorial = currentIdx > 0 ? allTutorials[currentIdx - 1] : null
@@ -68,10 +69,7 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
 
     return (
         <div className="min-h-screen bg-background">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLd data={jsonLd} />
             <ReadingProgress />
 
             <div className="container py-10 mx-auto max-w-5xl px-4 md:px-6">
@@ -92,7 +90,7 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
                     <main className="md:col-span-12">
                         <div className="prose dark:prose-invert max-w-none prose-pre:bg-neutral-950 prose-pre:border prose-pre:border-emerald-500/20 prose-pre:rounded-xl prose-pre:shadow-2xl">
-                            <CustomMDX source={content} />
+                            <CustomMDX mdxKey={`tutorials/${slug}`} />
                         </div>
                     </main>
                 </div>

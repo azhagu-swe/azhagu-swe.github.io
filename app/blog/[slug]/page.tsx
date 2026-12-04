@@ -6,6 +6,7 @@ import { CustomMDX } from "@/components/custom-mdx"
 import { BentoHeader } from "@/components/mdx/bento-header"
 import { ReadingProgress } from "@/components/blog/reading-progress"
 import { RelatedPosts } from "@/components/blog/related-posts"
+import { JsonLd } from "@/components/json-ld"
 
 interface PostPageProps {
     params: Promise<{
@@ -43,7 +44,7 @@ export default async function PostPage({ params }: PostPageProps) {
         notFound()
     }
 
-    const { content, frontmatter, readingTime } = post
+    const { frontmatter, readingTime } = post
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -63,10 +64,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
     return (
         <div className="relative min-h-screen">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLd data={jsonLd} />
             <ReadingProgress />
 
             <div className="container py-10 px-4 md:px-0 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -87,7 +85,7 @@ export default async function PostPage({ params }: PostPageProps) {
                     />
 
                     <div className="prose dark:prose-invert max-w-none prose-lg prose-headings:scroll-mt-20">
-                        <CustomMDX source={content} />
+                        <CustomMDX mdxKey={`blog/${slug}`} />
                     </div>
 
                     <RelatedPosts posts={await getRelatedPosts(slug, frontmatter.tags || [])} />
