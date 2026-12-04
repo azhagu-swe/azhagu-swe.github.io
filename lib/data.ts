@@ -84,11 +84,19 @@ export const HERO_DATA = {
         "1M+ Devices Powered 📍",
         "Full-Stack Expert ☕",
     ],
+    stack: [
+        "Java",
+        "Spring Boot",
+        "Redis",
+        "PostgreSQL",
+        "Next.js",
+        "TypeScript",
+    ],
     description: SHARED_TEXT.BIO,
     buttons: {
         primary: "Request a System Audit",
         secondary: "Explore Case Studies",
-        resume: "View Technical Blueprint (Resume)",
+        resume: "Interactive Resume",
     },
     images: {
         profile: BASE_URLS.PROFILE_IMAGE,
@@ -96,8 +104,8 @@ export const HERO_DATA = {
     },
     availability: {
         status: "Available",
-        period: "Exclusive slots for Q2 2026",
-        message: "Consulting for high-impact projects",
+        period: "Q2 2026",
+        message: "Open to Full-Stack roles & select consulting",
     },
 };
 

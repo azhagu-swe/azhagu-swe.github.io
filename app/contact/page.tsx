@@ -21,12 +21,12 @@ export default function ContactPage() {
 
             {/* Scarcity Banner - Psychology: Limited availability signals high demand */}
             <div className="mb-8 p-4 rounded-xl bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 border border-primary/20 flex items-center justify-center gap-3">
-                <span className="relative flex h-3 w-3">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span className="relative flex h-3 w-3" aria-hidden="true">
+                    <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
                 </span>
                 <span className="text-sm font-medium">
-                    🚀 <span className="text-primary font-semibold">{availability?.message}</span> {availability?.period} projects • I&apos;m selective to ensure every client gets my full attention
+                    🚀 <span className="text-primary font-semibold">{availability?.message}</span> • {availability?.period} — selective to ensure every team gets my full attention
                 </span>
             </div>
 

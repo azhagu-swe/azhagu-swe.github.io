@@ -185,13 +185,13 @@ export const hierarchyReveal = {
  */
 export const processingPulse: Variants = {
     idle: {
-        boxShadow: "0 0 0 0 rgba(34, 197, 94, 0)",
+        boxShadow: "0 0 0 0 hsl(var(--primary) / 0)",
     },
     processing: {
         boxShadow: [
-            "0 0 0 0 rgba(34, 197, 94, 0.4)",
-            "0 0 20px 10px rgba(34, 197, 94, 0.1)",
-            "0 0 0 0 rgba(34, 197, 94, 0)",
+            "0 0 0 0 hsl(var(--primary) / 0.4)",
+            "0 0 20px 10px hsl(var(--primary) / 0.1)",
+            "0 0 0 0 hsl(var(--primary) / 0)",
         ],
         transition: {
             duration: 1.5,
@@ -294,10 +294,10 @@ export const ctaLeanIn = {
  */
 export const glowHover = {
     initial: {
-        boxShadow: "0 0 0 0 rgba(34, 197, 94, 0)",
+        boxShadow: "0 0 0 0 hsl(var(--primary) / 0)",
     },
     hover: {
-        boxShadow: "0 0 30px 5px rgba(34, 197, 94, 0.15)",
+        boxShadow: "0 0 30px 5px hsl(var(--primary) / 0.15)",
         transition: {
             duration: DURATION.normal,
             ease: LUXURY_EASING.smooth,

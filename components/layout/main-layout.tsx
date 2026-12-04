@@ -41,8 +41,11 @@ export function MainLayout({ children, footer }: { children: React.ReactNode, fo
     }, [playSound])
 
     return (
-        <div className="flex h-screen overflow-hidden bg-background text-foreground transition-colors duration-300 p-2.5 gap-2.5 print:p-0 print:h-auto print:overflow-visible print:block">
-            <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-background focus:text-foreground focus:top-4 focus:left-4 rounded-md border border-primary">
+        <div className="flex h-dvh overflow-hidden bg-background text-foreground transition-colors duration-300 p-2.5 gap-2.5 print:p-0 print:h-auto print:overflow-visible print:block">
+            <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:px-4 focus:py-3 focus:bg-background focus:text-foreground focus:top-4 focus:left-4 rounded-md border-2 border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
                 Skip to Main Content
             </a>
             <MouseGlow />
@@ -50,18 +53,17 @@ export function MainLayout({ children, footer }: { children: React.ReactNode, fo
             <Sidebar isOpen={isOpen} isMobile={isMobile} onClose={() => setOpen(false)} className="rounded-xl shadow-sm border border-border/50 print:hidden" />
 
             {/* Content Column (Right) */}
-            <div className="flex flex-col flex-1 overflow-hidden relative transition-all duration-300 gap-2.5 rounded-xl print:overflow-visible print:h-auto print:block">
+            <div className="flex flex-col flex-1 overflow-hidden relative transition-all duration-300 rounded-xl border border-border/50 bg-card/30 shadow-sm print:overflow-visible print:h-auto print:block print:border-none print:shadow-none print:bg-transparent">
+                <div className="shrink-0 z-40 w-full print:hidden">
+                    <Navbar onToggleSidebar={toggle} isSidebarOpen={isOpen} />
+                </div>
 
                 {/* Main Content Area */}
                 <main
                     id="main-content"
-                    ref={mainRef}
-                    className="flex-1 overflow-y-auto overflow-x-hidden relative flex flex-col w-full scroll-smooth rounded-xl border border-border/50 bg-card/30 shadow-sm gap-16 print:overflow-visible print:h-auto print:block print:border-none print:shadow-none print:bg-transparent"
+                    tabIndex={-1}
+                    className="flex-1 overflow-y-auto overflow-x-hidden relative flex flex-col w-full motion-safe:scroll-smooth scroll-pt-4 scroll-pb-24 lg:scroll-pb-6 gap-16 focus:outline-none print:overflow-visible print:h-auto print:block"
                 >
-                    <div className="sticky top-0 z-40 w-full">
-                        <Navbar onToggleSidebar={toggle} isSidebarOpen={isOpen} />
-                    </div>
-
                     <div className="flex-1 w-full">
                         {children}
                     </div>
@@ -72,8 +74,7 @@ export function MainLayout({ children, footer }: { children: React.ReactNode, fo
                 </main>
 
                 {/* Mobile Bottom Nav - Persistent */}
-                <div className="lg:hidden sticky bottom-0 z-30">
-
+                <div className="lg:hidden sticky bottom-0 z-30 print:hidden">
                     <BottomNav />
                 </div>
             </div>

@@ -35,24 +35,24 @@
     --card-foreground: 240 5.9% 10%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 5.9% 10%;
-    --primary: 142 70% 50%;
+    --primary: 146 76% 26%;
     --primary-foreground: 0 0% 98%;
     --secondary: 240 4.8% 95.9%;
     --secondary-foreground: 240 5.9% 10%;
     --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 142 70% 50%;
-    /* Green Accent */
+    --muted-foreground: 240 5% 38%;
+    --accent: 146 76% 26%;
+    /* Accessible Emerald Accent */
     --accent-foreground: 0 0% 98%;
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 44%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 142 70% 50%;
-    /* Green Ring */
+    --border: 240 5.9% 86%;
+    --input: 240 6% 50%;
+    --ring: 146 76% 26%;
+    /* Accessible Emerald Ring */
     --radius: 0.75rem;
-    --chart-1: 142 70% 50%;
-    --chart-2: 160 84% 39%;
+    --chart-1: 146 76% 26%;
+    --chart-2: 160 84% 30%;
     --chart-3: 150 100% 2%;
     --chart-4: 142 70% 20%;
     --chart-5: 160 84% 20%;
@@ -158,13 +158,13 @@
     --secondary: 150 50% 10%;
     --secondary-foreground: 0 0% 98%;
     --muted: 150 50% 10%;
-    --muted-foreground: 0 0% 63.9%;
+    --muted-foreground: 0 0% 66%;
     --accent: 160 84% 39%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --accent-foreground: 150 100% 2%;
+    --destructive: 0 62.8% 36%;
     --destructive-foreground: 0 0% 98%;
-    --border: 142 70% 20%;
-    --input: 142 70% 20%;
+    --border: 142 70% 24%;
+    --input: 142 50% 38%;
     --ring: 142 70% 50%;
     --chart-1: 142 70% 50%;
     --chart-2: 160 84% 39%;
@@ -187,13 +187,13 @@
     --secondary: 222 47% 12%;
     --secondary-foreground: 210 40% 98%;
     --muted: 222 47% 12%;
-    --muted-foreground: 217 32% 61%;
+    --muted-foreground: 217 32% 65%;
     --accent: 199 89% 48%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --accent-foreground: 222 47% 4%;
+    --destructive: 0 62.8% 36%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217 32% 17%;
-    --input: 217 32% 17%;
+    --border: 217 32% 22%;
+    --input: 217 32% 43%;
     --ring: 199 89% 48%;
   }
 
@@ -210,13 +210,13 @@
     --secondary: 0 0% 92%;
     --secondary-foreground: 0 0% 10%;
     --muted: 0 0% 92%;
-    --muted-foreground: 0 0% 40%;
+    --muted-foreground: 0 0% 38%;
     --accent: 0 0% 0%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 44%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 80%;
-    --input: 0 0% 80%;
+    --border: 0 0% 72%;
+    --input: 0 0% 46%;
     --ring: 0 0% 0%;
   }
 }
@@ -343,11 +343,48 @@
   /* Trust Badge Styling */
   .trust-badge {
     @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold;
-    @apply bg-gradient-to-r from-yellow-500/10 to-amber-500/10 border border-yellow-500/30 text-yellow-600;
+    @apply bg-primary/10 border border-primary/30 text-primary;
   }
 
-  [data-theme="dark"] .trust-badge {
-    @apply text-yellow-400;
+  [data-theme="dark"] .trust-badge,
+  [data-theme="abyss"] .trust-badge {
+    @apply bg-gradient-to-r from-yellow-500/10 to-amber-500/10 border-yellow-500/30 text-yellow-300;
+  }
+
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%);
+    }
+
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  .animate-scan {
+    animation: scan 2.5s linear infinite;
+  }
+
+  @keyframes flicker {
+    0%, 96%, 100% {
+      opacity: 0;
+    }
+
+    97% {
+      opacity: 0.04;
+    }
+
+    98% {
+      opacity: 0;
+    }
+
+    99% {
+      opacity: 0.03;
+    }
+  }
+
+  .animate-flicker {
+    animation: flicker 6s infinite;
   }
 
   /* ========================================================================
@@ -506,6 +543,46 @@
   .progressive-load.loaded {
     opacity: 1;
     filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  main {
+    scroll-behavior: auto !important;
+  }
+
+  .glow-pulse,
+  .proof-highlight::before,
+  .availability-dot::before,
+  .skeleton-shimmer,
+  .processing-pulse,
+  .speed-line,
+  .animate-scan,
+  .animate-flicker {
+    animation: none !important;
+  }
+
+  .stagger-reveal > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .ghost-hover,
+  .cta-lean-in,
+  .glow-hover,
+  .luxury-transition,
+  .progressive-load {
+    transition: none !important;
+  }
+
+  .ghost-hover:hover,
+  .ghost-hover:active,
+  .cta-lean-in:hover,
+  .cta-lean-in:active {
+    transform: none !important;
   }
 }
 

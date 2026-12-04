@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion"
+import { LazyMotion, MotionConfig, domAnimation, m, AnimatePresence } from "framer-motion"
 import { Post } from "@/lib/types"
 import { Input } from "@/components/ui/input"
 import { Search, Terminal } from "lucide-react"
@@ -43,20 +43,22 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
                 {/* Search HUD - Semantic */}
                 <div className="relative max-w-md mx-auto group z-20 sticky top-4">
                     <div className="absolute inset-0 bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full" />
-                    <div className="relative flex items-center bg-background/80 backdrop-blur-md border border-primary/30 rounded-full shadow-2xl transition-all focus-within:border-primary focus-within:shadow-[0_0_20px_hsla(var(--primary),0.2)]">
-                        <Search className="absolute left-4 text-primary/50 w-4 h-4 group-focus-within:text-primary transition-colors" />
+                    <div className="relative flex items-center bg-background/80 backdrop-blur-md border border-primary/30 rounded-full shadow-2xl transition-all focus-within:border-primary focus-within:ring-2 focus-within:ring-ring focus-within:shadow-[0_0_20px_hsla(var(--primary),0.2)]">
+                        <Search className="absolute left-4 text-muted-foreground w-4 h-4 group-focus-within:text-primary transition-colors" aria-hidden="true" />
                         <Input
+                            aria-label="Search posts and tutorials"
                             placeholder="Search archive..."
-                            className="pl-10 h-10 bg-transparent border-none focus-visible:ring-0 placeholder:text-primary/30 text-sm font-mono text-primary"
+                            className="pl-10 h-10 bg-transparent border-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground text-sm font-mono text-foreground"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                         />
-                        <div className="pr-2">
-                            <div className="h-1.5 w-1.5 rounded-sm bg-primary animate-pulse" />
+                        <div className="pr-3">
+                            <div className="h-1.5 w-1.5 rounded-sm bg-primary animate-pulse motion-reduce:animate-none" />
                         </div>
                     </div>
                 </div>
 
+                <MotionConfig reducedMotion="user">
                 <LazyMotion features={domAnimation} strict>
                     {/* Hero Section - Semantic */}
                     <AnimatePresence>
@@ -67,7 +69,7 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
                                 exit={{ opacity: 0, height: 0 }}
                                 className="w-full mb-12"
                             >
-                                <Link href={`${basePath}/${heroPost.slug}`} className="block group relative overflow-hidden rounded-3xl border border-border bg-card shadow-2xl hover:border-primary/50 hover:shadow-[0_0_50px_hsla(var(--primary),0.1)] transition-all">
+                                <Link href={`${basePath}/${heroPost.slug}`} className="block group relative overflow-hidden rounded-3xl border border-border bg-card shadow-2xl hover:border-primary/50 hover:shadow-[0_0_50px_hsla(var(--primary),0.1)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                                     {/* Hero Background Art */}
                                     <div className="absolute inset-0 z-0">
                                         <div className="absolute inset-0 bg-gradient-to-r from-card via-card/90 to-transparent z-10" />
@@ -86,20 +88,20 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
                                             <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20 backdrop-blur-md px-3 py-1 font-mono tracking-wider">
                                                 LATEST_TRANSMISSION
                                             </Badge>
-                                            <span className="text-xs font-mono text-primary/50">{heroPost.frontmatter.date}</span>
+                                            <span className="text-xs font-mono text-muted-foreground">{heroPost.frontmatter.date}</span>
                                         </div>
 
-                                        <h2 className="text-4xl md:text-7xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-foreground via-foreground/80 to-foreground/50 group-hover:to-primary transition-all duration-500">
+                                        <h2 className="text-4xl md:text-7xl font-black tracking-tighter text-foreground group-hover:text-primary transition-colors duration-300">
                                             {heroPost.frontmatter.title}
                                         </h2>
 
-                                        <p className="text-lg md:text-xl text-muted-foreground/80 max-w-2xl leading-relaxed border-l-2 border-primary/30 pl-4">
+                                        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed border-l-2 border-primary/30 pl-4">
                                             {heroPost.frontmatter.description}
                                         </p>
 
-                                        <div className="flex items-center gap-4 text-sm font-mono text-primary mt-4 group-hover:translate-x-2 transition-transform">
+                                        <div className="flex items-center gap-4 text-sm font-mono text-primary mt-4 group-hover:translate-x-2 motion-reduce:group-hover:translate-x-0 transition-transform">
                                             <span>&gt; DECRYPT_FILE</span>
-                                            <div className="w-2 h-4 bg-primary animate-pulse" />
+                                            <div className="w-2 h-4 bg-primary animate-pulse motion-reduce:animate-none" />
                                         </div>
                                     </div>
                                 </Link>
@@ -109,7 +111,7 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
 
                     {/* Bento Grid Header - Semantic */}
                     <div className="flex items-center justify-between border-b border-border pb-4 mb-6">
-                        <h3 className="text-xl font-mono text-muted-foreground/50 tracking-widest">
+                        <h3 className="text-xl font-mono text-muted-foreground tracking-widest">
                             ARCHIVE_INDEX
                         </h3>
                         <div className="flex gap-2">
@@ -151,6 +153,7 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
                         </m.div>
                     )}
                 </LazyMotion>
+                </MotionConfig>
             </div>
         </div>
     )

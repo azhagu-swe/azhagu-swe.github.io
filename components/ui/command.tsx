@@ -5,7 +5,7 @@ import { Command as CommandPrimitive } from "cmdk"
 import { Search } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Dialog, DialogContent, DialogTitle } from "./dialog"
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./dialog"
 
 const Command = React.forwardRef<
     React.ElementRef<typeof CommandPrimitive>,
@@ -30,6 +30,9 @@ const CommandDialog = ({
         <Dialog {...props}>
             <DialogContent className="overflow-hidden p-0 shadow-2xl">
                 <DialogTitle className="sr-only">Command Palette</DialogTitle>
+                <DialogDescription className="sr-only">
+                    Search pages, projects, blog posts, or switch themes using the keyboard.
+                </DialogDescription>
                 <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
                     {children}
                 </Command>
@@ -46,6 +49,7 @@ const CommandInput = React.forwardRef<
         <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />
         <CommandPrimitive.Input
             ref={ref}
+            aria-label="Search commands, pages, projects, and posts"
             className={cn(
                 "flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
                 className

@@ -19,6 +19,11 @@ export const siteConfig = {
             icon: "lucide:folder-code",
         },
         {
+            title: "Resume",
+            href: "/resume",
+            icon: "lucide:file-text",
+        },
+        {
             title: "Contact",
             href: "/contact",
             icon: "lucide:mail",

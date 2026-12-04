@@ -25,8 +25,8 @@ export function StatsCard({ title, value, icon, trend, trendUp, description }: S
                         </div>
                         {trend && (
                             <div className={cn(
-                                "flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full bg-background/50",
-                                trendUp ? "text-emerald-500" : "text-rose-500"
+                                "flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-background/80 border border-border",
+                                trendUp ? "text-primary" : "text-destructive"
                             )}>
                                 <BrandIcon icon={trendUp ? "lucide:trending-up" : "lucide:trending-down"} className="h-3 w-3" />
                                 <span>{trend}</span>
@@ -35,12 +35,12 @@ export function StatsCard({ title, value, icon, trend, trendUp, description }: S
                     </div>
 
                     <div className="space-y-1">
-                        <h3 className="text-3xl font-bold tracking-tight text-foreground">{value}</h3>
-                        <p className="text-sm font-medium text-muted-foreground">{title}</p>
+                        <p className="text-3xl font-bold tracking-tight text-foreground">{value}</p>
+                        <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
                     </div>
 
                     {description && (
-                        <p className="text-xs text-muted-foreground/60">{description}</p>
+                        <p className="text-xs text-muted-foreground">{description}</p>
                     )}
                 </div>
             </MatrixWrapper>

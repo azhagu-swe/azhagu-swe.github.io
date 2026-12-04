@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion"
+import { LazyMotion, MotionConfig, domAnimation, m, AnimatePresence } from "framer-motion"
 import { Post } from "@/lib/types"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -33,6 +33,7 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                         key={tag}
                         variant={filter === tag ? "default" : "outline"}
                         size="sm"
+                        aria-pressed={filter === tag}
                         onClick={() => setFilter(tag)}
                         className="rounded-full"
                     >
@@ -42,6 +43,7 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
             </div>
 
             {/* Grid */}
+            <MotionConfig reducedMotion="user">
             <LazyMotion features={domAnimation} strict>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <AnimatePresence>
@@ -53,7 +55,10 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                                 exit={{ opacity: 0, scale: 0.96 }}
                                 transition={{ duration: 0.2 }}
                             >
-                                <Link href={`/projects/${project.slug}`}>
+                                <Link
+                                    href={`/projects/${project.slug}`}
+                                    className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                >
                                     <MatrixWrapper className="h-full rounded-xl">
                                         <Card className="h-full overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm group">
                                             <div className="aspect-video w-full bg-muted relative overflow-hidden">
@@ -102,6 +107,7 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                 </AnimatePresence>
             </div>
         </LazyMotion>
+        </MotionConfig>
         </div>
     )
 }

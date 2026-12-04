@@ -3,7 +3,7 @@
 > I architect high-throughput backend ecosystems that companies rely on to scale without friction. From slashing API latency by 40% via strategic caching to engineering geohash engines powering 1M+ active devices—I don't just write code, I eliminate systemic bottlenecks.
 
 - Canonical URL: https://azhagu-swe.github.io
-- Availability: Available (Exclusive slots for Q2 2026)
+- Availability: Available (Q2 2026)
 - Location: Chennai, Tamil Nadu, India
 - RSS Feed: https://azhagu-swe.github.io/rss.xml
 - Sitemap: https://azhagu-swe.github.io/sitemap.xml

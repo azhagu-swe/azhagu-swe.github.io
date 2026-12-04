@@ -21,7 +21,10 @@ export function BentoCard({ post, className, basePath }: BentoCardProps) {
                 className
             )}
         >
-            <Link href={`${basePath}/${post.slug}`} className="flex flex-col h-full">
+            <Link
+                href={`${basePath}/${post.slug}`}
+                className="flex flex-col h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
                 {/* Card Header / Visual Area */}
                 <div className="relative h-48 overflow-hidden bg-secondary/20">
                     {/* Placeholder for Video/Image */}
@@ -67,8 +70,8 @@ export function BentoCard({ post, className, basePath }: BentoCardProps) {
                     {/* Decorative Scanline */}
                     <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
 
-                    <div className="flex items-center gap-2 text-xs text-primary/60 mb-2 font-mono">
-                        <span className="w-1.5 h-1.5 rounded-sm bg-primary animate-pulse" />
+                    <div className="flex items-center gap-2 text-xs text-primary mb-2 font-mono">
+                        <span className="w-1.5 h-1.5 rounded-sm bg-primary animate-pulse motion-reduce:animate-none" />
                         {post.frontmatter.date}
                     </div>
 
@@ -76,17 +79,17 @@ export function BentoCard({ post, className, basePath }: BentoCardProps) {
                         {post.frontmatter.title}
                     </h3>
 
-                    <p className="text-sm text-muted-foreground line-clamp-2 mb-4 group-hover:text-primary/60 transition-colors">
+                    <p className="text-sm text-muted-foreground line-clamp-2 mb-4 group-hover:text-foreground transition-colors">
                         {post.frontmatter.description}
                     </p>
 
                     <div className="mt-auto flex items-center justify-between">
-                        <div className="flex items-center gap-2 text-xs text-muted-foreground/60 font-mono uppercase">
-                            <Terminal className="w-3 h-3" />
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono uppercase">
+                            <Terminal className="w-3 h-3" aria-hidden="true" />
                             {post.readingTime}
                         </div>
-                        <div className="p-2 rounded-full hover:bg-primary/10 transition-colors text-muted-foreground/50 group-hover:text-primary">
-                            <ArrowRight className="w-4 h-4" />
+                        <div className="p-2 rounded-full hover:bg-primary/10 transition-colors text-muted-foreground group-hover:text-primary">
+                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </div>
                     </div>
                 </div>

@@ -22,9 +22,16 @@ export function SystemBoot() {
     const [hasBooted, setHasBooted] = useState(false)
 
     useEffect(() => {
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
         if (theme === "abyss" && !hasBooted) {
-            setIsVisible(true)
             setHasBooted(true)
+            if (prefersReducedMotion) {
+                setIsVisible(false)
+                return
+            }
+
+            setIsVisible(true)
 
             let timer: NodeJS.Timeout
             let lineIndex = 0
@@ -41,7 +48,18 @@ export function SystemBoot() {
 
             runSequence()
 
-            return () => clearTimeout(timer)
+            const onKeyDown = (e: KeyboardEvent) => {
+                if (e.key === "Escape") {
+                    clearTimeout(timer)
+                    setIsVisible(false)
+                }
+            }
+            window.addEventListener("keydown", onKeyDown)
+
+            return () => {
+                clearTimeout(timer)
+                window.removeEventListener("keydown", onKeyDown)
+            }
         } else if (theme !== "abyss") {
             setHasBooted(false)
             setIsVisible(false)
@@ -51,7 +69,12 @@ export function SystemBoot() {
     if (!isVisible) return null
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black font-mono text-primary p-6 overflow-hidden select-none pointer-events-none">
+        <div
+            role="status"
+            aria-label="Abyss theme boot sequence"
+            onClick={() => setIsVisible(false)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black font-mono text-primary p-6 overflow-hidden select-none cursor-pointer"
+        >
             <div className="max-w-2xl w-full">
                 <div className="flex items-center gap-2 mb-4 border-b border-primary/20 pb-2">
                     <div className="w-3 h-3 rounded-full bg-red-500/50" />

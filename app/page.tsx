@@ -5,7 +5,6 @@ import { ActivityGraph } from "@/components/dashboard/activity-graph"
 import { RecentWorkList } from "@/components/dashboard/recent-work-list"
 import { TestimonialsSection } from "@/components/testimonials-section"
 import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
-import { AchievementHighlights } from "@/components/social-proof"
 import { STATS_DATA } from "@/lib/data"
 import { getGitHubWeeklySummary } from "@/lib/github"
 
@@ -29,11 +28,8 @@ export default async function Home() {
         <HeroSection />
       </div>
 
-      {/* Achievement Highlights - Psychology: Quantified proof */}
-      <AchievementHighlights />
-
       {/* Power Stats Grid - Psychology: Large numbers = authority */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <section aria-label="Key impact metrics" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatsCard
           title="API Latency Reduced"
           value={powerStats.latencyReduction}
@@ -64,7 +60,7 @@ export default async function Home() {
           description="Java & AI"
           delay={0.4}
         />
-      </div>
+      </section>
 
       {/* Main Dashboard Content */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -82,41 +78,41 @@ export default async function Home() {
 
           {/* Quick Actions with Enhanced Styling */}
           <MatrixWrapper className="rounded-2xl border border-border/50 bg-card/30 p-6 backdrop-blur-md h-fit">
-            <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-              <span className="p-1.5 rounded-lg bg-primary/10">
+            <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+              <span className="p-1.5 rounded-lg bg-primary/10" aria-hidden="true">
                 <svg className="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </span>
               Quick Actions
-            </h3>
+            </h2>
             <div className="grid grid-cols-2 gap-3">
               <Link
                 href="/contact"
-                className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 hover:from-primary/20 hover:to-primary/10 transition-all border border-primary/20 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10"
+                className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 hover:from-primary/20 hover:to-primary/10 transition-all border border-primary/20 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="text-2xl group-hover:scale-110 transition-transform">✉️</span>
+                <span className="text-2xl group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true">✉️</span>
                 <span className="text-xs font-semibold">Hire Me</span>
               </Link>
               <Link
                 href="/resume"
-                className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-primary/5 hover:bg-primary/10 transition-all border border-primary/10 hover:border-primary/30"
+                className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-primary/5 hover:bg-primary/10 transition-all border border-primary/10 hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="text-2xl group-hover:scale-110 transition-transform">📄</span>
+                <span className="text-2xl group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true">📄</span>
                 <span className="text-xs font-medium">Interactive Resume</span>
               </Link>
               <Link
                 href="/projects"
-                className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-primary/5 hover:bg-primary/10 transition-all border border-primary/10 hover:border-primary/30"
+                className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-primary/5 hover:bg-primary/10 transition-all border border-primary/10 hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="text-2xl group-hover:scale-110 transition-transform">🚀</span>
+                <span className="text-2xl group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true">🚀</span>
                 <span className="text-xs font-medium">Projects</span>
               </Link>
               <Link
                 href="/blog"
-                className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-primary/5 hover:bg-primary/10 transition-all border border-primary/10 hover:border-primary/30"
+                className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-primary/5 hover:bg-primary/10 transition-all border border-primary/10 hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="text-2xl group-hover:scale-110 transition-transform">📝</span>
+                <span className="text-2xl group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true">📝</span>
                 <span className="text-xs font-medium">Blog</span>
               </Link>
             </div>

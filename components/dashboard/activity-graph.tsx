@@ -28,10 +28,11 @@ export function ActivityGraph({ summary = DEFAULT_SUMMARY }: { summary?: GitHubW
                     </div>
                     <div>
                         <EliteText
+                            as="h2"
                             text="Activity"
                             className="text-base font-semibold"
                         />
-                        <p className="text-[11px] text-muted-foreground">Code commits over time</p>
+                        <p className="text-xs text-muted-foreground">Code commits over time</p>
                     </div>
                 </div>
 
@@ -55,25 +56,33 @@ export function ActivityGraph({ summary = DEFAULT_SUMMARY }: { summary?: GitHubW
                     href={`https://github.com/${GITHUB_USERNAME}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors self-end pb-1"
+                    aria-label={`@${GITHUB_USERNAME} on GitHub (opens in new tab)`}
+                    className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors self-end pb-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                     @{GITHUB_USERNAME}
-                    <ExternalLink className="w-3 h-3" />
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
             </div>
 
-            {/* Bar Chart - Server-rendered CSS bars */}
-            <div className="flex items-end gap-2 h-20">
+            {/* Bar Chart - Keyboard & Screen Reader Accessible */}
+            <div
+                role="list"
+                aria-label={`GitHub weekly contributions (${totalContributions} total this quarter)`}
+                className="flex items-end gap-2 h-20"
+            >
                 {weeklyData.map((data, idx) => {
                     const height = Math.max((data.contributions / maxContributions) * 100, 8)
                     return (
                         <div
                             key={idx}
+                            role="listitem"
+                            tabIndex={0}
+                            aria-label={`${data.week}: ${data.contributions} events`}
                             style={{ height: `${height}%` }}
-                            className="flex-1 bg-primary/30 hover:bg-primary/60 rounded-t transition-colors cursor-pointer group relative"
+                            className="flex-1 bg-primary/35 hover:bg-primary/65 focus-visible:bg-primary/70 rounded-t transition-colors cursor-pointer group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             title={`${data.week}: ${data.contributions} events`}
                         >
-                            <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                            <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity pointer-events-none">
                                 <div className="bg-foreground text-background text-[10px] px-2 py-1 rounded whitespace-nowrap font-medium">
                                     {data.contributions}
                                 </div>

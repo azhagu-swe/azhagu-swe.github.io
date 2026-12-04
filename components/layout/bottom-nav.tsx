@@ -6,20 +6,27 @@ import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { BrandIcon } from "@/components/icons"
 
+const BOTTOM_NAV_HREFS = new Set(["/", "/projects", "/resume", "/blog", "/contact"])
+
 export function BottomNav() {
     const pathname = usePathname()
+    const items = siteConfig.mainNav.filter((item) => BOTTOM_NAV_HREFS.has(item.href))
 
     return (
-        <nav className="fixed bottom-0 left-0 z-50 w-full h-16 bg-background/80 backdrop-blur-xl border-t border-border lg:hidden flex justify-around items-center px-2">
-            {siteConfig.mainNav.map((item) => {
+        <nav
+            aria-label="Mobile navigation"
+            className="w-full h-16 bg-background/90 backdrop-blur-xl border-t border-border lg:hidden flex justify-around items-center px-2"
+        >
+            {items.map((item) => {
                 const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`))
 
                 return (
                     <Link
                         key={item.href}
                         href={item.href}
+                        aria-current={isActive ? "page" : undefined}
                         className={cn(
-                            "relative flex flex-col items-center justify-center w-full h-full gap-1 transition-colors",
+                            "relative flex flex-col items-center justify-center w-full h-full gap-1 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                             isActive ? "text-primary shadow-[0_0_20px_hsla(var(--primary),0.3)]" : "text-muted-foreground hover:text-foreground"
                         )}
                     >
@@ -32,9 +39,9 @@ export function BottomNav() {
 
                         <BrandIcon
                             icon={item.icon}
-                            className={cn("w-6 h-6 transition-transform duration-200 z-10", isActive && "scale-110")}
+                            className={cn("w-6 h-6 transition-transform duration-200 motion-reduce:transition-none z-10", isActive && "scale-110 motion-reduce:scale-100")}
                         />
-                        <span className="text-[10px] font-medium z-10">{item.title}</span>
+                        <span className="text-[11px] font-medium z-10">{item.title}</span>
                     </Link>
                 )
             })}

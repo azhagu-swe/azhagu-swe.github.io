@@ -66,23 +66,23 @@ export function InstallPrompt() {
     if (!showPrompt) return null;
 
     return (
-        <div className="fixed bottom-4 left-4 right-4 z-50 md:left-auto md:right-4 md:w-96 transition-all duration-300">
-            <div className="bg-background/80 backdrop-blur-md border border-primary/20 p-4 rounded-xl shadow-2xl relative overflow-hidden group">
+        <div className="fixed bottom-20 left-4 right-4 z-50 md:left-auto md:bottom-4 md:right-4 md:w-96 transition-all duration-300">
+            <div className="bg-background/90 backdrop-blur-md border border-primary/20 p-4 rounded-xl shadow-2xl relative overflow-hidden group">
 
                 {/* Matrix/Scanline Effect Overlay */}
-                <div className="absolute inset-0 pointer-events-none opacity-10 bg-[linear-gradient(transparent_0%,rgba(34,197,94,0.1)_50%,transparent_50%)] bg-[length:100%_4px]" />
+                <div className="absolute inset-0 pointer-events-none opacity-10 bg-[linear-gradient(transparent_0%,hsla(var(--primary),0.15)_50%,transparent_50%)] bg-[length:100%_4px]" />
 
                 <button
                     onClick={handleDismiss}
                     aria-label="Dismiss install prompt"
-                    className="absolute top-2 right-2 p-1 text-muted-foreground hover:text-foreground transition-colors"
+                    className="absolute top-2 right-2 inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                    <X className="w-4 h-4" />
+                    <X className="w-4 h-4" aria-hidden="true" />
                 </button>
 
-                <div className="flex items-start gap-4 pr-6">
+                <div className="flex items-start gap-4 pr-8">
                     <div className="bg-primary/10 p-3 rounded-lg flex-shrink-0">
-                        <Download className="w-6 h-6 text-primary animate-bounce" />
+                        <Download className="w-6 h-6 text-primary animate-bounce motion-reduce:animate-none" aria-hidden="true" />
                     </div>
                     <div>
                         <h3 className="font-bold text-lg leading-tight mb-1">

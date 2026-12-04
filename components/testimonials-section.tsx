@@ -11,10 +11,10 @@ export function TestimonialsSection() {
             <div className="space-y-6">
                 <div className="flex items-center gap-3">
                     <div className="p-2 rounded-lg bg-primary/10">
-                        <Quote className="w-5 h-5 text-primary" />
+                        <Quote className="w-5 h-5 text-primary" aria-hidden="true" />
                     </div>
                     <div>
-                        <h3 className="text-lg font-bold">What People Say</h3>
+                        <h2 className="text-lg font-bold">What People Say</h2>
                         <p className="text-sm text-muted-foreground">Feedback from colleagues and collaborators</p>
                     </div>
                 </div>

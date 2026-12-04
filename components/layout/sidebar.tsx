@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { useState, useSyncExternalStore } from "react"
+import { useSyncExternalStore } from "react"
 import { Button } from "@/components/ui/button"
 import { useTheme } from "next-themes"
 import { siteConfig } from "@/config/site"
@@ -19,19 +19,29 @@ interface SidebarProps {
 }
 
 const emptySubscribe = () => () => {}
+const SIDEBAR_EVENT = "sidebar-collapsed-change"
+
+function subscribeCollapsed(callback: () => void) {
+    window.addEventListener("storage", callback)
+    window.addEventListener(SIDEBAR_EVENT, callback)
+    return () => {
+        window.removeEventListener("storage", callback)
+        window.removeEventListener(SIDEBAR_EVENT, callback)
+    }
+}
+
+function getCollapsedSnapshot() {
+    return localStorage.getItem("sidebar-collapsed") === "true"
+}
 
 export function Sidebar({ className }: SidebarProps) {
     const pathname = usePathname()
     const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
-    const [isCollapsed, setIsCollapsed] = useState(() => {
-        if (typeof window === "undefined") return false
-        return localStorage.getItem("sidebar-collapsed") === "true"
-    })
+    const isCollapsed = useSyncExternalStore(subscribeCollapsed, getCollapsedSnapshot, () => false)
 
     const toggleCollapse = () => {
-        const newState = !isCollapsed
-        setIsCollapsed(newState)
-        localStorage.setItem("sidebar-collapsed", String(newState))
+        localStorage.setItem("sidebar-collapsed", String(!isCollapsed))
+        window.dispatchEvent(new Event(SIDEBAR_EVENT))
     }
 
     const { theme } = useTheme()
@@ -43,6 +53,10 @@ export function Sidebar({ className }: SidebarProps) {
                 return "Light Mode"
             case "dark":
                 return "Dark Mode"
+            case "abyss":
+                return "Abyss Mode"
+            case "paper":
+                return "Paper Mode"
             default:
                 return "Appearance"
         }
@@ -91,20 +105,26 @@ export function Sidebar({ className }: SidebarProps) {
                 </div>
             </div>
 
-            <div className="flex-1 px-4 py-2 flex flex-col justify-between overflow-y-auto overflow-x-hidden scrollbar-thin">
+            <nav aria-label="Sidebar navigation" className="flex-1 px-4 py-2 flex flex-col justify-between overflow-y-auto overflow-x-hidden scrollbar-thin">
                 {/* Top Section: Portfolio */}
                 <div className="flex flex-col gap-2">
                     {siteConfig.sidebarNav.portfolio.map((item) => {
                         const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`))
                         const badge = (item as { badge?: string }).badge
                         return (
-                            <Link key={item.href} href={item.href}>
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                aria-current={isActive ? "page" : undefined}
+                                aria-label={isCollapsed ? item.title : undefined}
+                                className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            >
                                 <div
                                     className={cn(
                                         "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group relative overflow-hidden",
                                         isActive
                                             ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                                            : "hover:bg-primary/10 hover:text-primary text-muted-foreground hover:shadow-[0_0_20px_hsla(142,70%,50%,0.2)]",
+                                            : "hover:bg-primary/10 hover:text-primary text-muted-foreground hover:shadow-[0_0_20px_hsla(var(--primary),0.2)]",
                                         isCollapsed && "justify-center px-2"
                                     )}
                                     title={isCollapsed ? item.title : undefined}
@@ -116,7 +136,7 @@ export function Sidebar({ className }: SidebarProps) {
                                                 {item.title}
                                             </span>
                                             {badge && (
-                                                <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 text-[10px] font-bold uppercase tracking-wider border border-emerald-500/20">
+                                                <span className="px-1.5 py-0.5 rounded-md bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider border border-primary/20">
                                                     {badge}
                                                 </span>
                                             )}
@@ -143,13 +163,19 @@ export function Sidebar({ className }: SidebarProps) {
                     {siteConfig.sidebarNav.content.map((item) => {
                         const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`))
                         return (
-                            <Link key={item.href} href={item.href}>
+                            <Link
+                                key={item.href}
+                                href={item.href}
+                                aria-current={isActive ? "page" : undefined}
+                                aria-label={isCollapsed ? item.title : undefined}
+                                className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            >
                                 <div
                                     className={cn(
                                         "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group relative overflow-hidden",
                                         isActive
                                             ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                                            : "hover:bg-primary/10 hover:text-primary text-muted-foreground hover:shadow-[0_0_20px_hsla(142,70%,50%,0.2)]",
+                                            : "hover:bg-primary/10 hover:text-primary text-muted-foreground hover:shadow-[0_0_20px_hsla(var(--primary),0.2)]",
                                         isCollapsed && "justify-center px-2"
                                     )}
                                     title={isCollapsed ? item.title : undefined}
@@ -170,7 +196,7 @@ export function Sidebar({ className }: SidebarProps) {
                         )
                     })}
                 </div>
-            </div>
+            </nav>
 
             <div className={cn("p-6 border-t border-border", isCollapsed && "p-4")}>
                 <div className={cn("flex items-center rounded-xl bg-secondary/50", isCollapsed ? "justify-center p-2" : "justify-between p-4")}>

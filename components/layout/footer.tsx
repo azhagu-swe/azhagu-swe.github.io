@@ -24,13 +24,13 @@ export function Footer() {
 
                     {/* Quick Links */}
                     <div className="space-y-4">
-                        <h4 className="font-semibold text-sm tracking-widest uppercase text-muted-foreground">Navigate</h4>
-                        <nav className="flex flex-col gap-2">
+                        <h3 className="font-semibold text-sm tracking-widest uppercase text-muted-foreground">Navigate</h3>
+                        <nav aria-label="Footer navigation" className="flex flex-col gap-1">
                             {siteConfig.mainNav.map((item) => (
                                 <Link
                                     key={item.href}
                                     href={item.href}
-                                    className="text-sm font-medium hover:text-primary transition-colors w-fit"
+                                    className="text-sm font-medium py-1.5 rounded-sm hover:text-primary transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 >
                                     {item.title}
                                 </Link>
@@ -40,23 +40,23 @@ export function Footer() {
 
                     {/* Socials & CTA */}
                     <div className="space-y-4">
-                        <h4 className="font-semibold text-sm tracking-widest uppercase text-muted-foreground">Connect</h4>
-                        <div className="flex flex-wrap gap-4">
+                        <h3 className="font-semibold text-sm tracking-widest uppercase text-muted-foreground">Connect</h3>
+                        <div className="flex flex-wrap gap-3">
                             {SOCIAL_LINKS.map((link) => (
                                 <Link
                                     key={link.platform}
                                     href={link.link}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="p-2 rounded-full bg-secondary/50 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-                                    aria-label={link.platform}
+                                    className="p-2.5 rounded-full bg-secondary/50 hover:bg-primary hover:text-primary-foreground transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                    aria-label={`${link.platform} (opens in new tab)`}
                                 >
                                     <BrandIcon icon={link.icon} className="w-5 h-5" />
                                 </Link>
                             ))}
                         </div>
                         <div className="flex flex-col gap-2 pt-2">
-                            <Link href="/contact" className="inline-flex h-9 items-center justify-center rounded-md bg-secondary/50 px-4 text-sm font-medium transition-colors hover:bg-primary hover:text-primary-foreground">
+                            <Link href="/contact" className="inline-flex h-10 items-center justify-center rounded-md bg-secondary/50 px-4 text-sm font-medium transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                                 Let&apos;s Connect
                             </Link>
                         </div>
@@ -72,7 +72,7 @@ export function Footer() {
                     <p>
                         &copy; {currentYear} {siteConfig.name}. All rights reserved.
                         <span className="mx-2 text-border">|</span>
-                        <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+                        <Link href="/privacy" className="py-1 rounded-sm hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Privacy Policy</Link>
                     </p>
                     <div className="flex items-center gap-2">
                         <span>Designed & Built with ❤️</span>
