@@ -36,6 +36,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Generate Velite content & types
+        run: npx velite
+
       - name: Lint & Typecheck
         run: |
           npm run lint
