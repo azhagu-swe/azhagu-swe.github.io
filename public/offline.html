@@ -6,9 +6,10 @@
     <title>Offline | Alagappan P Portfolio</title>
     <style>
         :root {
-            --primary: 142.1 70.6% 45.3%;
-            --background: 240 10% 3.9%;
+            --background: 150 100% 2%;
             --foreground: 0 0% 98%;
+            --primary: 142 70% 50%;
+            --primary-foreground: 150 100% 2%;
         }
         body {
             background-color: hsl(var(--background));
@@ -24,7 +25,7 @@
         }
         .container {
             padding: 2rem;
-            border: 1px solid hsla(var(--primary), 0.2);
+            border: 1px solid hsl(var(--primary) / 0.2);
             border-radius: 1rem;
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(10px);
@@ -44,13 +45,17 @@
         }
         .btn {
             background-color: hsl(var(--primary));
-            color: white;
+            color: hsl(var(--primary-foreground));
             padding: 0.75rem 1.5rem;
             border-radius: 0.5rem;
             text-decoration: none;
             font-weight: 600;
             transition: all 0.2s;
             display: inline-block;
+        }
+        .btn:focus-visible {
+            outline: 2px solid hsl(var(--primary));
+            outline-offset: 2px;
         }
         .btn:hover {
             opacity: 0.9;
