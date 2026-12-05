@@ -18,7 +18,7 @@ interface SidebarProps {
     onClose?: () => void
 }
 
-const emptySubscribe = () => () => {}
+const emptySubscribe = () => () => { }
 const SIDEBAR_EVENT = "sidebar-collapsed-change"
 
 function subscribeCollapsed(callback: () => void) {
@@ -74,15 +74,14 @@ export function Sidebar({ className }: SidebarProps) {
             <Button
                 variant="ghost"
                 size="icon"
-                className="absolute -right-4 top-6 z-50 h-8 w-8 rounded-full border border-border bg-background shadow-md hover:bg-primary/10 text-primary hover:text-primary hidden lg:flex after:content-[''] after:absolute after:-inset-2 after:rounded-full"
+                className="absolute right-0 top-6 z-50 h-8 w-5 md:h-8 md:w-5 rounded-l-full rounded-r-none border border-r-0 border-border bg-card shadow-md hover:bg-secondary text-primary hover:text-primary hidden lg:flex after:content-[''] after:absolute after:-inset-2 after:rounded-l-full"
                 onClick={toggleCollapse}
                 aria-label={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
             >
                 {isCollapsed ? (
-                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ChevronRight className="h-3.5 w-3.5 translate-x-0.5" aria-hidden="true" />
                 ) : (
-                    <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
+                    <ChevronLeft className="h-3.5 w-3.5 " aria-hidden="true" />)}
             </Button>
 
             <div className={cn("p-6 flex items-center", isCollapsed ? "justify-center" : "justify-start")}>
@@ -94,6 +93,8 @@ export function Sidebar({ className }: SidebarProps) {
                             alt="Logo"
                             width={32}
                             height={32}
+                            decoding="async"
+                            fetchPriority="low"
                             className="w-8 h-8 object-cover"
                         />
                     </div>

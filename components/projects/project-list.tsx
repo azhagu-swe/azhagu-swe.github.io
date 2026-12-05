@@ -3,7 +3,6 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { LazyMotion, MotionConfig, domAnimation, m, AnimatePresence } from "framer-motion"
 import { Post } from "@/lib/types"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -43,8 +42,6 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
             </div>
 
             {/* Grid */}
-            <MotionConfig reducedMotion="user">
-            <LazyMotion features={domAnimation} strict>
                 {filteredProjects.length === 0 ? (
                     <div
                         role="status"
@@ -63,15 +60,8 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                     </div>
                 ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <AnimatePresence>
                         {filteredProjects.map((project, idx) => (
-                            <m.div
-                                key={project.slug}
-                                initial={{ opacity: 0, scale: 0.96 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.96 }}
-                                transition={{ duration: 0.2 }}
-                            >
+                            <div key={project.slug}>
                                 <Link
                                     href={`/projects/${project.slug}`}
                                     className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -119,13 +109,10 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                                     </Card>
                                 </MatrixWrapper>
                             </Link>
-                        </m.div>
+                        </div>
                     ))}
-                </AnimatePresence>
             </div>
             )}
-        </LazyMotion>
-        </MotionConfig>
         </div>
     )
 }

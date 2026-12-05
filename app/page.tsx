@@ -30,7 +30,8 @@ export default async function Home() {
       </div>
 
       {/* Power Stats Grid - Psychology: Large numbers = authority */}
-      <section aria-label="Key impact metrics" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <section aria-labelledby="key-impact-heading" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <h2 id="key-impact-heading" className="sr-only">Key Impact Metrics</h2>
         <StatsCard
           title="API Latency Reduced"
           value={powerStats.latencyReduction}
@@ -64,7 +65,10 @@ export default async function Home() {
       </section>
 
       {/* Main Dashboard Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div
+        className="grid grid-cols-1 lg:grid-cols-3 gap-6"
+        style={{ contentVisibility: "auto", containIntrinsicSize: "auto 600px" }}
+      >
         {/* Main Content Area (2 cols) */}
         <div className="lg:col-span-2 flex flex-col gap-6">
           <RecentWorkList />
@@ -78,7 +82,7 @@ export default async function Home() {
           <ActivityGraph summary={githubActivity} />
 
           {/* Quick Actions with Enhanced Styling */}
-          <MatrixWrapper className="rounded-2xl border border-border/50 bg-card/30 p-6 backdrop-blur-md h-fit">
+          <MatrixWrapper className="rounded-2xl border border-border/50 bg-card/80 p-6 h-fit">
             <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
               <span className="p-1.5 rounded-lg bg-primary/10" aria-hidden="true">
                 <svg className="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">

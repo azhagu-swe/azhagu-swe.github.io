@@ -11,9 +11,8 @@ export function HeroSection() {
     return (
         <section className="flex flex-col gap-8" aria-label="Introduction">
             {/* Availability Banner */}
-            <div className="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-primary/10 border border-primary/30 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-primary/10 border border-primary/30">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
-                    <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                 </span>
                 <span className="text-sm font-medium text-primary">
@@ -61,11 +60,11 @@ export function HeroSection() {
                         >
                             <span className="relative z-10">Hire Me for Your Next Project</span>
                             <ArrowRight className="relative z-10 w-4 h-4 transition-transform group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0" aria-hidden="true" />
-                            <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent/50 to-primary bg-[length:200%_100%] animate-[shimmer_2s_infinite] motion-reduce:animate-none" />
+                            <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent/40 to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </Link>
                         <Link
                             href="/projects"
-                            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-primary/40 bg-background/50 px-8 text-base font-semibold shadow-sm backdrop-blur-sm transition-all hover:scale-[1.02] motion-reduce:hover:scale-100 hover:bg-primary/10 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-primary/40 bg-background/85 px-8 text-base font-semibold shadow-sm transition-all hover:scale-[1.02] motion-reduce:hover:scale-100 hover:bg-primary/10 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                         >
                             <FolderOpen className="w-4 h-4" aria-hidden="true" />
                             View My Work
@@ -83,7 +82,7 @@ export function HeroSection() {
                 {/* Profile Image — immediately visible for optimal mobile LCP */}
                 <div className="px-6 py-4 overflow-hidden sm:overflow-visible max-w-full">
                     <div className="relative group">
-                        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/40 via-accent/30 to-primary/40 blur-3xl opacity-50 group-hover:opacity-70 transition-opacity duration-500 motion-reduce:transition-none" />
+                        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/35 via-accent/25 to-primary/35 blur-2xl opacity-50 group-hover:opacity-70 transition-opacity duration-500 motion-reduce:transition-none" />
 
                         <div className="relative w-56 h-56 md:w-80 md:h-80 shrink-0 overflow-hidden rounded-full border-4 border-primary/60 shadow-2xl shadow-primary/30 transition-all duration-500 group-hover:scale-105 motion-reduce:group-hover:scale-100 motion-reduce:transition-none group-hover:shadow-primary/50 group-hover:border-primary">
                             <Image
@@ -96,7 +95,7 @@ export function HeroSection() {
                                 sizes="(max-width: 768px) 224px, 320px"
                             />
 
-                            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-full w-full bg-gradient-to-b from-transparent via-primary/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 animate-scan motion-reduce:animate-none" style={{ backgroundSize: '100% 200%' }} />
+                            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-full w-full bg-gradient-to-b from-transparent via-primary/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-hover:animate-scan motion-reduce:animate-none" style={{ backgroundSize: '100% 200%' }} />
 
                             <div aria-hidden="true" className="absolute inset-0 opacity-10 pointer-events-none" style={{
                                 backgroundImage: 'linear-gradient(transparent 50%, rgba(0, 0, 0, 0.5) 50%)',
@@ -104,10 +103,10 @@ export function HeroSection() {
                             }} />
                         </div>
 
-                        <div aria-hidden="true" className="absolute -inset-4 rounded-full border-2 border-primary/30 border-t-primary/70 w-[calc(100%+32px)] h-[calc(100%+32px)] animate-[spin_8s_linear_infinite] motion-reduce:animate-none" />
-                        <div aria-hidden="true" className="absolute -inset-8 rounded-full border border-primary/15 border-b-primary/50 w-[calc(100%+64px)] h-[calc(100%+64px)] animate-[spin_12s_linear_infinite_reverse] motion-reduce:animate-none" />
+                        <div aria-hidden="true" className="absolute -inset-4 rounded-full border-2 border-primary/30 border-t-primary/70 w-[calc(100%+32px)] h-[calc(100%+32px)] group-hover:animate-[spin_8s_linear_infinite] motion-reduce:animate-none" />
+                        <div aria-hidden="true" className="absolute -inset-8 rounded-full border border-primary/15 border-b-primary/50 w-[calc(100%+64px)] h-[calc(100%+64px)] group-hover:animate-[spin_12s_linear_infinite_reverse] motion-reduce:animate-none" />
 
-                        <div className="absolute -bottom-2 -right-2 md:bottom-4 md:right-0 px-4 py-2 rounded-xl bg-card border-2 border-primary/50 shadow-lg backdrop-blur-sm">
+                        <div className="absolute -bottom-2 -right-2 md:bottom-4 md:right-0 px-4 py-2 rounded-xl bg-card border-2 border-primary/50 shadow-lg">
                             <span className="text-xs font-bold text-primary tracking-tight">Full-Stack Developer @ INFOSYS</span>
                         </div>
                     </div>

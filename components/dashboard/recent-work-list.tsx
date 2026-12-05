@@ -29,7 +29,7 @@ const RECENT_WORKS = [
 
 export function RecentWorkList() {
     return (
-        <MatrixWrapper className="flex flex-col gap-4 rounded-2xl border border-border/50 bg-card/30 p-6 backdrop-blur-md">
+        <MatrixWrapper className="flex flex-col gap-4 rounded-2xl border border-border/50 bg-card/80 p-6">
             <div className="flex items-center justify-between">
                 <EliteText text="Recent Projects" as="h2" className="text-lg font-semibold" />
                 <Link

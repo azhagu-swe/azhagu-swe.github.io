@@ -32,6 +32,7 @@ const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-int
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
+  preload: false,
   variable: "--font-jetbrains-mono",
 });
 

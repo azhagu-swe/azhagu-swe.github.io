@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { LazyMotion, MotionConfig, domAnimation, m, AnimatePresence } from "framer-motion"
 import { Post } from "@/lib/types"
 import { Input } from "@/components/ui/input"
 import { Search, Terminal } from "lucide-react"
@@ -58,18 +57,10 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
                     </div>
                 </div>
 
-                <MotionConfig reducedMotion="user">
-                <LazyMotion features={domAnimation} strict>
-                    {/* Hero Section - Semantic */}
-                    <AnimatePresence>
-                        {heroPost && (
-                            <m.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, height: 0 }}
-                                className="w-full mb-12"
-                            >
-                                <Link href={`${basePath}/${heroPost.slug}`} className="block group relative overflow-hidden rounded-3xl border border-border bg-card shadow-2xl hover:border-primary/50 hover:shadow-[0_0_50px_hsla(var(--primary),0.1)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                {/* Hero Section - Semantic */}
+                    {heroPost && (
+                        <div className="w-full mb-12">
+                            <Link href={`${basePath}/${heroPost.slug}`} className="block group relative overflow-hidden rounded-3xl border border-border bg-card shadow-2xl hover:border-primary/50 hover:shadow-[0_0_50px_hsla(var(--primary),0.1)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                                     {/* Hero Background Art */}
                                     <div className="absolute inset-0 z-0">
                                         <div className="absolute inset-0 bg-gradient-to-r from-card via-card/90 to-transparent z-10" />
@@ -105,9 +96,8 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
                                         </div>
                                     </div>
                                 </Link>
-                            </m.div>
+                            </div>
                         )}
-                    </AnimatePresence>
 
                     {/* Bento Grid Header - Semantic */}
                     <div className="flex items-center justify-between border-b border-border pb-4 mb-6">
@@ -143,18 +133,14 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
 
                     {/* Empty State */}
                     {filteredPosts.length === 0 && (
-                        <m.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
+                        <div
                             role="status"
                             className="text-center py-20 px-4 border border-dashed border-border rounded-xl"
                         >
                             <Terminal className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" aria-hidden="true" />
                             <p className="font-mono text-muted-foreground">ERROR 404: NO_DATA_FOUND</p>
-                        </m.div>
+                        </div>
                     )}
-                </LazyMotion>
-                </MotionConfig>
             </div>
         </div>
     )

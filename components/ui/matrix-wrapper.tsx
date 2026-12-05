@@ -34,7 +34,7 @@ export function MatrixWrapper({ children, className, disableHover = false, ...pr
 
             {/* Active Scan Gradient */}
             <div
-                className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/10 to-transparent opacity-0 group-hover:opacity-100 animate-scan pointer-events-none z-0"
+                className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/10 to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-scan motion-reduce:animate-none pointer-events-none z-0"
                 style={{ backgroundSize: '100% 200%' }}
             />
         </div>

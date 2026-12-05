@@ -4,13 +4,15 @@ import { BrandIcon } from "@/components/icons"
 import { siteConfig } from "@/config/site"
 import { SOCIAL_LINKS } from "@/lib/data"
 
-import { NewsletterForm } from "@/components/newsletter-form"
 
 export function Footer() {
     const currentYear = new Date().getFullYear()
 
     return (
-        <footer className="w-full border-t border-border/50 bg-card/30 backdrop-blur-sm">
+        <footer
+            className="w-full border-t border-border/50 bg-card/80"
+            style={{ contentVisibility: "auto", containIntrinsicSize: "auto 380px" }}
+        >
             <div className="container max-w-7xl mx-auto px-4 py-8 md:py-12">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
                     {/* Brand */}
@@ -63,10 +65,7 @@ export function Footer() {
                         </div>
                     </div>
 
-                    {/* Newsletter */}
-                    <div className="space-y-4">
-                        <NewsletterForm />
-                    </div>
+
                 </div>
 
                 <div className="mt-8 pt-8 border-t border-border/30 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground font-mono">

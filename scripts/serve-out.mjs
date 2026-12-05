@@ -1,6 +1,7 @@
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 
 const port = Number(process.argv[2] || process.env.PORT || 3001);
 const outDir = path.resolve(process.cwd(), 'out');
@@ -35,6 +36,14 @@ function resolveFile(urlPath) {
         path.join(outDir, `${relative.replace(/\/+$/, '')}.html`),
     ];
 
+    if (relative.includes('__next.') && relative.endsWith('.txt')) {
+        const slashSegment = relative.replace(
+            /(__next\.[^/]+?)\.((?:\$[^/]+\.)*__[A-Z]+\.txt)$/,
+            (_, head, tail) => `${head}/${tail.replace(/\.(?=__[A-Z]+\.txt|\$)/g, '/')}`
+        );
+        candidates.push(path.join(outDir, slashSegment));
+    }
+
     for (const candidate of candidates) {
         if (!candidate.startsWith(outDir)) continue;
         if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
@@ -49,6 +58,18 @@ function resolveFile(urlPath) {
     return null;
 }
 
+const COMPRESSIBLE_EXTS = new Set([
+    '.html',
+    '.js',
+    '.mjs',
+    '.css',
+    '.json',
+    '.webmanifest',
+    '.xml',
+    '.txt',
+    '.svg',
+]);
+
 const server = http.createServer((req, res) => {
     const result = resolveFile(req.url || '/');
     if (!result) {
@@ -58,8 +79,22 @@ const server = http.createServer((req, res) => {
     }
 
     const ext = path.extname(result.filePath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const acceptEncoding = String(req.headers['accept-encoding'] || '');
+    const shouldGzip = COMPRESSIBLE_EXTS.has(ext) && /\bgzip\b/i.test(acceptEncoding);
+
+    if (shouldGzip) {
+        res.writeHead(result.status, {
+            'Content-Type': contentType,
+            'Content-Encoding': 'gzip',
+            'Vary': 'Accept-Encoding',
+        });
+        fs.createReadStream(result.filePath).pipe(zlib.createGzip()).pipe(res);
+        return;
+    }
+
     res.writeHead(result.status, {
-        'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+        'Content-Type': contentType,
     });
     fs.createReadStream(result.filePath).pipe(res);
 });

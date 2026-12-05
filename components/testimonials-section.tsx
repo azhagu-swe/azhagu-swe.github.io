@@ -22,7 +22,7 @@ export function TestimonialsSection() {
                 <div className="grid gap-4 md:grid-cols-2">
                     {testimonials.map((testimonial, idx) => (
                         <div key={idx} className="group relative">
-                            <div className="testimonial-glow p-6 rounded-2xl bg-card/50 border border-border/50 backdrop-blur-sm transition-all duration-300 hover:bg-card/70 hover:border-primary/30">
+                            <div className="testimonial-glow p-6 rounded-2xl bg-card/80 border border-border/50 transition-all duration-300 hover:bg-card hover:border-primary/30">
                                 <Quote className="w-8 h-8 text-primary/20 mb-3" />
 
                                 <p className="text-foreground/90 leading-relaxed mb-4 italic">

@@ -22,9 +22,6 @@ export function MobileNavSheet({ open, onOpenChange }: MobileNavSheetProps) {
                     <SheetTitle className="flex items-center gap-2 font-bold">
                         Azhagu.swe
                     </SheetTitle>
-                    <SheetDescription className="text-xs text-muted-foreground">
-                        Navigate through the portfolio sections.
-                    </SheetDescription>
                 </SheetHeader>
                 <nav aria-label="Mobile drawer navigation" className="flex flex-col gap-2 mt-8 px-1">
                     {siteConfig.mainNav.map((item) => {

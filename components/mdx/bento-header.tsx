@@ -15,9 +15,9 @@ interface BentoHeaderProps {
 
 export function BentoHeader({ title, date, readingTime, tags, description, icon, gradient }: BentoHeaderProps) {
     return (
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-card/50 backdrop-blur-xl shadow-2xl p-8 mb-10 group">
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-card/85 shadow-2xl p-8 mb-10 group">
             {/* Dynamic Background Gradient */}
-            <div className={cn("absolute inset-0 opacity-10 blur-3xl", gradient || "bg-primary")} />
+            <div className={cn("absolute inset-0 opacity-10 blur-2xl", gradient || "bg-primary")} />
 
             <div className="relative z-10 flex flex-col gap-6">
                 {tags && (

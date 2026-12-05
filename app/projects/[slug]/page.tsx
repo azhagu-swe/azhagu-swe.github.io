@@ -88,7 +88,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 {/* Left: Sticky Mockup (Cinematic) */}
                 <div className="relative hidden lg:flex flex-col justify-center items-center h-screen sticky top-0 bg-muted/20 border-r border-border p-10 overflow-hidden group">
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-50" />
-                    <div className="absolute inset-0 backdrop-blur-[100px] z-0" />
 
                     {/* Mockup Container */}
                     <div className="relative z-10 w-full max-w-lg aspect-video rounded-xl shadow-2xl border border-border overflow-hidden transform group-hover:scale-[1.02] transition-transform duration-700">
@@ -154,6 +153,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                                         alt={frontmatter.title}
                                         fill
                                         priority
+                                        fetchPriority="high"
                                         sizes="100vw"
                                         className="object-cover"
                                     />
