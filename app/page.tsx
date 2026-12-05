@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { FileText, Mail, PenLine, Rocket } from "lucide-react"
 import { HeroSection } from "@/components/hero-section"
 import { StatsCard } from "@/components/dashboard/stats-card"
 import { ActivityGraph } from "@/components/dashboard/activity-graph"
@@ -91,28 +92,28 @@ export default async function Home() {
                 href="/contact"
                 className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 hover:from-primary/20 hover:to-primary/10 transition-all border border-primary/20 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="text-2xl group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true">✉️</span>
+                <Mail className="w-5 h-5 text-primary group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true" />
                 <span className="text-xs font-semibold">Hire Me</span>
               </Link>
               <Link
                 href="/resume"
                 className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-primary/5 hover:bg-primary/10 transition-all border border-primary/10 hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="text-2xl group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true">📄</span>
+                <FileText className="w-5 h-5 text-primary group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true" />
                 <span className="text-xs font-medium">Interactive Resume</span>
               </Link>
               <Link
                 href="/projects"
                 className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-primary/5 hover:bg-primary/10 transition-all border border-primary/10 hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="text-2xl group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true">🚀</span>
+                <Rocket className="w-5 h-5 text-primary group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true" />
                 <span className="text-xs font-medium">Projects</span>
               </Link>
               <Link
                 href="/blog"
                 className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-primary/5 hover:bg-primary/10 transition-all border border-primary/10 hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <span className="text-2xl group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true">📝</span>
+                <PenLine className="w-5 h-5 text-primary group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true" />
                 <span className="text-xs font-medium">Blog</span>
               </Link>
             </div>

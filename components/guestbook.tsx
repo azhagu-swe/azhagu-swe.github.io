@@ -8,7 +8,7 @@ import { AlertTriangle } from "lucide-react"
 const Giscus = dynamic(() => import("@giscus/react"), {
     ssr: false,
     loading: () => (
-        <div className="py-12 text-center text-sm text-muted-foreground font-mono animate-pulse">
+        <div className="py-12 text-center text-sm text-muted-foreground font-mono animate-pulse motion-reduce:animate-none">
             Loading discussion thread...
         </div>
     ),
@@ -20,8 +20,9 @@ export function Guestbook() {
     const { theme, systemTheme } = useTheme()
     const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false)
 
+    const resolvedTheme = theme === "system" ? systemTheme : theme
     const giscusTheme = mounted
-        ? (theme === "system" ? systemTheme : theme) === "dark"
+        ? resolvedTheme === "dark" || resolvedTheme === "abyss"
             ? "transparent_dark"
             : "light"
         : "light"
@@ -34,8 +35,8 @@ export function Guestbook() {
     if (!REPO_ID || !CATEGORY_ID) {
         return (
             <section className="w-full max-w-4xl mx-auto">
-                <div className="rounded-2xl border border-yellow-500/20 bg-yellow-500/5 p-8 text-center">
-                    <AlertTriangle className="w-10 h-10 text-yellow-500 mx-auto mb-4" />
+                <div className="rounded-2xl border border-warning/30 bg-warning/10 p-8 text-center">
+                    <AlertTriangle className="w-10 h-10 text-warning mx-auto mb-4" aria-hidden="true" />
                     <h2 className="text-xl font-bold mb-2">Guestbook Configuration Required</h2>
                     <p className="text-muted-foreground mb-6">
                         To enable the Guestbook, you need to get your <strong>Repo ID</strong> and <strong>Category ID</strong> from Giscus.

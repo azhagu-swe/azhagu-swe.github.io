@@ -31,7 +31,7 @@ export default async function AboutPage() {
     const jsonLd = createPersonJsonLd(`${SITE_URL}/about`)
 
     return (
-        <div className="container pt-10 pb-0 max-w-5xl mx-auto space-y-16">
+        <div className="container px-4 pt-10 pb-0 max-w-5xl mx-auto space-y-16">
             <JsonLd data={jsonLd} />
             {/* Header Section */}
             <section className="space-y-4">

@@ -81,33 +81,35 @@ export function HeroSection() {
                 </div>
 
                 {/* Profile Image — immediately visible for optimal mobile LCP */}
-                <div className="relative group">
-                    <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/40 via-accent/30 to-primary/40 blur-3xl opacity-50 group-hover:opacity-70 transition-opacity duration-500" />
+                <div className="px-6 py-4 overflow-hidden sm:overflow-visible max-w-full">
+                    <div className="relative group">
+                        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/40 via-accent/30 to-primary/40 blur-3xl opacity-50 group-hover:opacity-70 transition-opacity duration-500 motion-reduce:transition-none" />
 
-                    <div className="relative w-56 h-56 md:w-80 md:h-80 shrink-0 overflow-hidden rounded-full border-4 border-primary/60 shadow-2xl shadow-primary/30 transition-all duration-500 group-hover:scale-105 motion-reduce:group-hover:scale-100 group-hover:shadow-primary/50 group-hover:border-primary">
-                        <Image
-                            src={images.profile}
-                            alt={name}
-                            fill
-                            priority
-                            fetchPriority="high"
-                            className="object-cover object-top transition-all duration-500 group-hover:scale-110 motion-reduce:group-hover:scale-100"
-                            sizes="(max-width: 768px) 224px, 320px"
-                        />
+                        <div className="relative w-56 h-56 md:w-80 md:h-80 shrink-0 overflow-hidden rounded-full border-4 border-primary/60 shadow-2xl shadow-primary/30 transition-all duration-500 group-hover:scale-105 motion-reduce:group-hover:scale-100 motion-reduce:transition-none group-hover:shadow-primary/50 group-hover:border-primary">
+                            <Image
+                                src={images.profile}
+                                alt={name}
+                                fill
+                                priority
+                                fetchPriority="high"
+                                className="object-cover object-top transition-all duration-500 group-hover:scale-110 motion-reduce:group-hover:scale-100 motion-reduce:transition-none"
+                                sizes="(max-width: 768px) 224px, 320px"
+                            />
 
-                        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-full w-full bg-gradient-to-b from-transparent via-primary/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 animate-scan motion-reduce:animate-none" style={{ backgroundSize: '100% 200%' }} />
+                            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-full w-full bg-gradient-to-b from-transparent via-primary/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 animate-scan motion-reduce:animate-none" style={{ backgroundSize: '100% 200%' }} />
 
-                        <div aria-hidden="true" className="absolute inset-0 opacity-10 pointer-events-none" style={{
-                            backgroundImage: 'linear-gradient(transparent 50%, rgba(0, 0, 0, 0.5) 50%)',
-                            backgroundSize: '100% 4px'
-                        }} />
-                    </div>
+                            <div aria-hidden="true" className="absolute inset-0 opacity-10 pointer-events-none" style={{
+                                backgroundImage: 'linear-gradient(transparent 50%, rgba(0, 0, 0, 0.5) 50%)',
+                                backgroundSize: '100% 4px'
+                            }} />
+                        </div>
 
-                    <div aria-hidden="true" className="absolute -inset-4 rounded-full border-2 border-primary/30 border-t-primary/70 w-[calc(100%+32px)] h-[calc(100%+32px)] animate-[spin_8s_linear_infinite] motion-reduce:animate-none" />
-                    <div aria-hidden="true" className="absolute -inset-8 rounded-full border border-primary/15 border-b-primary/50 w-[calc(100%+64px)] h-[calc(100%+64px)] animate-[spin_12s_linear_infinite_reverse] motion-reduce:animate-none" />
+                        <div aria-hidden="true" className="absolute -inset-4 rounded-full border-2 border-primary/30 border-t-primary/70 w-[calc(100%+32px)] h-[calc(100%+32px)] animate-[spin_8s_linear_infinite] motion-reduce:animate-none" />
+                        <div aria-hidden="true" className="absolute -inset-8 rounded-full border border-primary/15 border-b-primary/50 w-[calc(100%+64px)] h-[calc(100%+64px)] animate-[spin_12s_linear_infinite_reverse] motion-reduce:animate-none" />
 
-                    <div className="absolute -bottom-2 -right-2 md:bottom-4 md:right-0 px-4 py-2 rounded-xl bg-card border-2 border-primary/50 shadow-lg backdrop-blur-sm">
-                        <span className="text-xs font-bold text-primary tracking-tight">Full-Stack Developer @ INFOSYS</span>
+                        <div className="absolute -bottom-2 -right-2 md:bottom-4 md:right-0 px-4 py-2 rounded-xl bg-card border-2 border-primary/50 shadow-lg backdrop-blur-sm">
+                            <span className="text-xs font-bold text-primary tracking-tight">Full-Stack Developer @ INFOSYS</span>
+                        </div>
                     </div>
                 </div>
             </div>

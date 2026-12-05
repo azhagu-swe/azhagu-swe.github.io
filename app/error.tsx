@@ -18,14 +18,14 @@ export default function Error({
 
     return (
         <div className="flex h-[80vh] flex-col items-center justify-center space-y-6 text-center px-4">
-            <h1 className="text-4xl font-extrabold tracking-tight text-destructive md:text-6xl animate-pulse">
+            <h1 className="text-4xl font-extrabold tracking-tight text-destructive md:text-6xl animate-pulse motion-reduce:animate-none">
                 Something went wrong!
             </h1>
             <div className="space-y-2 max-w-[600px]">
                 <p className="text-muted-foreground text-lg">
                     We apologize for the inconvenience. An unexpected error has occurred.
                 </p>
-                <p className="text-sm text-muted-foreground/80 font-mono bg-muted p-2 rounded-md mx-auto w-fit max-w-full overflow-hidden text-ellipsis whitespace-nowrap">
+                <p className="text-sm text-muted-foreground font-mono bg-muted p-2 rounded-md mx-auto w-fit max-w-full overflow-hidden text-ellipsis whitespace-nowrap">
                     {error.message || "Unknown Error"}
                 </p>
             </div>

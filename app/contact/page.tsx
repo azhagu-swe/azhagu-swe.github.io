@@ -1,6 +1,6 @@
 import { CONTACT_DATA, HERO_DATA } from "@/lib/data"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Handshake, Mail } from "lucide-react"
+import { CheckCircle2, Handshake, Mail, Rocket, Zap } from "lucide-react"
 import { BrandIcon } from "@/components/icons"
 import { Metadata } from "next"
 import Link from "next/link"
@@ -19,16 +19,17 @@ export default function ContactPage() {
     const availability = HERO_DATA.availability
 
     return (
-        <div className="container py-10 max-w-4xl mx-auto min-h-[80vh] flex flex-col justify-center">
+        <div className="container px-4 py-10 max-w-4xl mx-auto min-h-[80vh] flex flex-col justify-center">
 
             {/* Scarcity Banner - Psychology: Limited availability signals high demand */}
             <div className="mb-8 p-4 rounded-xl bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 border border-primary/20 flex items-center justify-center gap-3">
-                <span className="relative flex h-3 w-3" aria-hidden="true">
+                <span className="relative flex h-3 w-3 shrink-0" aria-hidden="true">
                     <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
                 </span>
                 <span className="text-sm font-medium">
-                    🚀 <span className="text-primary font-semibold">{availability?.message}</span> • {availability?.period} — selective to ensure every team gets my full attention
+                    <Rocket className="w-4 h-4 text-primary inline mr-1.5 -mt-0.5" aria-hidden="true" />
+                    <span className="text-primary font-semibold">{availability?.message}</span> • {availability?.period} — selective to ensure every team gets my full attention
                 </span>
             </div>
 
@@ -47,13 +48,14 @@ export default function ContactPage() {
 
                         {/* Response Time Badge - Psychology: Reduces anxiety, builds trust */}
                         <div className="flex items-center gap-3 mt-4">
-                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-emerald-500/10 to-green-500/10 border border-emerald-500/30">
-                                <span className="relative flex h-2 w-2">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/30">
+                                <span className="relative flex h-2 w-2" aria-hidden="true">
+                                    <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                                 </span>
-                                <span className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
-                                    ⚡ Usually responds within 24 hours
+                                <span className="text-sm font-medium text-primary inline-flex items-center gap-1.5">
+                                    <Zap className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                    Usually responds within 24 hours
                                 </span>
                             </div>
                         </div>
@@ -62,26 +64,32 @@ export default function ContactPage() {
                     {/* How We'll Work Together - Psychology: Consultant framing */}
                     <div className="p-5 rounded-xl bg-card/50 border border-border/50 space-y-4">
                         <h3 className="font-semibold flex items-center gap-2">
-                            <Handshake className="w-5 h-5 text-primary" />
+                            <Handshake className="w-5 h-5 text-primary" aria-hidden="true" />
                             How We&apos;ll Work Together
                         </h3>
                         <div className="space-y-3 text-sm">
                             <div className="flex items-start gap-3">
-                                <span className="p-1 rounded bg-primary/10 text-primary shrink-0">✅</span>
+                                <span className="p-1 rounded bg-primary/10 text-primary shrink-0">
+                                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                                </span>
                                 <div>
                                     <span className="font-medium">Discovery Call</span>
                                     <span className="text-muted-foreground"> (30 min): Understand your system&apos;s bottlenecks</span>
                                 </div>
                             </div>
                             <div className="flex items-start gap-3">
-                                <span className="p-1 rounded bg-primary/10 text-primary shrink-0">✅</span>
+                                <span className="p-1 rounded bg-primary/10 text-primary shrink-0">
+                                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                                </span>
                                 <div>
                                     <span className="font-medium">Proposal</span>
                                     <span className="text-muted-foreground"> (48 hrs): Custom architecture plan with performance projections</span>
                                 </div>
                             </div>
                             <div className="flex items-start gap-3">
-                                <span className="p-1 rounded bg-primary/10 text-primary shrink-0">✅</span>
+                                <span className="p-1 rounded bg-primary/10 text-primary shrink-0">
+                                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                                </span>
                                 <div>
                                     <span className="font-medium">Delivery</span>
                                     <span className="text-muted-foreground"> (Agile sprints): Bi-weekly demos, always shippable</span>
