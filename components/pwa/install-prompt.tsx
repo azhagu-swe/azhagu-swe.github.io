@@ -75,14 +75,14 @@ export function InstallPrompt() {
                 <button
                     onClick={handleDismiss}
                     aria-label="Dismiss install prompt"
-                    className="absolute top-2 right-2 inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="absolute top-1.5 right-1.5 inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                     <X className="w-4 h-4" aria-hidden="true" />
                 </button>
 
                 <div className="flex items-start gap-4 pr-8">
                     <div className="bg-primary/10 p-3 rounded-lg flex-shrink-0">
-                        <Download className="w-6 h-6 text-primary animate-bounce motion-reduce:animate-none" aria-hidden="true" />
+                        <Download className="w-6 h-6 text-primary" aria-hidden="true" />
                     </div>
                     <div>
                         <h3 className="font-bold text-lg leading-tight mb-1">

@@ -18,7 +18,7 @@ export function ResumeView({ markdown }: { markdown: string }) {
     };
 
     return (
-        <div className="container max-w-4xl mx-auto py-10 print:py-0 print:max-w-none">
+        <div className="container max-w-4xl mx-auto px-4 py-10 print:px-0 print:py-0 print:max-w-none">
             {/* Print & AI Copy Controls (Hidden when printing) */}
             <div className="flex flex-wrap justify-end items-center gap-3 mb-8 print:hidden">
                 <CopyMarkdownButton markdown={markdown} />
@@ -44,20 +44,20 @@ export function ResumeView({ markdown }: { markdown: string }) {
                                 {HERO_DATA.description}
                             </p>
                         </div>
-                        <div className="flex flex-col gap-2 text-sm text-muted-foreground print:text-black print:text-xs text-right">
+                        <div className="flex flex-col gap-2 text-sm text-muted-foreground print:text-black print:text-xs text-left sm:text-right print:text-right">
                             {CONTACT_DATA.socialLinks.map((link) => (
                                 <a
                                     key={link.platform}
                                     href={link.link}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="hover:text-primary transition-colors flex items-center justify-end gap-2 print:text-black print:underline"
+                                    className="hover:text-primary transition-colors flex items-center justify-start sm:justify-end print:justify-end gap-2 print:text-black print:underline"
                                 >
                                     {link.username}
                                     <BrandIcon icon={link.icon} className="w-4 h-4 print:text-gray-700" />
                                 </a>
                             ))}
-                            <div className="flex items-center justify-end gap-2">
+                            <div className="flex items-center justify-start sm:justify-end print:justify-end gap-2">
                                 India
                                 <MapPin className="w-4 h-4 print:text-gray-700" />
                             </div>

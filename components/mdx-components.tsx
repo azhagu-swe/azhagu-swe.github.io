@@ -51,7 +51,7 @@ export const components = {
     h1: ({ className, ...props }: ComponentPropsWithoutRef<"h1">) => (
         <h1
             className={cn(
-                "mt-8 mb-4 scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/70",
+                "mt-8 mb-4 scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl text-foreground",
                 className
             )}
             {...props}
@@ -60,7 +60,7 @@ export const components = {
     h2: ({ className, ...props }: ComponentPropsWithoutRef<"h2">) => (
         <h2
             className={cn(
-                "mt-12 mb-4 scroll-m-20 pb-2 text-3xl font-bold tracking-tight first:mt-0 text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/80",
+                "mt-12 mb-4 scroll-m-20 pb-2 text-3xl font-bold tracking-tight first:mt-0 text-foreground",
                 className
             )}
             {...props}
@@ -77,7 +77,7 @@ export const components = {
     ),
     p: ({ className, ...props }: ComponentPropsWithoutRef<"p">) => (
         <p
-            className={cn("leading-loose [&:not(:first-child)]:mt-6 text-lg text-muted-foreground/90", className)}
+            className={cn("leading-loose [&:not(:first-child)]:mt-6 text-lg text-foreground/90", className)}
             {...props}
         />
     ),

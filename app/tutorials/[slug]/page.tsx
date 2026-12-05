@@ -111,15 +111,15 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
                     tags={frontmatter.tags}
                     description={frontmatter.description}
                     icon="lucide:terminal"
-                    gradient="bg-emerald-500"
+                    gradient="bg-primary"
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-                    <main className="md:col-span-12">
-                        <div className="prose dark:prose-invert max-w-none prose-pre:bg-neutral-950 prose-pre:border prose-pre:border-emerald-500/20 prose-pre:rounded-xl prose-pre:shadow-2xl">
+                    <article className="md:col-span-12">
+                        <div className="prose dark:prose-invert max-w-none prose-pre:border prose-pre:border-border prose-pre:rounded-xl prose-pre:shadow-2xl">
                             <CustomMDX mdxKey={`tutorials/${slug}`} />
                         </div>
-                    </main>
+                    </article>
                 </div>
 
                 {/* Step-by-Step Navigation Footer */}
@@ -138,13 +138,13 @@ export default async function TutorialPage({ params }: TutorialPageProps) {
                         </Button>
                     )}
                     {nextTutorial ? (
-                        <Button asChild className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-500/20">
+                        <Button asChild className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20">
                             <Link href={`/tutorials/${nextTutorial.slug}`}>
                                 {nextTutorial.frontmatter.title} <ChevronRight className="w-4 h-4" />
                             </Link>
                         </Button>
                     ) : (
-                        <Button asChild className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-500/20">
+                        <Button asChild className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20">
                             <Link href="/projects">
                                 Explore Projects <ChevronRight className="w-4 h-4" />
                             </Link>

@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react"
+import { cn } from "@/lib/utils"
 import { MatrixWrapper } from "@/components/ui/matrix-wrapper"
 import { EliteText } from "@/components/ui/elite-text"
 import { BrandIcon } from "@/components/icons"
@@ -42,15 +43,15 @@ export function ActivityGraph({ summary = DEFAULT_SUMMARY }: { summary?: GitHubW
                         <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
                         <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary" />
                     </span>
-                    <span className="text-[10px] font-medium text-primary">Live</span>
+                    <span className="text-xs font-medium text-primary">Live</span>
                 </div>
             </div>
 
             {/* Stats Row */}
-            <div className="flex gap-6 mb-6">
+            <div className="flex gap-6 mb-8">
                 <div>
                     <div className="text-2xl font-bold text-foreground">{totalContributions}</div>
-                    <div className="text-[10px] text-muted-foreground uppercase tracking-wider">This Quarter</div>
+                    <div className="text-xs text-muted-foreground uppercase tracking-wider">This Quarter</div>
                 </div>
                 <a
                     href={`https://github.com/${GITHUB_USERNAME}`}
@@ -79,12 +80,21 @@ export function ActivityGraph({ summary = DEFAULT_SUMMARY }: { summary?: GitHubW
                             tabIndex={0}
                             aria-label={`${data.week}: ${data.contributions} events`}
                             style={{ height: `${height}%` }}
-                            className="flex-1 bg-primary/35 hover:bg-primary/65 focus-visible:bg-primary/70 rounded-t transition-colors cursor-pointer group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="flex-1 bg-primary/35 hover:bg-primary/65 focus-visible:bg-primary/70 rounded-t transition-colors cursor-pointer group/bar relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             title={`${data.week}: ${data.contributions} events`}
                         >
-                            <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity pointer-events-none">
-                                <div className="bg-foreground text-background text-[10px] px-2 py-1 rounded whitespace-nowrap font-medium">
-                                    {data.contributions}
+                            <div
+                                className={cn(
+                                    "absolute bottom-full mb-1.5 z-20 opacity-0 group-hover/bar:opacity-100 group-focus-visible/bar:opacity-100 transition-opacity pointer-events-none",
+                                    idx === 0
+                                        ? "left-0"
+                                        : idx === weeklyData.length - 1
+                                          ? "right-0"
+                                          : "left-1/2 -translate-x-1/2"
+                                )}
+                            >
+                                <div className="bg-foreground text-background text-xs px-2 py-1 rounded whitespace-nowrap font-medium shadow-md">
+                                    {data.week}: {data.contributions}
                                 </div>
                             </div>
                         </div>
@@ -93,13 +103,32 @@ export function ActivityGraph({ summary = DEFAULT_SUMMARY }: { summary?: GitHubW
             </div>
 
             {/* Week Labels */}
-            <div className="flex gap-2 mt-2">
+            <div className="flex gap-2 mt-2" aria-hidden="true">
                 {weeklyData.filter((_, i) => i % 3 === 0).map((data, idx) => (
-                    <div key={idx} className="flex-1 text-[9px] text-muted-foreground text-center">
+                    <div key={idx} className="flex-1 text-xs text-muted-foreground text-center">
                         {data.week}
                     </div>
                 ))}
             </div>
+
+            {/* Screen-reader Summary Table */}
+            <table className="sr-only">
+                <caption>Weekly GitHub activity summary ({totalContributions} total this quarter)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Week</th>
+                        <th scope="col">Events</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {weeklyData.map((data) => (
+                        <tr key={data.week}>
+                            <td>{data.week}</td>
+                            <td>{data.contributions}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
         </MatrixWrapper>
     )
 }

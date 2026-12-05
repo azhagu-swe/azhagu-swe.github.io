@@ -15,7 +15,7 @@ export function MDXImage({
     const parsedHeight = typeof height === "number" ? height : Number(height) || 675
 
     return (
-        <div className="relative my-8 rounded-lg overflow-hidden border border-border shadow-lg bg-muted/20">
+        <figure className="my-8 rounded-lg overflow-hidden border border-border shadow-lg bg-muted/20">
             <Image
                 src={(src as string) || ""}
                 alt={alt || "Blog Image"}
@@ -27,10 +27,10 @@ export function MDXImage({
                 {...props}
             />
             {alt && (
-                <div className="absolute bottom-0 left-0 right-0 bg-black/60 backdrop-blur-sm p-2 opacity-0 hover:opacity-100 transition-opacity">
-                    <p className="text-xs text-center text-white/90 font-medium">{alt}</p>
-                </div>
+                <figcaption className="px-3 py-2 text-xs text-center text-muted-foreground bg-card/80 border-t border-border/50">
+                    {alt}
+                </figcaption>
             )}
-        </div>
+        </figure>
     )
 }

@@ -91,7 +91,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     <div className="absolute inset-0 backdrop-blur-[100px] z-0" />
 
                     {/* Mockup Container */}
-                    <div className="relative z-10 w-full max-w-lg aspect-video rounded-xl shadow-2xl border border-white/10 overflow-hidden transform group-hover:scale-[1.02] transition-transform duration-700">
+                    <div className="relative z-10 w-full max-w-lg aspect-video rounded-xl shadow-2xl border border-border overflow-hidden transform group-hover:scale-[1.02] transition-transform duration-700">
                         {frontmatter.image ? (
                             <Image
                                 src={frontmatter.image}
@@ -102,7 +102,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                                 className="object-cover"
                             />
                         ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-neutral-800 to-neutral-900 flex items-center justify-center">
+                            <div className="w-full h-full bg-gradient-to-br from-secondary to-muted flex items-center justify-center">
                                 <ImageIcon className="w-12 h-12 text-muted-foreground" />
                             </div>
                         )}
@@ -110,7 +110,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
                     <div className="absolute bottom-10 left-10 z-10 flex items-center gap-3">
                         {frontmatter.demoUrl && (
-                            <Button asChild variant="outline" className="gap-2 backdrop-blur-md bg-white/5 border-white/10 hover:bg-white/10 text-foreground">
+                            <Button asChild variant="outline" className="gap-2 backdrop-blur-md bg-card/80 border-border hover:bg-accent/10 text-foreground">
                                 <a href={frontmatter.demoUrl} target="_blank" rel="noopener noreferrer">
                                     <ExternalLink className="w-4 h-4" />
                                     Live Demo
@@ -118,7 +118,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             </Button>
                         )}
                         {frontmatter.repoUrl && (
-                            <Button asChild variant="outline" className="gap-2 backdrop-blur-md bg-white/5 border-white/10 hover:bg-white/10 text-foreground">
+                            <Button asChild variant="outline" className="gap-2 backdrop-blur-md bg-card/80 border-border hover:bg-accent/10 text-foreground">
                                 <a href={frontmatter.repoUrl} target="_blank" rel="noopener noreferrer">
                                     <BrandIcon icon="mdi:github" className="w-4 h-4" />
                                     Source

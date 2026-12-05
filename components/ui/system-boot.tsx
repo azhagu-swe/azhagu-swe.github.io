@@ -72,13 +72,13 @@ export function SystemBoot() {
             role="status"
             aria-label="Abyss theme boot sequence"
             onClick={() => setIsVisible(false)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black font-mono text-primary p-6 overflow-hidden select-none cursor-pointer"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-background font-mono text-primary p-6 overflow-hidden select-none cursor-pointer"
         >
             <div className="max-w-2xl w-full">
                 <div className="flex items-center gap-2 mb-4 border-b border-primary/20 pb-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500/50" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                    <div className="w-3 h-3 rounded-full bg-green-500/50" />
+                    <div aria-hidden="true" className="w-3 h-3 rounded-full bg-destructive/60" />
+                    <div aria-hidden="true" className="w-3 h-3 rounded-full bg-warning/60" />
+                    <div aria-hidden="true" className="w-3 h-3 rounded-full bg-primary/60" />
                     <span className="text-xs opacity-50 ml-2 uppercase tracking-widest">Architect System v2.0.26</span>
                 </div>
 
@@ -92,11 +92,11 @@ export function SystemBoot() {
                             {line}
                         </div>
                     ))}
-                    <div className="inline-block w-2 h-4 bg-primary ml-1 animate-pulse" />
+                    <div aria-hidden="true" className="inline-block w-2 h-4 bg-primary ml-1 animate-pulse motion-reduce:animate-none" />
                 </div>
             </div>
 
-            <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%] z-10" />
+            <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%] z-10" />
         </div>
     )
 }

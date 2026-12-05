@@ -35,7 +35,10 @@ export function BentoCard({ post, className, basePath }: BentoCardProps) {
 
                     {/* Code Snippet Overlay (if code heavy) */}
                     {isCodeHeavy && (
-                        <div className="absolute inset-4 rounded-lg bg-background/90 border border-border p-3 font-mono text-[10px] text-muted-foreground/80 hover:text-primary group-hover:opacity-100 transition-all overflow-hidden pointer-events-none shadow-inner">
+                        <div
+                            aria-hidden="true"
+                            className="absolute inset-4 rounded-lg bg-background/90 border border-border p-3 font-mono text-xs text-muted-foreground hover:text-primary group-hover:opacity-100 transition-all overflow-hidden pointer-events-none shadow-inner"
+                        >
                             <div className="flex gap-1.5 mb-2 opacity-50">
                                 <div className="w-2 h-2 rounded-full bg-primary/20" />
                                 <div className="w-2 h-2 rounded-full bg-primary/20" />

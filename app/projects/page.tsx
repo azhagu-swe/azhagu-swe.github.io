@@ -55,7 +55,7 @@ export default async function ProjectsPage() {
     }
 
     return (
-        <div className="container pt-10 pb-0 max-w-5xl mx-auto">
+        <div className="container px-4 pt-10 pb-0 max-w-5xl mx-auto">
             <JsonLd data={jsonLd} />
             <div className="flex flex-col items-start gap-4 mb-10">
                 <EliteText

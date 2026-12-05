@@ -3,8 +3,8 @@
 > **Invariant:** Keep all color values, theme tokens, and visual hierarchy in `app/globals.css` and `brand-palette.md` intact. Always consume semantic tokens (`bg-background`, `text-primary`, etc.) rather than raw hex values.
 
 ## 1. Brand Identity (`brand-palette.md`)
-- **Primary Brand Color:** Emerald (`#2ECC71` / `142 70% 50%`)
-- **Accent Emerald:** (`#10B981` / `160 84% 39%`)
+- **Primary Brand Color:** Emerald (`#26D968` / `142 70% 50%` in Dark; `#10753C` / `146 76% 26%` in Light)
+- **Accent Emerald:** (`#10B77F` / `160 84% 39%`)
 - **Brand Glow:** `hsla(var(--primary), 0.2)`
 - **Font Family:** `Inter` (`next/font/google`, `display: 'swap'`)
 
@@ -13,16 +13,20 @@ Theme switching is managed by `next-themes` using the `data-theme` attribute on 
 
 | Token | `:root` (Light / Pure Paper) | `[data-theme="dark"]` (Emerald Cyber) | `[data-theme="abyss"]` | `[data-theme="paper"]` |
 | :--- | :--- | :--- | :--- | :--- |
-| `--background` | `0 0% 98%` (`#FAFAFA`) | `150 100% 2%` (`#000A05`) | `222 47% 4%` | `0 0% 98%` |
-| `--foreground` | `240 5.9% 10%` (`#18181B`) | `0 0% 98%` (`#FAFAFA`) | `210 40% 98%` | `0 0% 10%` |
-| `--card` | `0 0% 100%` (`#FFFFFF`) | `150 50% 4%` (`#05140A`) | `222 47% 6%` | `0 0% 100%` |
-| `--primary` | `142 70% 50%` (`#2ECC71`) | `142 70% 50%` (`#2ECC71`) | `199 89% 48%` | `0 0% 0%` |
-| `--primary-foreground` | `0 0% 98%` | `150 100% 2%` | `222 47% 4%` | `0 0% 100%` |
-| `--secondary` | `240 4.8% 95.9%` (`#F4F4F5`) | `150 50% 10%` | `222 47% 12%` | `0 0% 92%` |
-| `--muted-foreground` | `240 3.8% 46.1%` (`#71717A`) | `0 0% 63.9%` (`#A1A1AA`) | `217 32% 61%` | `0 0% 40%` |
-| `--accent` | `142 70% 50%` | `160 84% 39%` (`#10B981`) | `199 89% 48%` | `0 0% 0%` |
-| `--border` / `--input` | `240 5.9% 90%` | `142 70% 20%` (`#064E3B`) | `217 32% 17%` | `0 0% 80%` |
-| `--destructive` | `0 84.2% 60.2%` | `0 62.8% 30.6%` | `0 62.8% 30.6%` | `0 84.2% 60.2%` |
+| `--background` | `0 0% 98%` (`#FAFAFA`) | `150 100% 2%` (`#000A05`) | `222 47% 4%` (`#05080F`) | `0 0% 98%` (`#FAFAFA`) |
+| `--foreground` | `240 5.9% 10%` (`#18181B`) | `0 0% 98%` (`#FAFAFA`) | `210 40% 98%` | `0 0% 10%` (`#1A1A1A`) |
+| `--card` | `0 0% 100%` (`#FFFFFF`) | `150 50% 4%` (`#050F0A`) | `222 47% 6%` (`#080C16`) | `0 0% 100%` (`#FFFFFF`) |
+| `--primary` | `146 76% 26%` (`#10753C`) | `142 70% 50%` (`#26D968`) | `199 89% 48%` (`#0DA2E7`) | `0 0% 0%` (`#000000`) |
+| `--primary-foreground` | `0 0% 98%` (`#FAFAFA`) | `150 100% 2%` (`#000A05`) | `222 47% 4%` (`#05080F`) | `0 0% 100%` (`#FFFFFF`) |
+| `--secondary` | `240 4.8% 94%` (`#EFEFF0`) | `150 50% 10%` | `222 47% 12%` | `0 0% 92%` |
+| `--muted-foreground` | `240 5% 38%` (`#5C5C66`) | `0 0% 66%` (`#A8A8A8`) | `217 32% 65%` (`#899FC2`) | `0 0% 38%` (`#616161`) |
+| `--accent` | `146 76% 26%` (`#10753C`) | `160 84% 39%` (`#10B77F`) | `199 89% 48%` (`#0DA2E7`) | `0 0% 0%` (`#000000`) |
+| `--border` | `240 5.9% 59%` (`#90909D`) | `142 70% 26%` (`#147136`) | `217 32% 41%` (`#47618A`) | `0 0% 57%` (`#919191`) |
+| `--border-subtle` | `240 5.9% 86%` (`#D9D9DD`) | — | — | — |
+| `--destructive` | `0 72% 44%` (`#C11F1F`) | `0 78% 60%` (`#E94949`) | `0 78% 60%` (`#E94949`) | `0 72% 44%` (`#C11F1F`) |
+| `--destructive-foreground` | `0 0% 98%` (`#FAFAFA`) | `150 100% 2%` (`#000A05`) | `210 40% 98%` | `0 0% 98%` (`#FAFAFA`) |
+| `--info` | `221 83% 48%` (`#1555E0`) | — | — | — |
+| `--warning` | `32 95% 32%` (`#9F5704`) | — | — | — |
 | `--radius` | `0.75rem` | inherited | inherited | inherited |
 
 Tailwind v4 `@theme` maps these variables to utility classes (`--color-background`, `--color-card`, `--color-primary`, `--color-border`, `--radius-lg`, `--radius-md`, `--radius-sm`, etc.).

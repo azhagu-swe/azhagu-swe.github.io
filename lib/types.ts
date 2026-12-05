@@ -34,7 +34,6 @@ export interface SocialLink {
     icon: string
     link: string
     username: string
-    color: string
 }
 
 export interface ExperienceRole {

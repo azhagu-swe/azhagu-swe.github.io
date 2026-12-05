@@ -50,16 +50,17 @@ export function MainLayout({ children, footer }: { children: React.ReactNode, fo
             </a>
             <MouseGlow />
             {/* Desktop Sidebar (Left) */}
-            <Sidebar isOpen={isOpen} isMobile={isMobile} onClose={() => setOpen(false)} className="rounded-xl shadow-sm border border-border/50 print:hidden" />
+            <Sidebar isOpen={isOpen} isMobile={isMobile} onClose={() => setOpen(false)} className="rounded-xl shadow-sm border border-border-subtle print:hidden" />
 
             {/* Content Column (Right) */}
-            <div className="flex flex-col flex-1 overflow-hidden relative transition-all duration-300 rounded-xl border border-border/50 bg-card/30 shadow-sm print:overflow-visible print:h-auto print:block print:border-none print:shadow-none print:bg-transparent">
+            <div className="flex flex-col flex-1 overflow-hidden relative transition-all duration-300 rounded-xl border border-border-subtle bg-card/30 shadow-sm print:overflow-visible print:h-auto print:block print:border-none print:shadow-none print:bg-transparent">
                 <div className="shrink-0 z-40 w-full print:hidden">
                     <Navbar />
                 </div>
 
                 {/* Main Content Area */}
                 <main
+                    ref={mainRef}
                     id="main-content"
                     tabIndex={-1}
                     className="flex-1 overflow-y-auto overflow-x-hidden relative flex flex-col w-full motion-safe:scroll-smooth scroll-pt-4 scroll-pb-24 lg:scroll-pb-6 gap-16 focus:outline-none print:overflow-visible print:h-auto print:block"

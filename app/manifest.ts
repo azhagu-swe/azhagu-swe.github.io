@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
         description: 'Full-Stack Java Developer Portfolio - Azhagu SWE',
         start_url: '/',
         display: 'standalone',
-        background_color: '#0a0a0a',
-        theme_color: '#0a0a0a',
+        background_color: '#000A05',
+        theme_color: '#000A05',
         icons: [
             {
                 src: '/android-chrome-192x192.png',

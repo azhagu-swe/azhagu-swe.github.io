@@ -48,7 +48,7 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
                         <Input
                             aria-label="Search posts and tutorials"
                             placeholder="Search archive..."
-                            className="pl-10 h-10 bg-transparent border-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground text-sm font-mono text-foreground"
+                            className="pl-10 h-11 md:h-10 bg-transparent border-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground text-sm font-mono text-foreground"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                         />
@@ -146,9 +146,10 @@ export function PostList({ initialPosts, basePath }: PostListProps) {
                         <m.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            className="text-center py-20 border border-dashed border-white/10 rounded-xl"
+                            role="status"
+                            className="text-center py-20 px-4 border border-dashed border-border rounded-xl"
                         >
-                            <Terminal className="w-12 h-12 text-muted-foreground/20 mx-auto mb-4" />
+                            <Terminal className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" aria-hidden="true" />
                             <p className="font-mono text-muted-foreground">ERROR 404: NO_DATA_FOUND</p>
                         </m.div>
                     )}
