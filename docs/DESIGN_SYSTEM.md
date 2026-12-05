@@ -24,7 +24,7 @@ Theme switching is managed by `next-themes` using the `data-theme` attribute on 
 | `--border` | `240 5.9% 59%` (`#90909D`) | `142 70% 26%` (`#147136`) | `217 32% 41%` (`#47618A`) | `0 0% 57%` (`#919191`) |
 | `--border-subtle` | `240 5.9% 86%` (`#D9D9DD`) | — | — | — |
 | `--destructive` | `0 72% 44%` (`#C11F1F`) | `0 78% 60%` (`#E94949`) | `0 78% 60%` (`#E94949`) | `0 72% 44%` (`#C11F1F`) |
-| `--destructive-foreground` | `0 0% 98%` (`#FAFAFA`) | `150 100% 2%` (`#000A05`) | `210 40% 98%` | `0 0% 98%` (`#FAFAFA`) |
+| `--destructive-foreground` | `0 0% 98%` (`#FAFAFA`) | `150 100% 2%` (`#000A05`) | `222 47% 4%` (`#05080F`) | `0 0% 98%` (`#FAFAFA`) |
 | `--info` | `221 83% 48%` (`#1555E0`) | — | — | — |
 | `--warning` | `32 95% 32%` (`#9F5704`) | — | — | — |
 | `--radius` | `0.75rem` | inherited | inherited | inherited |
@@ -47,7 +47,7 @@ Tailwind v4 `@theme` maps these variables to utility classes (`--color-backgroun
 ## 4. Custom Utility Classes (`app/globals.css`)
 - **Surfaces & Effects:**
   - `.antigravity-glow` — `box-shadow: 0 0 20px hsla(var(--primary), 0.2)`
-  - `.glass-panel` — `bg-white/40 backdrop-blur-md border-t border-l border-white/10 shadow-xl`
+  - `.glass-panel` — `bg-card/70 backdrop-blur-md border border-border-subtle shadow-xl`
   - `.matrix-scanlines` — 4px repeating scanline overlay
   - `.testimonial-glow` — hover gradient aura via `::after`
 - **Status & Conversion:**
