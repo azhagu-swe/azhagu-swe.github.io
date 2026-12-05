@@ -11,7 +11,7 @@ import { createPageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = createPageMetadata({
     title: "Contact",
-    description: "Get in touch with Alagappan P for Java Full Stack engineering roles, architecture audits, or collaborations.",
+    description: "Get in touch with Alagappan P for Full-Stack Software Engineer and AI Engineer roles covering web applications, AI agent development, and Claude architecture.",
     path: "/contact",
 })
 
@@ -38,12 +38,13 @@ export default function ContactPage() {
                 <div className="space-y-8">
                     <div>
                         <EliteText
-                            text="Let's Build Something Incredible Together"
+                            as="h1"
+                            text="Let's Build Intelligent, Scalable Systems"
                             className="font-heading text-3xl font-bold tracking-tight lg:text-4xl mb-4 block"
                             delay={0.1}
                         />
                         <p className="text-lg text-muted-foreground leading-relaxed">
-                            I&apos;m currently available for freelance consulting, high-impact projects, or full-time roles at companies that value performance engineering.
+                            I&apos;m open to Full-Stack Software Engineer and AI Engineer roles—building production Java/Next.js applications, multi-agent workflows, and Claude-powered architectures.
                         </p>
 
                         {/* Response Time Badge - Psychology: Reduces anxiety, builds trust */}
@@ -61,11 +62,11 @@ export default function ContactPage() {
                         </div>
                     </div>
 
-                    {/* How We'll Work Together - Psychology: Consultant framing */}
+                    {/* Core Engineering Focus - Role-focused */}
                     <div className="p-5 rounded-xl bg-card/50 border border-border/50 space-y-4">
                         <h3 className="font-semibold flex items-center gap-2">
                             <Handshake className="w-5 h-5 text-primary" aria-hidden="true" />
-                            How We&apos;ll Work Together
+                            Core Engineering Focus
                         </h3>
                         <div className="space-y-3 text-sm">
                             <div className="flex items-start gap-3">
@@ -73,8 +74,8 @@ export default function ContactPage() {
                                     <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                                 </span>
                                 <div>
-                                    <span className="font-medium">Discovery Call</span>
-                                    <span className="text-muted-foreground"> (30 min): Understand your system&apos;s bottlenecks</span>
+                                    <span className="font-medium">Full-Stack Applications</span>
+                                    <span className="text-muted-foreground">: Java, Spring Boot, PostgreSQL/Redis &amp; Next.js/TypeScript</span>
                                 </div>
                             </div>
                             <div className="flex items-start gap-3">
@@ -82,8 +83,8 @@ export default function ContactPage() {
                                     <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                                 </span>
                                 <div>
-                                    <span className="font-medium">Proposal</span>
-                                    <span className="text-muted-foreground"> (48 hrs): Custom architecture plan with performance projections</span>
+                                    <span className="font-medium">Agent Development</span>
+                                    <span className="text-muted-foreground">: Autonomous tool-using agents, orchestration &amp; eval pipelines</span>
                                 </div>
                             </div>
                             <div className="flex items-start gap-3">
@@ -91,8 +92,8 @@ export default function ContactPage() {
                                     <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                                 </span>
                                 <div>
-                                    <span className="font-medium">Delivery</span>
-                                    <span className="text-muted-foreground"> (Agile sprints): Bi-weekly demos, always shippable</span>
+                                    <span className="font-medium">Claude Architecture</span>
+                                    <span className="text-muted-foreground">: Context engineering, MCP servers &amp; production AI systems</span>
                                 </div>
                             </div>
                         </div>
@@ -125,10 +126,10 @@ export default function ContactPage() {
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
                                 <Mail className="w-5 h-5 text-primary" />
-                                Start a Conversation
+                                Reach Out About a Role
                             </CardTitle>
                             <CardDescription>
-                                Tell me about your project and let&apos;s explore how I can help you achieve 40%+ performance gains.
+                                Hiring for a Full-Stack or AI Engineer role? Share the team, tech stack, or interview details.
                             </CardDescription>
                         </CardHeader>
                         <CardContent>

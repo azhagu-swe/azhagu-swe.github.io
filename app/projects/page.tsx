@@ -59,6 +59,7 @@ export default async function ProjectsPage() {
             <JsonLd data={jsonLd} />
             <div className="flex flex-col items-start gap-4 mb-10">
                 <EliteText
+                    as="h1"
                     text="Engineering Portfolio"
                     className="inline-block font-heading text-4xl tracking-tight lg:text-5xl"
                     delay={0.1}

@@ -4,11 +4,9 @@ import * as React from "react"
 import { useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
 import {
-    BookOpen,
     ExternalLink,
     FileText,
     Briefcase,
-    GraduationCap,
     Home,
     Github,
     Linkedin,
@@ -33,24 +31,17 @@ import {
 import type { SearchIndexItem } from "@/lib/types"
 
 interface CommandMenuProps {
-    posts?: SearchIndexItem[]
     projects?: SearchIndexItem[]
-    tutorials?: SearchIndexItem[]
     defaultOpen?: boolean
 }
 
 export function CommandMenu({
-    posts: initialPosts = [],
     projects: initialProjects = [],
-    tutorials: initialTutorials = [],
     defaultOpen = false,
 }: CommandMenuProps) {
-    const hasInitialData =
-        initialPosts.length > 0 || initialProjects.length > 0 || initialTutorials.length > 0
+    const hasInitialData = initialProjects.length > 0
     const [open, setOpen] = React.useState(defaultOpen)
-    const [posts, setPosts] = React.useState<SearchIndexItem[]>(initialPosts)
     const [projects, setProjects] = React.useState<SearchIndexItem[]>(initialProjects)
-    const [tutorials, setTutorials] = React.useState<SearchIndexItem[]>(initialTutorials)
     const [isLoading, setIsLoading] = React.useState(!hasInitialData)
     const router = useRouter()
     const { setTheme } = useTheme()
@@ -60,11 +51,9 @@ export function CommandMenu({
         let cancelled = false
         fetch("/search-index.json")
             .then((res) => (res.ok ? res.json() : null))
-            .then((data: { posts?: SearchIndexItem[]; projects?: SearchIndexItem[]; tutorials?: SearchIndexItem[] } | null) => {
+            .then((data: { projects?: SearchIndexItem[] } | null) => {
                 if (cancelled || !data) return
-                if (Array.isArray(data.posts)) setPosts(data.posts)
                 if (Array.isArray(data.projects)) setProjects(data.projects)
-                if (Array.isArray(data.tutorials)) setTutorials(data.tutorials)
             })
             .catch(() => {})
             .finally(() => {
@@ -121,14 +110,6 @@ export function CommandMenu({
                         <FileText className="mr-2 h-4 w-4" aria-hidden="true" />
                         <span>Resume</span>
                     </CommandItem>
-                    <CommandItem onSelect={() => runCommand(() => router.push('/blog'))}>
-                        <BookOpen className="mr-2 h-4 w-4" aria-hidden="true" />
-                        <span>Blog</span>
-                    </CommandItem>
-                    <CommandItem onSelect={() => runCommand(() => router.push('/tutorials'))}>
-                        <GraduationCap className="mr-2 h-4 w-4" aria-hidden="true" />
-                        <span>Tutorials</span>
-                    </CommandItem>
                     <CommandItem onSelect={() => runCommand(() => router.push('/guestbook'))}>
                         <MessageSquare className="mr-2 h-4 w-4" aria-hidden="true" />
                         <span>Guestbook</span>
@@ -148,26 +129,6 @@ export function CommandMenu({
                                 <CommandItem key={project.slug} onSelect={() => runCommand(() => router.push(`/projects/${project.slug}`))}>
                                     <Briefcase className="mr-2 h-4 w-4" aria-hidden="true" />
                                     <span>{project.frontmatter.title}</span>
-                                </CommandItem>
-                            ))}
-                        </CommandGroup>
-                        <CommandSeparator />
-                    </>
-                )}
-
-                {(posts.length > 0 || tutorials.length > 0) && (
-                    <>
-                        <CommandGroup heading="Posts & Tutorials">
-                            {posts.map((post) => (
-                                <CommandItem key={`blog-${post.slug}`} onSelect={() => runCommand(() => router.push(`/blog/${post.slug}`))}>
-                                    <FileText className="mr-2 h-4 w-4" aria-hidden="true" />
-                                    <span>{post.frontmatter.title}</span>
-                                </CommandItem>
-                            ))}
-                            {tutorials.map((tutorial) => (
-                                <CommandItem key={`tutorial-${tutorial.slug}`} onSelect={() => runCommand(() => router.push(`/tutorials/${tutorial.slug}`))}>
-                                    <GraduationCap className="mr-2 h-4 w-4" aria-hidden="true" />
-                                    <span>{tutorial.frontmatter.title}</span>
                                 </CommandItem>
                             ))}
                         </CommandGroup>

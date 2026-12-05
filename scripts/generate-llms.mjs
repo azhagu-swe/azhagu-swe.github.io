@@ -85,11 +85,6 @@ function stripTags(text) {
     return String(text || '').replace(/<[^>]+>/g, '');
 }
 
-function formatIsoDate(value) {
-    if (!value) return '';
-    return String(value).slice(0, 10);
-}
-
 function readRawMdxBody(folderName, slug) {
     const filePath = path.join(ROOT, 'content', folderName, `${slug}.mdx`);
     if (!fs.existsSync(filePath)) return '';
@@ -101,8 +96,6 @@ function readRawMdxBody(folderName, slug) {
 function generateLlmsTxt() {
     const data = loadSiteData();
     const projects = loadCollection('projects', 'projects');
-    const posts = loadCollection('posts', 'blog');
-    const tutorials = loadCollection('tutorials', 'tutorials');
 
     const resumePath = path.join(ROOT, 'content/resume.json');
     const resume = fs.existsSync(resumePath)
@@ -137,10 +130,9 @@ function generateLlmsTxt() {
     lines.push(`- [Home](${SITE_URL}/): Overview, performance metrics, recent work, and GitHub activity.`);
     lines.push(`- [About](${SITE_URL}/about): Experience timeline, technical skills, open-source stats, certifications.`);
     lines.push(`- [Projects](${SITE_URL}/projects): Engineering case studies and architecture deep-dives.`);
-    lines.push(`- [Blog](${SITE_URL}/blog): Technical articles and engineering notes.`);
-    lines.push(`- [Tutorials](${SITE_URL}/tutorials): Developer guides and walkthroughs.`);
     lines.push(`- [Resume](${SITE_URL}/resume): Interactive, print-ready and Markdown-copyable technical resume.`);
-    lines.push(`- [Contact](${SITE_URL}/contact): Consulting and collaboration inquiries.`);
+    lines.push(`- [Guestbook](${SITE_URL}/guestbook): Community notes and feedback powered by GitHub Discussions.`);
+    lines.push(`- [Contact](${SITE_URL}/contact): Full-Stack and AI Engineer role inquiries.`);
     lines.push('');
 
     lines.push('## Engineering Case Studies (Projects)');
@@ -149,21 +141,6 @@ function generateLlmsTxt() {
         lines.push(`- [${p.title}](${SITE_URL}/projects/${p.slug}): ${p.description}${tagText}`);
     }
     lines.push('');
-
-    lines.push('## Blog Posts');
-    for (const post of posts) {
-        const tagText = post.tags.length ? ` [${post.tags.join(', ')}]` : '';
-        lines.push(`- [${post.title}](${SITE_URL}/blog/${post.slug}) (${formatIsoDate(post.date)}): ${post.description}${tagText}`);
-    }
-    lines.push('');
-
-    if (tutorials.length > 0) {
-        lines.push('## Tutorials');
-        for (const tut of tutorials) {
-            lines.push(`- [${tut.title}](${SITE_URL}/tutorials/${tut.slug}) (${formatIsoDate(tut.date)}): ${tut.description}`);
-        }
-        lines.push('');
-    }
 
     lines.push('## Experience');
     for (const role of experience) {
@@ -210,7 +187,7 @@ function generateLlmsTxt() {
 
     const outPath = path.join(ROOT, 'public/llms.txt');
     fs.writeFileSync(outPath, lines.join('\n'), 'utf8');
-    console.log(`llms.txt generated at public/llms.txt (${projects.length} projects, ${posts.length} posts, ${tutorials.length} tutorials)`);
+    console.log(`llms.txt generated at public/llms.txt (${projects.length} projects)`);
 
     const fullLines = [...lines, '---', '', '# Full Content Archive', ''];
     for (const p of projects) {
@@ -222,37 +199,15 @@ function generateLlmsTxt() {
         if (p.demo) fullLines.push(`Demo: ${p.demo}`);
         fullLines.push('', body, '');
     }
-    for (const post of posts) {
-        const body = readRawMdxBody('blog', post.slug);
-        if (!body) continue;
-        fullLines.push(`## Blog: ${post.title} (${formatIsoDate(post.date)})`);
-        fullLines.push(`Source: ${SITE_URL}/blog/${post.slug}`);
-        fullLines.push('', body, '');
-    }
-    for (const tut of tutorials) {
-        const body = readRawMdxBody('tutorials', tut.slug);
-        if (!body) continue;
-        fullLines.push(`## Tutorial: ${tut.title} (${formatIsoDate(tut.date)})`);
-        fullLines.push(`Source: ${SITE_URL}/tutorials/${tut.slug}`);
-        fullLines.push('', body, '');
-    }
 
     const fullOutPath = path.join(ROOT, 'public/llms-full.txt');
     fs.writeFileSync(fullOutPath, fullLines.join('\n'), 'utf8');
     console.log(`llms-full.txt generated at public/llms-full.txt`);
 
     const searchIndex = {
-        posts: posts.map((p) => ({
-            slug: p.slug,
-            frontmatter: { title: p.title },
-        })),
         projects: projects.map((p) => ({
             slug: p.slug,
             frontmatter: { title: p.title },
-        })),
-        tutorials: tutorials.map((t) => ({
-            slug: t.slug,
-            frontmatter: { title: t.title },
         })),
     };
     const searchIndexPath = path.join(ROOT, 'public/search-index.json');

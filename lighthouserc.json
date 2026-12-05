@@ -4,11 +4,11 @@
       "startServerCommand": "node scripts/serve-out.mjs 3000",
       "url": [
         "http://localhost:3000/",
+        "http://localhost:3000/about",
         "http://localhost:3000/projects",
         "http://localhost:3000/projects/farm-connect",
-        "http://localhost:3000/blog",
-        "http://localhost:3000/blog/hello-world",
-        "http://localhost:3000/resume"
+        "http://localhost:3000/resume",
+        "http://localhost:3000/contact"
       ],
       "numberOfRuns": 3
     },

@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { BrandIcon } from "@/components/icons"
 
-const BOTTOM_NAV_HREFS = new Set(["/", "/projects", "/resume", "/blog", "/contact"])
+const BOTTOM_NAV_HREFS = new Set(["/", "/projects", "/resume", "/contact"])
 
 export function BottomNav() {
     const pathname = usePathname()

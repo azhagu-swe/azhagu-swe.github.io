@@ -1,7 +1,6 @@
-
 export const siteConfig = {
     name: "Azhagu.swe",
-    description: "A high-performance, Gen-Z styled Portfolio PWA.",
+    description: "Full-Stack Software Engineer & AI Engineer Portfolio.",
     mainNav: [
         {
             title: "Home",
@@ -24,19 +23,14 @@ export const siteConfig = {
             icon: "lucide:file-text",
         },
         {
+            title: "Guestbook",
+            href: "/guestbook",
+            icon: "lucide:message-square",
+        },
+        {
             title: "Contact",
             href: "/contact",
             icon: "lucide:mail",
-        },
-        {
-            title: "Blog",
-            href: "/blog",
-            icon: "lucide:book-open",
-        },
-        {
-            title: "Tutorials",
-            href: "/tutorials",
-            icon: "lucide:graduation-cap",
         },
     ],
     sidebarNav: {
@@ -60,7 +54,11 @@ export const siteConfig = {
                 title: "Resume",
                 href: "/resume",
                 icon: "lucide:file-text",
-                // badge: "New", // Adding badge here directly as it's just a JS object for now
+            },
+            {
+                title: "Guestbook",
+                href: "/guestbook",
+                icon: "lucide:message-square",
             },
             {
                 title: "Contact",
@@ -68,22 +66,26 @@ export const siteConfig = {
                 icon: "lucide:mail",
             },
         ],
-        content: [
+        quickAccess: [
+
             {
-                title: "Blog",
-                href: "/blog",
-                icon: "lucide:book-open",
+                title: "GitHub",
+                href: "https://github.com/azhagu-swe",
+                icon: "mdi:github",
+                external: true,
             },
             {
-                title: "Tutorials",
-                href: "/tutorials",
-                icon: "lucide:graduation-cap",
+                title: "LinkedIn",
+                href: "https://www.linkedin.com/in/azhagu-swe/",
+                icon: "mdi:linkedin",
+                external: true,
             },
-            {
-                title: "Guestbook",
-                href: "/guestbook",
-                icon: "lucide:message-square",
-            },
+            // {
+            //     title: "llms.txt",
+            //     href: "/llms.txt",
+            //     icon: "lucide:sparkles",
+            //     external: true,
+            // },
         ],
     },
     links: {

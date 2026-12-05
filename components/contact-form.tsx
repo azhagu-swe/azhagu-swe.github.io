@@ -30,7 +30,7 @@ export function ContactForm() {
             nextErrors.email = "Please enter a valid email address."
         }
         if (!message.trim()) {
-            nextErrors.message = "Please enter a message about your project."
+            nextErrors.message = "Please enter details about the role or opportunity."
         }
         return nextErrors
     }
@@ -51,7 +51,7 @@ export function ContactForm() {
         const trimmedName = name.trim()
         const trimmedEmail = email.trim()
         const trimmedMessage = message.trim()
-        const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`)
+        const subject = encodeURIComponent(`Role Inquiry from ${trimmedName}`)
         const body = encodeURIComponent(
             `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`
         )
@@ -113,12 +113,12 @@ export function ContactForm() {
             </div>
             <div className="space-y-2">
                 <label htmlFor="message" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                    Tell me about your project
+                    Role or Opportunity Details
                 </label>
                 <textarea
                     id="message"
                     className="flex min-h-[120px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-destructive"
-                    placeholder="I'm building a high-traffic API and need help with..."
+                    placeholder="We're hiring for a Full-Stack / AI Engineer working on web apps, agent workflows, or Claude systems..."
                     required
                     name="message"
                     value={message}

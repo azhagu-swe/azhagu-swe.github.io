@@ -1,6 +1,6 @@
-import { Post as VelitePost, Project as VeliteProject, Tutorial as VeliteTutorial } from '@/.velite'
+import { Project as VeliteProject } from '@/.velite'
 
-export type { VelitePost, VeliteProject, VeliteTutorial }
+export type { VeliteProject }
 
 export interface Frontmatter {
     title: string

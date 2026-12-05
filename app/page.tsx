@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { FileText, Mail, PenLine, Rocket } from "lucide-react"
+import { FileText, Mail, Rocket, User } from "lucide-react"
 import { HeroSection } from "@/components/hero-section"
 import { StatsCard } from "@/components/dashboard/stats-card"
 import { ActivityGraph } from "@/components/dashboard/activity-graph"
@@ -114,11 +114,11 @@ export default async function Home() {
                 <span className="text-xs font-medium">Projects</span>
               </Link>
               <Link
-                href="/blog"
+                href="/about"
                 className="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-primary/5 hover:bg-primary/10 transition-all border border-primary/10 hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <PenLine className="w-5 h-5 text-primary group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true" />
-                <span className="text-xs font-medium">Blog</span>
+                <User className="w-5 h-5 text-primary group-hover:scale-110 motion-reduce:group-hover:scale-100 transition-transform" aria-hidden="true" />
+                <span className="text-xs font-medium">About &amp; Skills</span>
               </Link>
             </div>
           </MatrixWrapper>

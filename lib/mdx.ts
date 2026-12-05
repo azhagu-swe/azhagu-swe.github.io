@@ -1,104 +1,38 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
-import { posts, projects, tutorials } from '@/.velite'
+import { projects } from '@/.velite'
 import { Post, VeliteProject } from '@/lib/types'
 
-// Re-export Velite types if needed, or map them to existing types
-export type { Post, Project, Tutorial } from '@/.velite'
+export type { Project } from '@/.velite'
 
-export function getPostSlugs(type: 'blog' | 'tutorials' | 'projects' = 'blog'): string[] {
+export function getPostSlugs(type: 'projects' = 'projects'): string[] {
     if (type === 'projects') return projects.map((p) => p.slugAsParams)
-    const data = type === 'blog' ? posts : tutorials
-    return data.map((p) => p.slugAsParams)
-}
-
-export async function getAllPosts(type: 'blog' | 'tutorials' = 'blog'): Promise<Post[]> {
-    const data = type === 'blog' ? posts : tutorials
-    return data
-        .filter((post) => process.env.NODE_ENV === 'development' || post.published)
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-        .map((post) => ({
-            ...post,
-            slug: post.slugAsParams,
-            frontmatter: {
-                title: post.title,
-                description: post.description || '',
-                date: post.date,
-                tags: post.tags || [],
-                image: post.image,
-                author: 'Alagappan P',
-            },
-            content: post.body,
-            readingTime: post.readingTime,
-        })) as Post[]
+    return []
 }
 
 export async function getPostBySlug(
     slug: string,
-    type: 'blog' | 'tutorials' | 'projects' = 'blog'
+    type: 'projects' = 'projects'
 ): Promise<Post | null> {
-    if (type === 'projects') {
-        const project = projects.find((p) => p.slugAsParams === slug)
-        if (!project) return null
-        return {
-            slug: project.slugAsParams,
-            frontmatter: {
-                title: project.title,
-                description: project.description,
-                date: project.date,
-                tags: project.tags || [],
-                image: project.image,
-                demoUrl: project.demo,
-                repoUrl: project.repo,
-                published: true,
-            },
-            content: project.body,
-            readingTime: project.readingTime,
-        }
-    }
-
-    const data = type === 'blog' ? posts : tutorials
-    const post = data.find((p) => p.slugAsParams === slug)
-    if (!post) return null
-
+    if (type !== 'projects') return null
+    const project = projects.find((p) => p.slugAsParams === slug)
+    if (!project) return null
     return {
-        slug: post.slugAsParams,
+        slug: project.slugAsParams,
         frontmatter: {
-            title: post.title,
-            description: post.description || '',
-            date: post.date,
-            tags: post.tags || [],
-            image: post.image,
-            published: post.published,
+            title: project.title,
+            description: project.description,
+            date: project.date,
+            tags: project.tags || [],
+            image: project.image,
+            demoUrl: project.demo,
+            repoUrl: project.repo,
+            published: true,
         },
-        content: post.body,
-        readingTime: post.readingTime,
+        content: project.body,
+        readingTime: project.readingTime,
     }
-}
-
-export async function getRelatedPosts(
-    currentSlug: string,
-    tags: string[],
-    limit: number = 3
-): Promise<Post[]> {
-    const allPosts = await getAllPosts()
-
-    return allPosts
-        .filter((post) => post.slug !== currentSlug)
-        .map((post) => {
-            const matchingTags =
-                post.frontmatter.tags?.filter((tag) => tags.includes(tag)).length || 0
-            return { ...post, matchingTags }
-        })
-        .filter((post) => post.matchingTags > 0)
-        .sort((a, b) => {
-            if (a.matchingTags !== b.matchingTags) {
-                return b.matchingTags - a.matchingTags
-            }
-            return new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
-        })
-        .slice(0, limit)
 }
 
 export async function getAllProjects(): Promise<VeliteProject[]> {
@@ -111,7 +45,7 @@ export async function getAllProjects(): Promise<VeliteProject[]> {
  * Reads raw Markdown source for Copy-as-Markdown / LLM context at build time.
  */
 export function getRawMdxMarkdown(
-    type: 'blog' | 'tutorials' | 'projects',
+    type: 'projects',
     slug: string
 ): string {
     const filePath = path.join(process.cwd(), 'content', type, `${slug}.mdx`)
@@ -160,7 +94,7 @@ function slugifyHeading(text: string): string {
  * Extracts h2/h3 headings from raw MDX for the "On this page" TOC.
  */
 export function getMdxHeadings(
-    type: 'blog' | 'tutorials' | 'projects',
+    type: 'projects',
     slug: string
 ): TocHeading[] {
     const filePath = path.join(process.cwd(), 'content', type, `${slug}.mdx`)

@@ -98,8 +98,8 @@ export const HERO_DATA = {
     },
     availability: {
         status: "Available",
-        period: "Q2 2026",
-        message: "Open to Full-Stack roles & select consulting",
+        period: "2027",
+        message: "Open to Full-Stack roles & AI Engineer",
     },
 };
 
@@ -137,7 +137,7 @@ export const CONTACT_DATA = {
     title: "Get In Touch",
     subtitle: "Let's Connect",
     description:
-        "I'm currently available for freelance opportunities, consulting projects, or full-time roles. Whether you have a question, want to work together, or just want to say hi, feel free to reach out!",
+        "I'm open to Full-Stack Software Engineer and AI Engineer roles focused on scalable applications, agent development, and Claude-powered architectures. Feel free to reach out!",
     form: {
         nameLabel: "Your Name",
         emailLabel: "Your Email",
@@ -320,10 +320,6 @@ export const HOME_DATA = {
         title: "Projects",
         description: "Check out my latest work and experiments.",
     },
-    blog: {
-        title: "Blog",
-        description: "Read my thoughts on tech.",
-    },
     techStack: {
         title: "Tech Stack",
         description: "The tools I use to build.",
@@ -339,14 +335,6 @@ export const PAGES_DATA = {
         },
         description: "Technical breakdowns of how I solve complex engineering challenges.",
     },
-    blog: {
-        title: "Architect's Log",
-        metadata: {
-            title: "Architect's Log | Technical Insights",
-            description: "Deep dives into backend architecture, performance optimization, and elite development workflows.",
-        },
-        description: "Insights on engineering scalability and performance.",
-    }
 };
 
 export const STATS_DATA = {

@@ -36,6 +36,7 @@ export default async function AboutPage() {
             {/* Header Section */}
             <section className="space-y-4">
                 <EliteText
+                    as="h1"
                     text="About Me"
                     className="font-heading text-4xl font-bold tracking-tight lg:text-5xl"
                     delay={0.1}

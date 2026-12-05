@@ -161,15 +161,43 @@ export function Sidebar({ className }: SidebarProps) {
                     })}
                 </div>
 
-                {/* Bottom Section: Content */}
-                <div className="flex flex-col gap-2 pt-4 border-t border-border/50 mt-4">
+                {/* Bottom Section: Recruiter Quick-Access */}
+                <div className="flex flex-col gap-1.5 pt-4 border-t border-border/50 mt-4">
                     {!isCollapsed && (
                         <h4 className="px-4 text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-1">
-                            Content
+                            Quick Access
                         </h4>
                     )}
-                    {siteConfig.sidebarNav.content.map((item) => {
-                        const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`))
+                    {siteConfig.sidebarNav.quickAccess.map((item) => {
+                        if (item.external) {
+                            return (
+                                <a
+                                    key={item.href}
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={isCollapsed ? `${item.title} (opens in new tab)` : undefined}
+                                    className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                >
+                                    <div
+                                        className={cn(
+                                            "flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-300 motion-reduce:transition-none group relative overflow-hidden hover:bg-primary/10 hover:text-primary text-muted-foreground",
+                                            isCollapsed && "justify-center px-2"
+                                        )}
+                                        title={isCollapsed ? item.title : undefined}
+                                    >
+                                        <BrandIcon icon={item.icon} className="w-4 h-4 shrink-0 z-10" />
+                                        {!isCollapsed && (
+                                            <span className="text-sm font-medium whitespace-nowrap overflow-hidden z-10">
+                                                {item.title}
+                                            </span>
+                                        )}
+                                    </div>
+                                </a>
+                            )
+                        }
+
+                        const isActive = pathname === item.href
                         return (
                             <Link
                                 key={item.href}
@@ -180,24 +208,19 @@ export function Sidebar({ className }: SidebarProps) {
                             >
                                 <div
                                     className={cn(
-                                        "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 motion-reduce:transition-none group relative overflow-hidden",
+                                        "flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-300 motion-reduce:transition-none group relative overflow-hidden",
                                         isActive
                                             ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                                            : "hover:bg-primary/10 hover:text-primary text-muted-foreground hover:shadow-[0_0_20px_hsla(var(--primary),0.2)]",
+                                            : "hover:bg-primary/10 hover:text-primary text-muted-foreground",
                                         isCollapsed && "justify-center px-2"
                                     )}
                                     title={isCollapsed ? item.title : undefined}
                                 >
-                                    <BrandIcon icon={item.icon} className="w-5 h-5 shrink-0 z-10" />
+                                    <BrandIcon icon={item.icon} className="w-4 h-4 shrink-0 z-10" />
                                     {!isCollapsed && (
-                                        <span className="font-medium whitespace-nowrap overflow-hidden z-10">
+                                        <span className="text-sm font-medium whitespace-nowrap overflow-hidden z-10">
                                             {item.title}
                                         </span>
-                                    )}
-                                    {isActive && (
-                                        <div className="absolute inset-0 bg-primary z-0">
-                                            <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-t from-white/20 to-transparent" />
-                                        </div>
                                     )}
                                 </div>
                             </Link>

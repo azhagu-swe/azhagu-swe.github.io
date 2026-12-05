@@ -5,15 +5,15 @@ const matter = require('gray-matter');
 
 const SITE_URL = 'https://azhagu-swe.github.io';
 
-const getAllPosts = () => {
-    const blogDir = path.join(process.cwd(), 'content/blog');
-    if (!fs.existsSync(blogDir)) return [];
+const getAllProjects = () => {
+    const projectsDir = path.join(process.cwd(), 'content/projects');
+    if (!fs.existsSync(projectsDir)) return [];
 
-    const files = fs.readdirSync(blogDir);
+    const files = fs.readdirSync(projectsDir);
     return files
         .filter(file => file.endsWith('.mdx'))
         .map(file => {
-            const content = fs.readFileSync(path.join(blogDir, file), 'utf8');
+            const content = fs.readFileSync(path.join(projectsDir, file), 'utf8');
             const frontMatter = matter(content);
             return {
                 title: frontMatter.data.title,
@@ -28,25 +28,25 @@ const getAllPosts = () => {
 const escapeCdata = (value) => String(value ?? '').replace(/\]\]>/g, ']]]]><![CDATA[>');
 
 const generateRSS = () => {
-    const posts = getAllPosts();
+    const projects = getAllProjects();
     const date = new Date();
 
     const rss = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Alagappan P | Full-Stack Developer</title>
+    <title>Alagappan P | Full-Stack &amp; AI Engineer</title>
     <link>${SITE_URL}</link>
-    <description>Full-Stack Java Developer specializing in high-performance microservices.</description>
+    <description>Engineering case studies and scalable systems by Alagappan P.</description>
     <language>en-us</language>
     <lastBuildDate>${date.toUTCString()}</lastBuildDate>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-    ${posts.map(post => `
+    ${projects.map(project => `
     <item>
-      <title><![CDATA[${escapeCdata(post.title)}]]></title>
-      <link>${SITE_URL}/blog/${post.slug}</link>
-      <guid>${SITE_URL}/blog/${post.slug}</guid>
-      <pubDate>${new Date(post.date).toUTCString()}</pubDate>
-      <description><![CDATA[${escapeCdata(post.description)}]]></description>
+      <title><![CDATA[${escapeCdata(project.title)}]]></title>
+      <link>${SITE_URL}/projects/${project.slug}</link>
+      <guid>${SITE_URL}/projects/${project.slug}</guid>
+      <pubDate>${new Date(project.date).toUTCString()}</pubDate>
+      <description><![CDATA[${escapeCdata(project.description)}]]></description>
     </item>`).join('')}
   </channel>
 </rss>`;

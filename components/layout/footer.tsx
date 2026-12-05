@@ -1,8 +1,8 @@
 import Link from "next/link"
-import { Heart } from "lucide-react"
+import { FileText, Heart, MapPin, MessageSquare } from "lucide-react"
 import { BrandIcon } from "@/components/icons"
 import { siteConfig } from "@/config/site"
-import { SOCIAL_LINKS } from "@/lib/data"
+import { HERO_DATA, SOCIAL_LINKS } from "@/lib/data"
 
 
 export function Footer() {
@@ -65,7 +65,42 @@ export function Footer() {
                         </div>
                     </div>
 
-
+                    {/* Status & Quick Actions */}
+                    <div className="space-y-4">
+                        <h3 className="font-semibold text-sm tracking-widest uppercase text-muted-foreground">Availability</h3>
+                        <div className="rounded-xl border border-primary/25 bg-primary/10 p-3.5 space-y-2">
+                            <div className="flex items-center gap-2 text-xs font-semibold text-primary">
+                                <span className="h-2 w-2 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                                <span>{HERO_DATA.availability.status} • {HERO_DATA.availability.period}</span>
+                            </div>
+                            <p className="text-xs text-foreground leading-relaxed">
+                                {HERO_DATA.availability.message}
+                            </p>
+                            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                                <MapPin className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
+                                <span>Chennai, India • Remote</span>
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-4">
+                            <Link
+                                href="/resume"
+                                className="text-sm font-medium min-h-11 inline-flex items-center gap-1.5 md:min-h-0 md:py-1.5 rounded-sm hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            >
+                                <FileText className="w-4 h-4 text-primary" aria-hidden="true" />
+                                <span>Resume</span>
+                            </Link>
+                            <Link
+                                href="/guestbook"
+                                className="text-sm font-medium min-h-11 inline-flex items-center gap-1.5 md:min-h-0 md:py-1.5 rounded-sm hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            >
+                                <MessageSquare className="w-4 h-4 text-primary" aria-hidden="true" />
+                                <span>Guestbook</span>
+                            </Link>
+                        </div>
+                        <p className="text-xs text-muted-foreground font-mono">
+                            Press <kbd className="rounded border border-border bg-secondary px-1.5 py-0.5 text-foreground">⌘K</kbd> to search
+                        </p>
+                    </div>
                 </div>
 
                 <div className="mt-8 pt-8 border-t border-border/30 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground font-mono">

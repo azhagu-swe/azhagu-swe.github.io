@@ -1,19 +1,33 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Alagappan P | Full-Stack Developer</title>
+    <title>Alagappan P | Full-Stack &amp; AI Engineer</title>
     <link>https://azhagu-swe.github.io</link>
-    <description>Full-Stack Java Developer specializing in high-performance microservices.</description>
+    <description>Engineering case studies and scalable systems by Alagappan P.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 17:28:51 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 18:53:46 GMT</lastBuildDate>
     <atom:link href="https://azhagu-swe.github.io/rss.xml" rel="self" type="application/rss+xml" />
     
     <item>
-      <title><![CDATA[Hello World]]></title>
-      <link>https://azhagu-swe.github.io/blog/hello-world</link>
-      <guid>https://azhagu-swe.github.io/blog/hello-world</guid>
-      <pubDate>Fri, 19 Dec 2025 00:00:00 GMT</pubDate>
-      <description><![CDATA[My first blog post using Next.js and MDX.]]></description>
+      <title><![CDATA[Personal Portfolio & Blog]]></title>
+      <link>https://azhagu-swe.github.io/projects/personal-portfolio</link>
+      <guid>https://azhagu-swe.github.io/projects/personal-portfolio</guid>
+      <pubDate>Sun, 01 Dec 2024 00:00:00 GMT</pubDate>
+      <description><![CDATA[A high-performance Next.js portfolio with 95+ Lighthouse score, MDX-powered blog, and custom 'Cyber Professional' design system.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[FarmConnect: E-Commerce Platform]]></title>
+      <link>https://azhagu-swe.github.io/projects/farm-connect</link>
+      <guid>https://azhagu-swe.github.io/projects/farm-connect</guid>
+      <pubDate>Fri, 15 Nov 2024 00:00:00 GMT</pubDate>
+      <description><![CDATA[Architected a role-based e-commerce platform from scratch, enabling farmers to bypass intermediaries and increase profit margins by 25%.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Geohash Proximity Engine]]></title>
+      <link>https://azhagu-swe.github.io/projects/geohash-engine</link>
+      <guid>https://azhagu-swe.github.io/projects/geohash-engine</guid>
+      <pubDate>Mon, 20 May 2024 00:00:00 GMT</pubDate>
+      <description><![CDATA[Engineered a high-performance Java utility that powers 1M+ device lookups, achieving 20% faster geohash generation than the original Python implementation.]]></description>
     </item>
   </channel>
 </rss>

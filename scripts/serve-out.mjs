@@ -38,8 +38,8 @@ function resolveFile(urlPath) {
 
     if (relative.includes('__next.') && relative.endsWith('.txt')) {
         const slashSegment = relative.replace(
-            /(__next\.[^/]+?)\.((?:\$[^/]+\.)*__[A-Z]+\.txt)$/,
-            (_, head, tail) => `${head}/${tail.replace(/\.(?=__[A-Z]+\.txt|\$)/g, '/')}`
+            /(__next\.[^/]+?)\.((?:\$[^/]+\.)*__[A-Z]+__\.txt)$/,
+            (_, head, tail) => `${head}/${tail.replace(/\.(?=__[A-Z]+__\.txt|\$)/g, '/')}`
         );
         candidates.push(path.join(outDir, slashSegment));
     }
@@ -70,6 +70,24 @@ const COMPRESSIBLE_EXTS = new Set([
     '.svg',
 ]);
 
+const fileCache = new Map();
+
+function getCachedEntry(filePath) {
+    let entry = fileCache.get(filePath);
+    if (entry) return entry;
+
+    const ext = path.extname(filePath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const raw = fs.readFileSync(filePath);
+    const gzip = COMPRESSIBLE_EXTS.has(ext) ? zlib.gzipSync(raw) : null;
+    const isImmutable = filePath.includes(`${path.sep}_next${path.sep}static${path.sep}`);
+    const cacheControl = isImmutable ? 'public, max-age=31536000, immutable' : 'public, max-age=3600';
+
+    entry = { raw, gzip, contentType, cacheControl };
+    fileCache.set(filePath, entry);
+    return entry;
+}
+
 const server = http.createServer((req, res) => {
     const result = resolveFile(req.url || '/');
     if (!result) {
@@ -78,25 +96,23 @@ const server = http.createServer((req, res) => {
         return;
     }
 
-    const ext = path.extname(result.filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const entry = getCachedEntry(result.filePath);
     const acceptEncoding = String(req.headers['accept-encoding'] || '');
-    const shouldGzip = COMPRESSIBLE_EXTS.has(ext) && /\bgzip\b/i.test(acceptEncoding);
+    const useGzip = Boolean(entry.gzip && /\bgzip\b/i.test(acceptEncoding));
+    const body = useGzip ? entry.gzip : entry.raw;
 
-    if (shouldGzip) {
-        res.writeHead(result.status, {
-            'Content-Type': contentType,
-            'Content-Encoding': 'gzip',
-            'Vary': 'Accept-Encoding',
-        });
-        fs.createReadStream(result.filePath).pipe(zlib.createGzip()).pipe(res);
-        return;
+    const headers = {
+        'Content-Type': entry.contentType,
+        'Content-Length': body.length,
+        'Cache-Control': entry.cacheControl,
+    };
+    if (useGzip) {
+        headers['Content-Encoding'] = 'gzip';
+        headers['Vary'] = 'Accept-Encoding';
     }
 
-    res.writeHead(result.status, {
-        'Content-Type': contentType,
-    });
-    fs.createReadStream(result.filePath).pipe(res);
+    res.writeHead(result.status, headers);
+    res.end(body);
 });
 
 server.listen(port, '127.0.0.1', () => {

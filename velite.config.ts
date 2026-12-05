@@ -10,27 +10,6 @@ const computedFields = <T extends { slug: string }>(data: T) => ({
     slugAsParams: data.slug.split('/').slice(1).join('/'),
 })
 
-const posts = defineCollection({
-    name: 'Post',
-    pattern: 'blog/**/*.mdx',
-    schema: s
-        .object({
-            slug: s.path(),
-            title: s.string().max(99),
-            description: s.string().max(999).optional(),
-            date: s.isodate(),
-            published: s.boolean().default(true),
-            tags: s.array(s.string()).optional(),
-            image: s.string().optional(),
-            meta: s.metadata(),
-            body: s.mdx(),
-        })
-        .transform((data) => ({
-            ...computedFields(data),
-            readingTime: `${Math.max(1, data.meta.readingTime)} min read`,
-        })),
-})
-
 const projects = defineCollection({
     name: 'Project',
     pattern: 'projects/**/*.mdx',
@@ -61,27 +40,6 @@ const projects = defineCollection({
         })),
 })
 
-const tutorials = defineCollection({
-    name: 'Tutorial',
-    pattern: 'tutorials/**/*.mdx',
-    schema: s
-        .object({
-            slug: s.path(),
-            title: s.string().max(99),
-            description: s.string().max(999).optional(),
-            date: s.isodate(),
-            published: s.boolean().default(true),
-            tags: s.array(s.string()).optional(),
-            image: s.string().optional(),
-            meta: s.metadata(),
-            body: s.mdx(),
-        })
-        .transform((data) => ({
-            ...computedFields(data),
-            readingTime: `${Math.max(1, data.meta.readingTime)} min read`,
-        })),
-})
-
 export default defineConfig({
     root: 'content',
     output: {
@@ -91,7 +49,7 @@ export default defineConfig({
         name: '[name]-[hash:6].[ext]',
         clean: true,
     },
-    collections: { posts, projects, tutorials },
+    collections: { projects },
     mdx: {
         outputFormat: 'program',
         rehypePlugins: [
@@ -109,8 +67,8 @@ export default defineConfig({
         ],
         remarkPlugins: [],
     },
-    complete({ posts: postItems, projects: projectItems, tutorials: tutorialItems }) {
-        const allItems = [...postItems, ...projectItems, ...tutorialItems]
+    complete({ projects: projectItems }) {
+        const allItems = [...projectItems]
         const veliteDir = path.join(process.cwd(), '.velite')
         const imports: string[] = []
         const entries: string[] = []

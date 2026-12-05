@@ -66,42 +66,34 @@ test.describe('Portfolio E2E Tests', () => {
         const searchInput = page.getByPlaceholder('Type a command or search...');
         await expect(searchInput).toBeVisible({ timeout: 15000 });
         await expect(page.getByText('FarmConnect: E-Commerce Platform')).toBeVisible({ timeout: 15000 });
-        await expect(page.getByText('Hello World')).toBeVisible({ timeout: 15000 });
-        await expect(page.getByText('Getting Started with Next.js')).toBeVisible({ timeout: 15000 });
 
         await searchInput.fill('FarmConnect');
         await page.getByRole('option', { name: /FarmConnect: E-Commerce Platform/i }).click();
         await expect(page).toHaveURL(/\/projects\/farm-connect/, { timeout: 15000 });
     });
 
-    test('blog archive search, empty state, and article detail load', async ({ page, isMobile }) => {
+    test('projects archive filter and case study detail load', async ({ page, isMobile }) => {
         await page.goto('/');
 
         if (isMobile) {
-            await page.locator('a[href="/blog"]').last().click();
+            await page.locator('a[href="/projects"]').last().click();
         } else {
-            await page.getByRole('link', { name: 'Blog', exact: true }).first().click();
+            await page.getByRole('link', { name: 'Projects', exact: true }).first().click();
         }
 
-        await expect(page).toHaveURL(/\/blog/, { timeout: 15000 });
+        await expect(page).toHaveURL(/\/projects/, { timeout: 15000 });
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 15000 });
 
-        const filterInput = page.getByLabel('Search posts and tutorials');
-        await filterInput.fill('nonexistent-query-xyz');
-        await expect(page.getByText('ERROR 404: NO_DATA_FOUND')).toBeVisible();
+        const javaFilter = page.getByRole('button', { name: 'Java', exact: true });
+        await javaFilter.click();
+        await expect(javaFilter).toHaveAttribute('aria-pressed', 'true');
 
-        await filterInput.fill('Hello');
-        const postLink = page.locator('a[href="/blog/hello-world"]').first();
-        await expect(postLink).toBeVisible();
-        await postLink.click();
+        const projectLink = page.locator('a[href="/projects/farm-connect"]').first();
+        await expect(projectLink).toBeVisible();
+        await projectLink.click();
 
-        await expect(page).toHaveURL(/\/blog\/hello-world/, { timeout: 15000 });
-        await expect(page.getByRole('heading', { level: 1, name: 'Hello World' }).first()).toBeVisible({ timeout: 15000 });
-        await expect(page.getByRole('heading', { name: 'Why MDX?' })).toBeVisible();
-
-        const jsonLd = await page.locator('script[type="application/ld+json"]').last().textContent();
-        expect(jsonLd).toContain('"BlogPosting"');
-        await expect(page.locator('meta[property="og:type"][content="article"]')).toHaveCount(1);
+        await expect(page).toHaveURL(/\/projects\/farm-connect/, { timeout: 15000 });
+        await expect(page.getByRole('heading', { level: 1, name: /FarmConnect/i }).first()).toBeVisible({ timeout: 15000 });
     });
 
     test('resume print styling and Copy as Markdown', async ({ page }) => {
