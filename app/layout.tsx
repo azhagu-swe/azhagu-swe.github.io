@@ -28,7 +28,7 @@ const InstallPrompt = dynamic(() =>
   import("@/components/pwa/install-prompt").then((mod) => mod.InstallPrompt)
 );
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
@@ -129,7 +129,7 @@ export default function RootLayout({
         <meta httpEquiv="Content-Security-Policy" content={cspContent} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
       </head>
-      <body className={`${inter.className} ${jetbrainsMono.variable}`}>
+      <body className={`${inter.className} ${inter.variable} ${jetbrainsMono.variable}`}>
         <CRTFlicker />
         <JsonLd data={jsonLd} />
         <ThemeProvider
