@@ -16,7 +16,7 @@ export function StatsCard({ title, value, icon, trend, trendUp, description }: S
     return (
         <div>
             <MatrixWrapper className="h-full rounded-2xl border border-border/50 bg-card/80 p-6 transition-all hover:bg-card hover:shadow-lg hover:shadow-primary/10">
-                <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-primary/10 blur-2xl transition-all group-hover:bg-primary/20" />
+                <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.14)_0%,transparent_70%)] opacity-80 transition-opacity group-hover:opacity-100" />
 
                 <div className="relative z-10 flex flex-col gap-4">
                     <div className="flex items-center justify-between">

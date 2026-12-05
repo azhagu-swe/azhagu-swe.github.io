@@ -9,7 +9,7 @@ interface CalloutProps {
 
 export function TLDR({ children, className, title = "TL;DR" }: CalloutProps) {
     return (
-        <div className={cn("my-6 p-6 rounded-2xl border border-primary/25 bg-primary/5 backdrop-blur-sm shadow-sm", className)}>
+        <div className={cn("my-6 p-6 rounded-2xl border border-primary/25 bg-primary/10 shadow-sm", className)}>
             <div className="flex items-center gap-2 mb-2 text-primary font-bold tracking-tight">
                 <Zap className="w-5 h-5" aria-hidden="true" />
                 <span>{title}</span>
@@ -23,7 +23,7 @@ export function TLDR({ children, className, title = "TL;DR" }: CalloutProps) {
 
 export function Note({ children, className, title = "Note" }: CalloutProps) {
     return (
-        <div className={cn("my-6 p-6 rounded-2xl border border-info/25 bg-info/5 backdrop-blur-sm shadow-sm", className)}>
+        <div className={cn("my-6 p-6 rounded-2xl border border-info/25 bg-info/10 shadow-sm", className)}>
             <div className="flex items-center gap-2 mb-2 text-info font-bold tracking-tight">
                 <Info className="w-5 h-5" aria-hidden="true" />
                 <span>{title}</span>

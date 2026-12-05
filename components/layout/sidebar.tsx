@@ -65,7 +65,7 @@ export function Sidebar({ className }: SidebarProps) {
     return (
         <aside
             className={cn(
-                "hidden lg:flex h-full flex-col border-r border-border bg-card/50 backdrop-blur-sm relative transition-[width] duration-300 ease-in-out motion-reduce:transition-none",
+                "hidden lg:flex h-full flex-col border-r border-border bg-card/95 relative transition-[width] duration-300 ease-in-out motion-reduce:transition-none",
                 isCollapsed ? "w-[80px]" : "w-[280px]",
                 className
             )}

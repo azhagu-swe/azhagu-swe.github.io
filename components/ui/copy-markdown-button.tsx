@@ -35,7 +35,7 @@ export function CopyMarkdownButton({
             size="sm"
             onClick={handleCopy}
             className={cn(
-                "gap-2 border-border/50 bg-card/40 text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/5 backdrop-blur-sm transition-colors print:hidden",
+                "gap-2 border-border/50 bg-card/90 text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-colors print:hidden",
                 className
             )}
             aria-label={copied ? "Copied markdown to clipboard" : label}

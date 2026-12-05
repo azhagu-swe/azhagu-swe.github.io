@@ -22,7 +22,7 @@ export function Navbar() {
     }
 
     return (
-        <header className="sticky top-0 z-40 w-full border-b border-primary/10 bg-background/80 backdrop-blur-md">
+        <header className="sticky top-0 z-40 w-full border-b border-primary/10 bg-background/95">
             <div className="container max-w-5xl mx-auto px-4 flex h-16 items-center justify-between">
                 <div className="flex items-center gap-4">
                     {/* Mobile Hamburger — defers Radix Dialog JS until tapped */}

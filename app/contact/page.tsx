@@ -24,7 +24,6 @@ export default function ContactPage() {
             {/* Scarcity Banner - Psychology: Limited availability signals high demand */}
             <div className="mb-8 p-4 rounded-xl bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 border border-primary/20 flex items-center justify-center gap-3">
                 <span className="relative flex h-3 w-3 shrink-0" aria-hidden="true">
-                    <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
                 </span>
                 <span className="text-sm font-medium">
@@ -51,7 +50,6 @@ export default function ContactPage() {
                         <div className="flex items-center gap-3 mt-4">
                             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/30">
                                 <span className="relative flex h-2 w-2" aria-hidden="true">
-                                    <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                                     <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                                 </span>
                                 <span className="text-sm font-medium text-primary inline-flex items-center gap-1.5">
@@ -122,7 +120,7 @@ export default function ContactPage() {
 
                 {/* Contact Form with Enhanced CTA */}
                 <MatrixWrapper className="rounded-xl h-fit">
-                    <Card className="bg-card/50 backdrop-blur-sm border-border/50">
+                    <Card className="bg-card/90 border-border/50">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2">
                                 <Mail className="w-5 h-5 text-primary" />

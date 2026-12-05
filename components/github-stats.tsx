@@ -29,7 +29,7 @@ export function GitHubStats({
     ]
 
     return (
-        <div className="rounded-2xl border border-border/50 bg-card/30 p-6 backdrop-blur-md">
+        <div className="rounded-2xl border border-border/50 bg-card/90 p-6">
             {/* Header */}
             <div className="flex items-center gap-3 mb-6">
                 <div className="p-2 rounded-lg bg-secondary text-secondary-foreground border border-border/50">

@@ -7,7 +7,7 @@ export function ResumeSkillMatrix() {
             {SKILLS_DATA.map((category, index) => (
                 <div
                     key={index}
-                    className="p-4 rounded-xl border border-border/50 bg-card/30 backdrop-blur-sm print:!opacity-100 print:!translate-y-0 print:break-inside-avoid print:border-black"
+                    className="p-4 rounded-xl border border-border/50 bg-card/85 print:!opacity-100 print:!translate-y-0 print:break-inside-avoid print:border-black"
                 >
                     <h3 className="text-lg font-semibold mb-4 text-primary flex items-center gap-2">
                         {category.title}

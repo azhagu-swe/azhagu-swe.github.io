@@ -102,7 +102,7 @@ export default async function AboutPage() {
                 <div className="grid gap-6 md:grid-cols-2">
                     {SKILLS_DATA.map((category, index) => (
                         <MatrixWrapper key={index} className="rounded-xl">
-                            <Card className="bg-card/50 backdrop-blur-sm border-border/50 h-full">
+                            <Card className="bg-card/90 border-border/50 h-full">
                                 <CardHeader>
                                     <CardTitle className="text-lg">{category.title}</CardTitle>
                                 </CardHeader>

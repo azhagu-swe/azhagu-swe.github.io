@@ -11,7 +11,7 @@ export const metadata: Metadata = createPageMetadata({
 export default function PrivacyPage() {
     return (
         <div className="container max-w-3xl mx-auto py-12 px-4">
-            <MatrixWrapper className="p-8 rounded-2xl border border-border/50 bg-card/30 backdrop-blur-md">
+            <MatrixWrapper className="p-8 rounded-2xl border border-border/50 bg-card/90">
                 <h1 className="text-3xl font-bold mb-6 text-primary">Privacy Policy</h1>
                 <div className="prose dark:prose-invert max-w-none text-muted-foreground">
                     <p>Last Updated: February 12, 2026</p>

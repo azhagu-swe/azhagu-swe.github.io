@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useSyncExternalStore } from "react"
 import dynamic from "next/dynamic"
 
 const SystemBoot = dynamic(
@@ -18,27 +18,82 @@ const CRTFlicker = dynamic(
     { ssr: false }
 )
 
+const DESKTOP_QUERY = "(min-width: 1024px)"
+
+function subscribeDesktop(callback: () => void) {
+    const mql = window.matchMedia(DESKTOP_QUERY)
+    mql.addEventListener("change", callback)
+    return () => mql.removeEventListener("change", callback)
+}
+
+function getIsDesktop() {
+    return window.matchMedia(DESKTOP_QUERY).matches
+}
+
 /**
  * Defers ambient visual effects and PWA install/boot overlays until after
- * initial paint so they never contend with critical LCP hydration work.
+ * window load + idle (or first user interaction) so they never contend with
+ * critical LCP hydration work.
  */
 export function DeferredOverlays() {
     const [ready, setReady] = useState(false)
+    const isDesktop = useSyncExternalStore(subscribeDesktop, getIsDesktop, () => false)
 
     useEffect(() => {
-        if (typeof window.requestIdleCallback === "function") {
-            const id = window.requestIdleCallback(() => setReady(true), { timeout: 250 })
-            return () => window.cancelIdleCallback(id)
+        let cancelled = false
+        let idleId: number | null = null
+        let fallbackTimer: number | null = null
+
+        function cleanup() {
+            window.removeEventListener("load", scheduleIdle)
+            window.removeEventListener("pointerdown", activate)
+            window.removeEventListener("keydown", activate)
+            if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+                window.cancelIdleCallback(idleId)
+                idleId = null
+            }
+            if (fallbackTimer !== null) {
+                window.clearTimeout(fallbackTimer)
+                fallbackTimer = null
+            }
         }
-        const timer = window.setTimeout(() => setReady(true), 150)
-        return () => window.clearTimeout(timer)
+
+        function activate() {
+            if (cancelled) return
+            cancelled = true
+            cleanup()
+            setReady(true)
+        }
+
+        function scheduleIdle() {
+            if (cancelled) return
+            if (typeof window.requestIdleCallback === "function") {
+                idleId = window.requestIdleCallback(activate, { timeout: 2000 })
+            } else {
+                fallbackTimer = window.setTimeout(activate, 1500)
+            }
+        }
+
+        window.addEventListener("pointerdown", activate, { once: true, passive: true })
+        window.addEventListener("keydown", activate, { once: true, passive: true })
+
+        if (document.readyState === "complete") {
+            scheduleIdle()
+        } else {
+            window.addEventListener("load", scheduleIdle, { once: true })
+        }
+
+        return () => {
+            cancelled = true
+            cleanup()
+        }
     }, [])
 
     if (!ready) return null
 
     return (
         <>
-            <CRTFlicker />
+            {isDesktop && <CRTFlicker />}
             <SystemBoot />
             <InstallPrompt />
         </>

@@ -82,7 +82,7 @@ export function HeroSection() {
                 {/* Profile Image — immediately visible for optimal mobile LCP */}
                 <div className="px-6 py-4 overflow-hidden sm:overflow-visible max-w-full">
                     <div className="relative group">
-                        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/35 via-accent/25 to-primary/35 blur-2xl opacity-50 group-hover:opacity-70 transition-opacity duration-500 motion-reduce:transition-none" />
+                        <div aria-hidden="true" className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.28)_0%,transparent_70%)] opacity-70 group-hover:opacity-100 transition-opacity duration-500 motion-reduce:transition-none" />
 
                         <div className="relative w-56 h-56 md:w-80 md:h-80 shrink-0 overflow-hidden rounded-full border-4 border-primary/60 shadow-2xl shadow-primary/30 transition-all duration-500 group-hover:scale-105 motion-reduce:group-hover:scale-100 motion-reduce:transition-none group-hover:shadow-primary/50 group-hover:border-primary">
                             <Image

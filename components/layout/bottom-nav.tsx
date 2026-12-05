@@ -15,7 +15,7 @@ export function BottomNav() {
     return (
         <nav
             aria-label="Mobile navigation"
-            className="w-full h-16 bg-background/90 backdrop-blur-xl border-t border-border lg:hidden flex justify-around items-center px-2"
+            className="w-full h-16 bg-background/95 border-t border-border lg:hidden flex justify-around items-center px-2"
         >
             {items.map((item) => {
                 const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(`${item.href}/`))

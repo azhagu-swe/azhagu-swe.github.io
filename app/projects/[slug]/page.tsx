@@ -109,7 +109,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
                     <div className="absolute bottom-10 left-10 z-10 flex items-center gap-3">
                         {frontmatter.demoUrl && (
-                            <Button asChild variant="outline" className="gap-2 backdrop-blur-md bg-card/80 border-border hover:bg-accent/10 text-foreground">
+                            <Button asChild variant="outline" className="gap-2 bg-card/95 border-border hover:bg-accent/10 text-foreground">
                                 <a href={frontmatter.demoUrl} target="_blank" rel="noopener noreferrer">
                                     <ExternalLink className="w-4 h-4" />
                                     Live Demo
@@ -117,7 +117,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                             </Button>
                         )}
                         {frontmatter.repoUrl && (
-                            <Button asChild variant="outline" className="gap-2 backdrop-blur-md bg-card/80 border-border hover:bg-accent/10 text-foreground">
+                            <Button asChild variant="outline" className="gap-2 bg-card/95 border-border hover:bg-accent/10 text-foreground">
                                 <a href={frontmatter.repoUrl} target="_blank" rel="noopener noreferrer">
                                     <BrandIcon icon="mdi:github" className="w-4 h-4" />
                                     Source

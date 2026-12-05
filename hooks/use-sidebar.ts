@@ -17,19 +17,6 @@ export function useSidebar() {
     const [desktopOpen, setDesktopOpen] = React.useState(true)
     const [mobileOpen, setMobileOpen] = React.useState(false)
 
-    React.useEffect(() => {
-        const handleResize = () => {
-            if (window.innerWidth < MOBILE_BREAKPOINT) {
-                setMobileOpen(false)
-            } else {
-                setDesktopOpen(true)
-            }
-        }
-
-        window.addEventListener("resize", handleResize)
-        return () => window.removeEventListener("resize", handleResize)
-    }, [])
-
     const isOpen = isMobile ? mobileOpen : desktopOpen
 
     const toggle = () => {

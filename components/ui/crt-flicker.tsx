@@ -5,7 +5,10 @@ import { useSyncExternalStore } from "react"
 const emptySubscribe = () => () => {}
 
 function getShouldRender(): boolean {
-    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    return (
+        window.matchMedia("(min-width: 1024px)").matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
 }
 
 export function CRTFlicker() {

@@ -277,7 +277,7 @@
   }
 
   .glass-panel {
-    @apply bg-card/70 backdrop-blur-md border border-border-subtle shadow-xl;
+    @apply bg-card/90 border border-border-subtle shadow-xl;
   }
 
   .matrix-scanlines {

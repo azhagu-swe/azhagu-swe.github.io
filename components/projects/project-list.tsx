@@ -67,7 +67,7 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                                     className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 >
                                     <MatrixWrapper className="h-full rounded-xl">
-                                        <Card className="h-full overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm group">
+                                        <Card className="h-full overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 bg-card/90 group">
                                             <div className="aspect-video w-full bg-muted relative overflow-hidden">
                                                 {project.frontmatter.image ? (
                                                     <Image

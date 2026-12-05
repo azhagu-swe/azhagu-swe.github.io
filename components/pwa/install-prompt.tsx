@@ -67,7 +67,7 @@ export function InstallPrompt() {
 
     return (
         <div className="fixed bottom-20 left-4 right-4 z-50 md:left-auto md:bottom-4 md:right-4 md:w-96 transition-all duration-300">
-            <div className="bg-background/90 backdrop-blur-md border border-primary/20 p-4 rounded-xl shadow-2xl relative overflow-hidden group">
+            <div className="bg-background/95 border border-primary/20 p-4 rounded-xl shadow-2xl relative overflow-hidden group">
 
                 {/* Matrix/Scanline Effect Overlay */}
                 <div className="absolute inset-0 pointer-events-none opacity-10 bg-[linear-gradient(transparent_0%,hsla(var(--primary),0.15)_50%,transparent_50%)] bg-[length:100%_4px]" />

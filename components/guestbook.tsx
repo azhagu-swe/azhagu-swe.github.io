@@ -56,7 +56,7 @@ export function Guestbook() {
                 </p>
             </div>
 
-            <div className="bg-card/50 backdrop-blur-sm border border-border rounded-xl p-4 md:p-8">
+            <div className="bg-card/90 border border-border rounded-xl p-4 md:p-8">
                 <Giscus
                     id="comments"
                     repo={REPO}
