@@ -65,7 +65,7 @@ export function Sidebar({ className }: SidebarProps) {
     return (
         <aside
             className={cn(
-                "hidden lg:flex h-full flex-col border-r border-border bg-card/50 backdrop-blur-sm relative transition-[width] duration-300 ease-in-out",
+                "hidden lg:flex h-full flex-col border-r border-border bg-card/50 backdrop-blur-sm relative transition-[width] duration-300 ease-in-out motion-reduce:transition-none",
                 isCollapsed ? "w-[80px]" : "w-[280px]",
                 className
             )}
@@ -74,14 +74,14 @@ export function Sidebar({ className }: SidebarProps) {
             <Button
                 variant="ghost"
                 size="icon"
-                className="absolute -right-3 top-6 z-50 h-6 w-6 rounded-full border border-border bg-background shadow-md hover:bg-primary/10 text-primary hover:text-primary hidden lg:flex"
+                className="absolute -right-4 top-6 z-50 h-8 w-8 rounded-full border border-border bg-background shadow-md hover:bg-primary/10 text-primary hover:text-primary hidden lg:flex after:content-[''] after:absolute after:-inset-2 after:rounded-full"
                 onClick={toggleCollapse}
                 aria-label={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
             >
                 {isCollapsed ? (
-                    <ChevronRight className="h-3 w-3" />
+                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                 ) : (
-                    <ChevronLeft className="h-3 w-3" />
+                    <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
             </Button>
 
@@ -121,7 +121,7 @@ export function Sidebar({ className }: SidebarProps) {
                             >
                                 <div
                                     className={cn(
-                                        "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group relative overflow-hidden",
+                                        "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 motion-reduce:transition-none group relative overflow-hidden",
                                         isActive
                                             ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
                                             : "hover:bg-primary/10 hover:text-primary text-muted-foreground hover:shadow-[0_0_20px_hsla(var(--primary),0.2)]",
@@ -136,7 +136,14 @@ export function Sidebar({ className }: SidebarProps) {
                                                 {item.title}
                                             </span>
                                             {badge && (
-                                                <span className="px-1.5 py-0.5 rounded-md bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider border border-primary/20">
+                                                <span
+                                                    className={cn(
+                                                        "px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border",
+                                                        isActive
+                                                            ? "bg-primary-foreground/15 text-primary-foreground border-primary-foreground/30"
+                                                            : "bg-primary/10 text-primary border-primary/20"
+                                                    )}
+                                                >
                                                     {badge}
                                                 </span>
                                             )}
@@ -172,7 +179,7 @@ export function Sidebar({ className }: SidebarProps) {
                             >
                                 <div
                                     className={cn(
-                                        "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group relative overflow-hidden",
+                                        "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 motion-reduce:transition-none group relative overflow-hidden",
                                         isActive
                                             ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
                                             : "hover:bg-primary/10 hover:text-primary text-muted-foreground hover:shadow-[0_0_20px_hsla(var(--primary),0.2)]",
