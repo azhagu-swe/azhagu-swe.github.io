@@ -115,6 +115,6 @@ const server = http.createServer((req, res) => {
     res.end(body);
 });
 
-server.listen(port, '127.0.0.1', () => {
-    console.log(`Serving static export out/ on http://127.0.0.1:${port}`);
+server.listen(port, () => {
+    console.log(`Serving static export out/ on http://localhost:${port}`);
 });

@@ -9,7 +9,7 @@ import { useSyncExternalStore } from "react"
 import { Button } from "@/components/ui/button"
 import { useTheme } from "next-themes"
 import { siteConfig } from "@/config/site"
-import { BrandIcon } from "@/components/icons"
+import { NavIcon } from "@/components/layout/nav-icon"
 
 interface SidebarProps {
     className?: string
@@ -130,7 +130,7 @@ export function Sidebar({ className }: SidebarProps) {
                                     )}
                                     title={isCollapsed ? item.title : undefined}
                                 >
-                                    <BrandIcon icon={item.icon} className="w-5 h-5 shrink-0 z-10" />
+                                    <NavIcon icon={item.icon} className="w-5 h-5 shrink-0 z-10" />
                                     {!isCollapsed && (
                                         <div className="flex items-center gap-2 z-10">
                                             <span className="font-medium whitespace-nowrap overflow-hidden">
@@ -186,7 +186,7 @@ export function Sidebar({ className }: SidebarProps) {
                                         )}
                                         title={isCollapsed ? item.title : undefined}
                                     >
-                                        <BrandIcon icon={item.icon} className="w-4 h-4 shrink-0 z-10" />
+                                        <NavIcon icon={item.icon} className="w-4 h-4 shrink-0 z-10" />
                                         {!isCollapsed && (
                                             <span className="text-sm font-medium whitespace-nowrap overflow-hidden z-10">
                                                 {item.title}
@@ -216,7 +216,7 @@ export function Sidebar({ className }: SidebarProps) {
                                     )}
                                     title={isCollapsed ? item.title : undefined}
                                 >
-                                    <BrandIcon icon={item.icon} className="w-4 h-4 shrink-0 z-10" />
+                                    <NavIcon icon={item.icon} className="w-4 h-4 shrink-0 z-10" />
                                     {!isCollapsed && (
                                         <span className="text-sm font-medium whitespace-nowrap overflow-hidden z-10">
                                             {item.title}

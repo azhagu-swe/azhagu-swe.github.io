@@ -1,61 +1,39 @@
-# AGENTS.md — AI Coding Agent Instructions
+# AGENTS.md — AI Engineering Factory Rules
 
-Personal portfolio, technical blog, and interactive resume of **Alagappan P** (`azhagu-swe`), statically exported (`output: 'export'`) to GitHub Pages.
+Static-exported (`output: 'export'`) Next.js 16 + React 19 + Tailwind CSS v4 + Velite portfolio for **Alagappan P** (`azhagu-swe`), deployed to GitHub Pages (Node `>=20.9.0`, pinned to `20`).
 
-## 1. Tech Stack
-- **Runtime:** Node.js `>=20.9.0` (CI & `.nvmrc` pinned to Node `20` LTS)
-- **Framework:** Next.js `16.5.0` (App Router, `output: 'export'`) + React `19.2.4`
-- **Language:** TypeScript `^5` (`strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`)
-- **Styling:** Tailwind CSS v4 (`^4.3.5`, `@tailwindcss/postcss`, CSS-first `@theme` in `app/globals.css`)
-- **Content Engine:** Velite `^0.3.1` (`velite.config.ts`) compiling `content/{blog,projects,tutorials}/*.mdx`
-- **UI & Extras:** Radix UI (`components/ui/*`), `framer-motion`, `cmdk`, `@giscus/react`, `@iconify/react`, `lucide-react`, Service Worker (`public/sw.js`)
-- **Quality Gates:** ESLint `^9.21.0` (`eslint.config.mjs`), Playwright `^1.65.2` (`tests/e2e.spec.ts`), Lighthouse CI (`lighthouserc.json`)
+## 1. Commands
+- `npm run dev` — Concurrent `velite --watch` + `next dev`
+- `npm run typecheck` — `velite && tsc --noEmit`
+- `npm run lint` — ESLint (`eslint.config.mjs`)
+- `npm run build` — `velite` -> `generate-rss.js` -> `generate-llms.mjs` -> `next build` (`out/`) -> `stamp-sw.mjs`
+- `npm run check` — `npm run typecheck && npm run lint && npm run build` (mandatory before done)
+- `npm run test:e2e` — Playwright E2E (`PLAYWRIGHT_USE_OUT=1` tests `out/` via `scripts/serve-out.mjs`)
+- `npx @lhci/cli autorun` — Lighthouse CI against `out/` (`lighthouserc.json`: >=0.90, LCP <=2500ms, CLS <=0.1, TBT <=300ms)
 
-## 2. Commands
-- `npm run dev` — Run `velite --watch` and `next dev` concurrently
-- `npm run check` — Run `npm run typecheck && npm run lint && npm run build` (full verification loop)
-- `npm run typecheck` — Generate Velite types and run `tsc --noEmit`
-- `npm run lint` — Run ESLint
-- `npm run build` — Full static pipeline: `velite` → `scripts/generate-rss.js` → `scripts/generate-llms.mjs` → `next build` (`out/`) → `scripts/stamp-sw.mjs`
-- `npm run test:e2e` — Run Playwright E2E tests (set `PLAYWRIGHT_USE_OUT=1` to test `out/`)
-- `npx @lhci/cli autorun` — Run Lighthouse CI against `out/`
+## 2. Mandatory Engineering Pipeline
+Every non-trivial change follows this sequence with zero skipped gates:
+**Architect Contract -> Parallel Build -> Staff Review -> QA Browser/Test Verification**
+1. **Architect (`architect`):** Read-only contract (types, static-export route plan, CSP/budget impact, disjoint file slices).
+2. **Parallel Build (`frontend-engineer`, `content-pipeline-engineer`):** Edit only inside assigned file ownership; load `.agents/skills/*` on demand.
+3. **Staff Review (`staff-reviewer`):** Read-only adversarial audit of `git diff` (XSS, CSP, secrets, hydration, metric drift). Rejects defects to builders.
+4. **QA Verification (`qa-verifier`):** Runs `npm run check`, artifact audit, `PLAYWRIGHT_USE_OUT=1 npm run test:e2e`, and live browser inspection against `out/`.
 
-## 3. Folder Map
-- **Source & Config:**
-  - `app/` — App Router pages, `sitemap.ts`, `robots.ts`, `manifest.ts`, `globals.css`
-  - `components/` — Domain, layout, MDX, and `components/ui/*` primitives
-  - `config/` — Navigation & site config (`site.ts`)
-  - `content/` — Velite MDX collections (`blog/`, `projects/`, `tutorials/`) and `resume.json`
-  - `hooks/` — Custom React hooks (`use-matrix-sound.ts`, `use-sidebar.ts`)
-  - `lex/` — LaTeX printable resume (`lex/resume.tex`); keep metrics aligned with `lib/data.ts`, `content/resume.json`, and `public/resume.json`
-  - `lib/` — `data.ts`, `mdx.ts`, `github.ts`, `seo.ts`, `motion.ts`, `safe-highlight.tsx`, `utils.ts`
-  - `public/` — Static assets (`image/`, `favicon/`, `sw.js`, `offline.html`, `resume.json`)
-  - `scripts/` — Build generators (`generate-rss.js`, `generate-llms.mjs`, `stamp-sw.mjs`, `serve-out.mjs`, `optimize-images.mjs`)
-  - `tests/` & `docs/` — Playwright E2E specs (`e2e.spec.ts`) and architecture docs
-- **Read-Only / Auto-Generated (NEVER edit manually):**
-  - `out/` — Next.js static export output (`npm run build`)
-  - `.next/` — Next.js build cache
-  - `.velite/` — Velite compiled JSON, MDX modules (`mdx-map.mjs`), and `.d.ts`
-  - `public/static/` — Velite-copied static assets
-  - `public/rss.xml`, `public/llms.txt`, `public/llms-full.txt`, `public/search-index.json` — Overwritten by `scripts/generate-rss.js` and `scripts/generate-llms.mjs` during `npm run build`
-  - `playwright-report/`, `test-results/`, `next-env.d.ts`
+## 3. Strict File Ownership (`/swarm` & `/teamwork`)
+| Agent / Zone | Exclusive Paths | Notes |
+| :--- | :--- | :--- |
+| `architect` | Read-only (entire repo) | Never edits files; issues contracts & slices |
+| `frontend-engineer` | `app/**`, `components/**`, `hooks/**` | Semantic tokens only; `next/dynamic` `ssr:false` in client only |
+| `content-pipeline-engineer` | `content/**`, `config/**`, `lib/**`, `scripts/**`, `lex/**`, `velite.config.ts`, `next.config.mjs`, `public/{sw.js,offline.html,resume.json,image/**,favicon/**}` | Keep metrics synced: `lib/data.ts`, `content/resume.json`, `public/resume.json`, `lex/resume.tex` |
+| `staff-reviewer` | Read-only (diff audit) | Never edits files; `APPROVE` or `REJECT` only |
+| `qa-verifier` | `tests/**` | Never weakens `tsconfig.json`, `eslint.config.mjs`, or `lighthouserc.json` |
+| **Auto-Generated (NEVER EDIT)** | `out/`, `.next/`, `.velite/`, `public/static/`, `public/rss.xml`, `public/llms*.txt`, `public/search-index.json`, `next-env.d.ts`, `playwright-report/`, `test-results/` | Rebuilt by `npm run build` / Playwright |
 
-## 4. Static Export Constraints (`output: 'export'`)
-- No runtime Node.js server: every `[slug]` route (`blog`, `projects`, `tutorials`) MUST export `generateStaticParams()`.
-- `app/sitemap.ts`, `app/robots.ts`, and `app/manifest.ts` MUST export `export const dynamic = "force-static"`.
-- `images: { unoptimized: true }` is set in `next.config.mjs`; prefer `.webp` assets in `public/image/`.
-- External APIs (`lib/github.ts`): fetch at build time with timeouts/fallbacks; client reads must use `localStorage` + TTL caching.
-- `next/dynamic`: never pass `{ ssr: false }` in Server Components; wrap inside `'use client'` components instead.
-
-## 5. Never Do
-- **Never** downgrade Tailwind CSS v4 to v3 or add a legacy `tailwind.config.*` file; configure tokens in `app/globals.css`.
-- **Never** modify color tokens or visual aesthetics in `app/globals.css` or `brand-palette.md` unless explicitly asked; never hardcode hex colors in components (use semantic tokens like `bg-background`, `text-foreground`, `bg-card`, `text-primary`, `border-border`, `text-muted-foreground`).
-- **Never** add Next.js API routes (`app/api/*`), `cookies()`, `headers()`, or SSR-only server logic to this static export.
-- **Never** edit auto-generated directories/files (`out/`, `.next/`, `.velite/`, `public/static/`, `public/llms*.txt`, `public/rss.xml`, `public/search-index.json`) directly.
-- **Never** commit secrets or `.env*` files (document new variables with dummy values in `.env.example`).
-- **Never** weaken `lighthouserc.json` budgets, `eslint.config.mjs`, or `tsconfig.json` strict compiler flags to make checks pass.
-- **Never** install duplicate Markdown parsers, icon libraries, or CSS frameworks.
-- **Always** run `npm run check` after changes and verify `out/` and `public/llms.txt`.
+## 4. Non-Negotiable Constraints & Token Hygiene
+- **Static Export (`output: 'export'`):** Every `[slug]` page exports `generateStaticParams()`. `sitemap.ts`, `robots.ts`, `manifest.ts` export `export const dynamic = "force-static"`. Zero `app/api/*`, `cookies()`, or `headers()`.
+- **Secrets & APIs:** `GITHUB_TOKEN` is server/build-time only (`lib/github.ts`); client components use `lib/github-cache.ts`. Never commit `.env*`.
+- **Styling & Safety:** Keep Tailwind v4 CSS-first `@theme` in `app/globals.css` (never downgrade to v3 or hardcode hex colors; preserve `app/globals.css` / `brand-palette.md` tokens unless asked). Use `<SafeHighlight>` and `<JsonLd>`.
+- **Token Hygiene:** Search first, then read targeted `StartLine`/`EndLine` slices; NEVER read/dump `node_modules/`, `package-lock.json`, `.next/`, `.velite/`, `out/`, or full build logs; summarize failures cleanly; `/compact` after major milestones.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

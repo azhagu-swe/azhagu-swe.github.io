@@ -15,11 +15,11 @@ export function CRTFlicker() {
 
     return (
         <>
-            {/* Rare Global Flicker */}
-            <div className="fixed inset-0 pointer-events-none z-[100] animate-flicker bg-white/5 opacity-0 mix-blend-overlay" />
+            {/* Rare Global Flicker (desktop only to keep mobile compositor lean) */}
+            <div className="hidden lg:block fixed inset-0 pointer-events-none z-[100] animate-flicker bg-white/5 opacity-0 mix-blend-overlay" />
 
-            {/* Subtle Vignette for CRT depth */}
-            <div className="fixed inset-0 pointer-events-none z-[99] bg-[radial-gradient(circle_at_center,transparent_50%,rgba(0,0,0,0.1)_100%)]" />
+            {/* Subtle Vignette for CRT depth (desktop only) */}
+            <div className="hidden lg:block fixed inset-0 pointer-events-none z-[99] bg-[radial-gradient(circle_at_center,transparent_50%,rgba(0,0,0,0.1)_100%)]" />
         </>
     )
 }

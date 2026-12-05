@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
-import { BrandIcon } from "@/components/icons"
+import { NavIcon } from "@/components/layout/nav-icon"
 
 interface MobileNavSheetProps {
     open: boolean
@@ -41,7 +41,7 @@ export function MobileNavSheet({ open, onOpenChange }: MobileNavSheetProps) {
                                         : "hover:bg-primary/10 text-muted-foreground hover:text-primary"
                                 )}
                             >
-                                <BrandIcon icon={item.icon} className="w-5 h-5" />
+                                <NavIcon icon={item.icon} className="w-5 h-5" />
                                 {item.title}
                             </Link>
                         )

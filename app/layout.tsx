@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import dynamic from "next/dynamic";
-import { CRTFlicker } from "@/components/ui/crt-flicker";
+import { DeferredOverlays } from "@/components/deferred-overlays";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { MainLayout } from "@/components/layout/main-layout";
@@ -19,14 +18,6 @@ import {
   TWITTER_HANDLE,
   WEBSITE_ID,
 } from "@/lib/seo";
-
-const SystemBoot = dynamic(() =>
-  import("@/components/ui/system-boot").then((mod) => mod.SystemBoot)
-);
-
-const InstallPrompt = dynamic(() =>
-  import("@/components/pwa/install-prompt").then((mod) => mod.InstallPrompt)
-);
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 const jetbrainsMono = JetBrains_Mono({
@@ -131,7 +122,6 @@ export default function RootLayout({
         <meta name="referrer" content="strict-origin-when-cross-origin" />
       </head>
       <body className={`${inter.className} ${inter.variable} ${jetbrainsMono.variable}`}>
-        <CRTFlicker />
         <JsonLd data={jsonLd} />
         <ThemeProvider
           attribute="data-theme"
@@ -140,12 +130,11 @@ export default function RootLayout({
           disableTransitionOnChange
           themes={["light", "dark", "abyss", "paper"]}
         >
-          <SystemBoot />
           <FaviconManager />
           <CommandMenuLoader />
           <MainLayout footer={<Footer />}>{children}</MainLayout>
           <PwaRegister />
-          <InstallPrompt />
+          <DeferredOverlays />
         </ThemeProvider>
       </body>
     </html>

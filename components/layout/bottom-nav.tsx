@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
-import { BrandIcon } from "@/components/icons"
+import { NavIcon } from "@/components/layout/nav-icon"
 
 const BOTTOM_NAV_HREFS = new Set(["/", "/projects", "/resume", "/contact"])
 
@@ -37,7 +37,7 @@ export function BottomNav() {
                             </>
                         )}
 
-                        <BrandIcon
+                        <NavIcon
                             icon={item.icon}
                             className={cn("w-6 h-6 transition-transform duration-200 motion-reduce:transition-none z-10", isActive && "scale-110 motion-reduce:scale-100")}
                         />
