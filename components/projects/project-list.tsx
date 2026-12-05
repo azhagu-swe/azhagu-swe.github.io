@@ -35,7 +35,7 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                         size="sm"
                         aria-pressed={filter === tag}
                         onClick={() => setFilter(tag)}
-                        className="rounded-full"
+                        className="rounded-full min-h-11 md:min-h-0"
                     >
                         {tag}
                     </Button>
@@ -45,6 +45,23 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
             {/* Grid */}
             <MotionConfig reducedMotion="user">
             <LazyMotion features={domAnimation} strict>
+                {filteredProjects.length === 0 ? (
+                    <div
+                        role="status"
+                        className="text-center py-16 px-4 border border-dashed border-border rounded-xl bg-card/30"
+                    >
+                        <p className="font-mono text-muted-foreground mb-4">
+                            No projects match the &ldquo;{filter}&rdquo; filter.
+                        </p>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setFilter("All")}
+                        >
+                            Reset filter
+                        </Button>
+                    </div>
+                ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <AnimatePresence>
                         {filteredProjects.map((project, idx) => (
@@ -74,7 +91,7 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                                                     />
                                                 ) : (
                                                     <div className="w-full h-full flex items-center justify-center bg-secondary/30">
-                                                        <ImageIcon className="w-12 h-12 text-muted-foreground/20" />
+                                                        <ImageIcon className="w-12 h-12 text-muted-foreground/20" aria-hidden="true" />
                                                     </div>
                                                 )}
                                             </div>
@@ -106,6 +123,7 @@ export function ProjectList({ initialProjects }: ProjectListProps) {
                     ))}
                 </AnimatePresence>
             </div>
+            )}
         </LazyMotion>
         </MotionConfig>
         </div>

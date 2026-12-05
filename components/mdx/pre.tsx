@@ -29,23 +29,24 @@ export function Pre({ children, className, ...props }: React.HTMLAttributes<HTML
         <div className="relative my-6 group rounded-lg border border-border bg-card/50 overflow-hidden">
             {/* Mac-style header */}
             <div className="flex items-center justify-between px-4 py-2 bg-muted/50 border-b border-border/50">
-                <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                    <div className="w-3 h-3 rounded-full bg-green-500/80" />
+                <div className="flex items-center gap-2" aria-hidden="true">
+                    <div className="w-3 h-3 rounded-full bg-destructive/70" />
+                    <div className="w-3 h-3 rounded-full bg-warning/70" />
+                    <div className="w-3 h-3 rounded-full bg-primary/70" />
                 </div>
-                <div className="absolute left-1/2 -translate-x-1/2 text-xs font-mono text-muted-foreground/50">
+                <div className="absolute left-1/2 -translate-x-1/2 text-xs font-mono text-muted-foreground">
                     terminal
                 </div>
                 <button
+                    type="button"
                     onClick={handleCopy}
-                    className="p-1.5 rounded-md hover:bg-background transition-colors text-muted-foreground hover:text-foreground"
-                    aria-label="Copy code"
+                    className="inline-flex h-11 w-11 md:h-9 md:w-9 items-center justify-center rounded-md hover:bg-background transition-colors text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    aria-label={isCopied ? "Copied code" : "Copy code"}
                 >
                     {isCopied ? (
-                        <Check className="w-4 h-4 text-green-500" />
+                        <Check className="w-4 h-4 text-primary" aria-hidden="true" />
                     ) : (
-                        <Copy className="w-4 h-4" />
+                        <Copy className="w-4 h-4" aria-hidden="true" />
                     )}
                 </button>
             </div>
